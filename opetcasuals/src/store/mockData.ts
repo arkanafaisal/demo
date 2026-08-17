@@ -37,9 +37,7 @@ export function generateMockProducts(count: number = 10): Product[] {
       `https://images.unsplash.com/photo-${faker.helpers.arrayElement(imageBank)}?q=80&w=800&auto=format&fit=crop`
     );
 
-    if (images.length === 0) {
-      images.push('https://broken-url-to-fail-render.com/img.jpg');
-    }
+    // If no images, leave array empty so UI can handle it gracefully
     
     return {
       id: faker.string.uuid(),

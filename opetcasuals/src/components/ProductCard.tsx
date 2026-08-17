@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { Ruler, AlertCircle, PlusCircle, MessageCircle, ShoppingBag } from 'lucide-react';
+import { MessageCircle, ShoppingBag, ImageOff } from 'lucide-react';
 import type { Product } from '../store/mockData';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { cn } from '../lib/utils';
 
 interface ProductCardProps {
@@ -10,9 +10,27 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [imageErrors, setImageErrors] = useState<Record<number, boolean>>({});
+
+  useEffect(() => {
+    setImageErrors({});
+    setActiveImageIndex(0);
+  }, [product.images]);
 
   const formatRupiah = (price: number) => {
     return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(price);
+  };
+
+  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const scrollLeft = e.currentTarget.scrollLeft;
+    const width = e.currentTarget.clientWidth;
+    if (width > 0) {
+      const index = Math.round(scrollLeft / width);
+      if (index !== activeImageIndex) {
+        setActiveImageIndex(index);
+      }
+    }
   };
 
   return (
@@ -23,30 +41,63 @@ export function ProductCard({ product }: ProductCardProps) {
         viewport={{ once: true, margin: "-50px" }}
         className="relative bg-card text-card-foreground border-2 border-border/50 rounded-3xl overflow-hidden shadow-sm flex flex-col"
       >
-        {/* Image Carousel (Snap scrolling) */}
-        <div className="relative aspect-[4/3] w-full bg-muted overflow-hidden flex snap-x snap-mandatory overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-          {product.images.map((img, idx) => (
-            <img 
-              key={idx}
-              src={img} 
-              alt={`${product.name} - Slide ${idx + 1}`}
-              className={cn(
-                "w-full h-full object-cover shrink-0 snap-center transition-transform duration-700", 
-                product.images.length === 1 && "hover:scale-105", 
-                product.isSoldOut && "grayscale opacity-80"
-              )}
-            />
-          ))}
+        <div className="relative aspect-[4/3] w-full bg-muted overflow-hidden">
           
-          {/* Image Dots Indicator */}
+          {product.images.length === 0 ? (
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-muted/80 text-muted-foreground border-b border-border/50">
+              <ImageOff className="w-12 h-12 mb-3 opacity-30" />
+              <span className="text-sm font-semibold opacity-50">Belum Ada Foto</span>
+            </div>
+          ) : (
+            <div 
+              onScroll={handleScroll}
+              className={cn(
+                "absolute inset-0 flex snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]",
+                product.images.length === 1 ? "overflow-x-hidden" : "overflow-x-auto"
+              )}
+            >
+              {product.images.map((img, idx) => (
+                <div key={`${img}-${idx}`} className="w-full h-full shrink-0 snap-center relative bg-muted">
+                  {imageErrors[idx] ? (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-muted/80 text-muted-foreground">
+                      <ImageOff className="w-10 h-10 mb-2 opacity-30" />
+                      <span className="text-sm font-semibold opacity-50">Gambar Gagal Dimuat</span>
+                    </div>
+                  ) : (
+                    <img 
+                      src={img} 
+                      alt={`${product.name} - Slide ${idx + 1}`}
+                      className={cn(
+                        "w-full h-full object-cover transition-transform duration-700", 
+                        product.images.length === 1 && "hover:scale-105", 
+                        product.isSoldOut && "grayscale opacity-80"
+                      )}
+                      onError={() => {
+                        setImageErrors(prev => ({ ...prev, [idx]: true }));
+                      }}
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+          
+          {/* Active Dots Indicator */}
           {product.images.length > 1 && (
-            <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 pointer-events-none">
+            <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 pointer-events-none z-10">
               {product.images.map((_, idx) => (
-                <div key={idx} className="w-1.5 h-1.5 rounded-full bg-white/70 shadow-sm" />
+                <div 
+                  key={idx} 
+                  className={cn(
+                    "h-1.5 rounded-full shadow-sm transition-all duration-300",
+                    activeImageIndex === idx ? "w-4 bg-white" : "w-1.5 bg-white/50"
+                  )} 
+                />
               ))}
             </div>
           )}
 
+          {/* Sold Out Overlay */}
           {product.isSoldOut && (
             <div className="absolute inset-0 bg-background/20 flex items-center justify-center backdrop-blur-[2px] pointer-events-none z-10">
               <span className="bg-destructive text-destructive-foreground px-6 py-2 rounded-full font-black tracking-widest text-lg uppercase rotate-[-12deg] shadow-2xl border-4 border-dashed border-destructive-foreground">
@@ -63,35 +114,31 @@ export function ProductCard({ product }: ProductCardProps) {
             <p className="text-primary font-black text-2xl mt-1">{formatRupiah(product.price)}</p>
           </div>
 
-          {/* Flexible Badges (Handling Empty States & Wrapping text) */}
           {(product.size || product.plus || product.minus) && (
             <div className="flex flex-col gap-2 text-xs font-medium">
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 items-start">
                 {product.size && (
-                  <div className="flex items-center gap-2 bg-secondary text-secondary-foreground px-3 py-2 rounded-xl">
-                    <Ruler className="w-4 h-4 shrink-0 opacity-70" />
-                    <span>Size {product.size}</span>
-                  </div>
+                  <span className="bg-secondary text-secondary-foreground px-3 py-1.5 rounded-lg whitespace-normal leading-tight w-fit">
+                    Size {product.size}
+                  </span>
                 )}
                 {product.plus && (
-                  <div className="flex items-start gap-2 bg-secondary text-secondary-foreground px-3 py-2 rounded-xl flex-1">
-                    <PlusCircle className="w-4 h-4 shrink-0 opacity-70 mt-0.5" />
-                    <span className="whitespace-normal leading-tight">{product.plus}</span>
-                  </div>
+                  <span className="bg-secondary text-secondary-foreground px-3 py-1.5 rounded-lg whitespace-normal leading-tight w-fit">
+                    {product.plus}
+                  </span>
                 )}
               </div>
               
-              {/* Minus Label strictly red and purely explaining the flaw */}
               {product.minus && (
-                <div className="flex items-start gap-2 bg-destructive/10 text-destructive px-3 py-2 rounded-xl mt-1 border border-destructive/20">
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                  <span className="whitespace-normal leading-tight font-bold">{product.minus}</span>
+                <div className="flex flex-wrap">
+                  <span className="bg-destructive/10 text-destructive px-3 py-1.5 rounded-lg border border-destructive/20 whitespace-normal leading-tight font-bold w-fit mt-1">
+                    {product.minus}
+                  </span>
                 </div>
               )}
             </div>
           )}
 
-          {/* Action Button */}
           {!product.isSoldOut && (
             <button 
               onClick={() => setIsDrawerOpen(true)}
@@ -124,19 +171,19 @@ export function ProductCard({ product }: ProductCardProps) {
             >
               <div className="w-12 h-1.5 bg-muted mx-auto rounded-full mb-8" />
               
-              <h2 className="text-2xl font-bold text-center mb-2">Pilih Metode Pembelian</h2>
-              <p className="text-muted-foreground text-center mb-8 px-4">Transaksi aman & terpercaya via WhatsApp atau platform e-commerce.</p>
+              <h2 className="text-xl font-bold text-center mb-1">Beli {product.name}</h2>
+              <p className="text-muted-foreground text-center text-sm mb-6 px-4">Pilih metode transaksi yang Anda inginkan.</p>
               
               <div className="flex flex-col gap-3">
                 <a 
-                  href={`https://wa.me/6281234567890?text=Halo OpetCasuals, saya mau beli ${product.name} ${product.size ? `(Size ${product.size}) ` : ''}seharga ${formatRupiah(product.price)}. Masih ada?`}
+                  href={`https://wa.me/6289510504341?text=${encodeURIComponent(`Halo OpetCasuals, saya mau beli ${product.name} ${product.size ? `(Size ${product.size}) ` : ''}seharga ${formatRupiah(product.price)}. Masih ada?`)}`}
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setIsDrawerOpen(false)}
-                  className="flex items-center justify-center gap-3 w-full bg-[#25D366] text-white hover:bg-[#20bd5a] py-4 rounded-2xl font-bold text-lg transition-transform active:scale-95"
+                  className="flex items-center justify-center gap-3 w-full bg-[#25D366] text-white hover:bg-[#20bd5a] py-3.5 rounded-2xl font-bold text-lg transition-transform active:scale-95"
                 >
-                  <MessageCircle className="w-6 h-6" />
-                  Chat WhatsApp (Fast Respon)
+                  <MessageCircle className="w-5 h-5" />
+                  Beli via WhatsApp
                 </a>
                 {product.shopeeLink && (
                   <a 
@@ -144,9 +191,9 @@ export function ProductCard({ product }: ProductCardProps) {
                     target="_blank"
                     rel="noreferrer"
                     onClick={() => setIsDrawerOpen(false)}
-                    className="flex items-center justify-center gap-3 w-full bg-[#EE4D2D] text-white hover:bg-[#d74325] py-4 rounded-2xl font-bold text-lg transition-transform active:scale-95"
+                    className="flex items-center justify-center gap-3 w-full bg-[#EE4D2D] text-white hover:bg-[#d74325] py-3.5 rounded-2xl font-bold text-lg transition-transform active:scale-95"
                   >
-                    <ShoppingBag className="w-6 h-6" />
+                    <ShoppingBag className="w-5 h-5" />
                     Beli via Shopee
                   </a>
                 )}
