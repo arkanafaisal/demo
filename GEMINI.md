@@ -1,18 +1,32 @@
-# Aturan Pengembangan Web Demo (Tanpa Backend)
+# Self-Correcting Rules Engine
 
-## Do's (Library Wajib)
-Gunakan pustaka berikut untuk pengembangan UI dan logika:
-- **Framework Dasar:** React + TypeScript (via Vite).
-- **Styling & UI:** Tailwind CSS, `shadcn/ui`, `clsx`, `tailwind-merge`.
-- **Ikon:** Lucide React (`lucide-react`).
-- **Animasi & Transisi:** Framer Motion.
-- **State Management:** Zustand (gunakan middleware `persist` jika butuh simpan di LocalStorage).
-- **Data Mocking:** `@faker-js/faker` (wajib untuk data dummy realistis) dan MSW (Mock Service Worker untuk simulasi API).
-- **Form Handling:** React Hook Form (`react-hook-form`) divalidasi dengan Zod (`zod`, `@hookform/resolvers`).
-- **Feedback / Toast:** Sonner (`sonner`).
+This file contains a growing ruleset that improves over time. At session start, read the entire "Learned Rules" section before doing anything.
 
-## Don'ts (Larangan)
-- Dilarang membuat backend (Express/Node dll); semua simulasi data harus menggunakan Zustand atau MSW.
-- Dilarang mencampur framework CSS lain; patuhi Tailwind CSS dan token dari shadcn.
-- Dilarang menggunakan data dummy *hardcoded* teks statis asal-asalan (seperti "test", "lorem ipsum", "foo"); selalu panggil Faker.js.
-- Dilarang membuat file satu komponen terlalu masif/panjang; pecah menjadi komponen UI kecil-kecil (Atomic Design).
+## How it works
+
+- I for Command, L for Agent
+1. When the user corrects you or you make a mistake, immediately append a new rule to the "Learned Rules" section at the bottom of this file.
+2. Rules are numbered sequentially and written as clear, imperative instructions.
+3. Format: `N. [CATEGORY] Never/Always do X because Y.`
+4. Categories: `[STYLE]`, `[CODE]`, `[ARCH]`, `[TOOL]`, `[PROCESS]`, `[DATA]`, `[UX]`, `[OTHER]`
+5. Before starting any task, scan all rules below for relevant constraints.
+6. If two rules conflict, the higher-numbered (newer) rule wins.
+7. Never delete rules. If a rule becomes obsolete, append a new rule that supersedes it.
+
+## When to add a rule
+
+- User explicitly corrects your output ("no, do it this way")
+- User rejects a file, approach, or pattern
+- You hit a bug caused by a wrong assumption about this codebase
+- User states a preference ("always use X", "never do Y")
+
+## Learned Rules
+
+1. [TOOL] Always use React + TypeScript (via Vite) for the base framework because it is the standard for this project.
+2. [STYLE] Always use Tailwind CSS, shadcn/ui, clsx, and tailwind-merge for styling and UI because mixing CSS frameworks is forbidden.
+3. [UX] Always use Lucide React (`lucide-react`) for icons and Framer Motion for animations/transitions to maintain consistency.
+4. [DATA] Always use Zustand (with `persist` middleware if local storage is needed) and MSW for state management and API simulation because backend creation (Express/Node) is strictly forbidden.
+5. [DATA] Never use hardcoded dummy text (like "test", "foo", "lorem ipsum"); always use `@faker-js/faker` to generate realistic dummy data.
+6. [CODE] Always handle forms using React Hook Form validated with Zod because it provides robust and consistent form handling.
+7. [UX] Always use Sonner for feedback and toast notifications to maintain a consistent user experience.
+8. [ARCH] Never create massive or overly long component files; always split them into smaller UI components following Atomic Design principles.
