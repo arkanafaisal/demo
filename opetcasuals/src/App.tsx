@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Rocket, Sparkles, Layers, Activity } from 'lucide-react';
+import { Rocket, Layers, Activity } from 'lucide-react';
 import { Toaster, toast } from 'sonner';
+import { Logo } from './components/Logo';
 
 export default function App() {
   const [count, setCount] = useState(0);
@@ -14,7 +15,7 @@ export default function App() {
       <nav className="border-b border-white/10 bg-white/5 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2 font-semibold text-lg">
-            <Sparkles className="w-5 h-5 text-indigo-400" />
+            <Logo className="w-8 h-8" />
             <span>OpetCasuals</span>
           </div>
           <button 
