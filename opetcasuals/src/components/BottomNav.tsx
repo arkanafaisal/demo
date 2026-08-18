@@ -6,8 +6,8 @@ export function BottomNav() {
   const { t } = useTranslation();
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-xl border-t border-border pb-safe">
-      <div className="max-w-md mx-auto flex items-center justify-evenly h-16 px-4">
+    <div className="fixed bottom-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-xl border-t border-border pb-safe md:hidden">
+      <div className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto flex items-center justify-evenly h-16 px-4">
         <NavButton icon={Home} label={t('nav.home')} isActive={true} />
         <NavButton icon={Heart} label={t('nav.wishlist')} />
       </div>

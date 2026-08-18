@@ -26,21 +26,22 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-muted/20 text-foreground font-sans pb-24 selection:bg-primary/30">
+    <div className="min-h-screen bg-muted/20 text-foreground font-sans pb-24 md:pb-10 selection:bg-primary/30">
       <Toaster theme="system" position="top-center" />
       
       <TopNav />
 
-      <main className="max-w-md mx-auto px-4 py-6 flex flex-col gap-6">
+      <main className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-4 py-6 md:py-10 flex flex-col gap-6 md:gap-10">
         <motion.div 
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
+          className="md:text-center md:py-4"
         >
-          <h1 className="text-3xl font-extrabold tracking-tight">{t('home.heroTitle')}</h1>
-          <p className="text-muted-foreground mt-1">{t('home.heroSubtitle')}</p>
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight">{t('home.heroTitle')}</h1>
+          <p className="text-muted-foreground mt-1 md:text-lg md:mt-3 max-w-xl md:mx-auto">{t('home.heroSubtitle')}</p>
         </motion.div>
 
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-8 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 lg:gap-8">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

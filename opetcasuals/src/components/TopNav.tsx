@@ -1,4 +1,4 @@
-import { Search, Globe, Moon, Sun, Settings, X } from 'lucide-react';
+import { Search, Globe, Moon, Sun, Settings, X, Home, Heart } from 'lucide-react';
 import { Logo } from './Logo';
 import { siteConfig } from '../i18n/config';
 import { useTranslation } from 'react-i18next';
@@ -20,11 +20,24 @@ export function TopNav() {
   return (
     <>
       <nav className="border-b border-border bg-background/80 backdrop-blur-xl sticky top-0 z-40">
-        <div className="max-w-md mx-auto px-4 h-16 flex items-center justify-between">
+        <div className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-4 h-16 flex items-center justify-between relative">
           <div className="flex items-center gap-3 font-black text-xl tracking-tight">
             <Logo className="w-10 h-10" />
             <span>{siteConfig.brand.name}</span>
           </div>
+
+          {/* Desktop Centered Links */}
+          <div className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+            <button className="flex items-center gap-2 font-bold text-sm text-primary transition-colors hover:text-primary/80">
+              <Home className="w-4 h-4" />
+              {t('nav.home')}
+            </button>
+            <button className="flex items-center gap-2 font-bold text-sm text-muted-foreground transition-colors hover:text-foreground">
+              <Heart className="w-4 h-4" />
+              {t('nav.wishlist')}
+            </button>
+          </div>
+
           <div className="flex items-center gap-1">
             <button 
               onClick={() => setIsSettingsOpen(true)}
