@@ -15,6 +15,9 @@ const resources = {
       home: {
         heroTitle: "Ready Stock.",
         heroSubtitle: "Sepatu hype original harga pelajar, sikat sebelum diambil orang!",
+        filterAll: "Semua Produk",
+        filterFav: "Favorit",
+        emptyFav: "Belum ada sepatu favorit",
       },
       nav: {
         home: "Beranda",
@@ -47,6 +50,9 @@ const resources = {
       home: {
         heroTitle: "Ready Stock.",
         heroSubtitle: "Original hype sneakers at student prices, grab them before they're gone!",
+        filterAll: "All Products",
+        filterFav: "Favorites",
+        emptyFav: "No favorites yet",
       },
       nav: {
         home: "Home",

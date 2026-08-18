@@ -26,18 +26,6 @@ export function TopNav() {
             <span>{siteConfig.brand.name}</span>
           </div>
 
-          {/* Desktop Centered Links */}
-          <div className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
-            <button className="flex items-center gap-2 font-bold text-sm text-primary transition-colors hover:text-primary/80">
-              <Home className="w-4 h-4" />
-              {t('nav.home')}
-            </button>
-            <button className="flex items-center gap-2 font-bold text-sm text-muted-foreground transition-colors hover:text-foreground">
-              <Heart className="w-4 h-4" />
-              {t('nav.wishlist')}
-            </button>
-          </div>
-
           <div className="flex items-center gap-1">
             <button 
               onClick={() => setIsSettingsOpen(true)}

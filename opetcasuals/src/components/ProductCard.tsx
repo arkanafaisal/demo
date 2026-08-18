@@ -1,10 +1,11 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, ShoppingBag, ImageOff } from 'lucide-react';
+import { MessageCircle, ShoppingBag, ImageOff, Heart } from 'lucide-react';
 import type { Product } from '../store/mockData';
 import { useState, useEffect } from 'react';
 import { cn } from '../lib/utils';
 import { siteConfig } from '../i18n/config';
 import { useTranslation } from 'react-i18next';
+import { useWishlistStore } from '../store/wishlistStore';
 
 interface ProductCardProps {
   product: Product;
@@ -15,6 +16,9 @@ export function ProductCard({ product }: ProductCardProps) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [imageErrors, setImageErrors] = useState<Record<number, boolean>>({});
   const { t } = useTranslation();
+  
+  const { toggleWishlist, isWishlisted } = useWishlistStore();
+  const wishlisted = isWishlisted(product.id);
 
   useEffect(() => {
     setImageErrors({});
@@ -53,8 +57,16 @@ export function ProductCard({ product }: ProductCardProps) {
         viewport={{ once: true, margin: "-50px" }}
         className="relative bg-card text-card-foreground border-2 border-border/50 rounded-3xl overflow-hidden shadow-sm flex flex-col"
       >
-        <div className="relative aspect-[4/3] w-full bg-muted overflow-hidden">
+        <div className="relative aspect-[4/3] w-full bg-muted overflow-hidden group">
           
+          {/* Heart Button */}
+          <button 
+            onClick={(e) => { e.stopPropagation(); toggleWishlist(product.id); }}
+            className="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-background/50 backdrop-blur-md shadow-sm border border-border/20 transition-all hover:scale-110 active:scale-95"
+          >
+            <Heart className={cn("w-5 h-5 transition-colors duration-300", wishlisted ? "fill-destructive text-destructive" : "text-foreground")} />
+          </button>
+
           {product.images.length === 0 ? (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-muted/80 text-muted-foreground border-b border-border/50">
               <ImageOff className="w-12 h-12 mb-3 opacity-30" />
@@ -81,7 +93,7 @@ export function ProductCard({ product }: ProductCardProps) {
                       alt={`${product.name} - Slide ${idx + 1}`}
                       className={cn(
                         "w-full h-full object-cover transition-transform duration-700", 
-                        product.images.length === 1 && "hover:scale-105", 
+                        product.images.length === 1 && "group-hover:scale-105", 
                         product.isSoldOut && "grayscale opacity-80"
                       )}
                       onError={() => {
@@ -120,41 +132,38 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* Content */}
-        <div className="p-5 flex flex-col gap-4">
-          <div>
-            <h3 className="font-bold text-xl line-clamp-1">{product.name}</h3>
-            <p className="text-primary font-black text-2xl mt-1">{formatRupiah(product.price)}</p>
-          </div>
+        <div className="p-5 flex flex-col flex-1">
+          <div className="flex flex-col gap-4 flex-1">
+            <div>
+              <h3 className="font-bold text-xl line-clamp-1">{product.name}</h3>
+              <p className="text-primary font-black text-2xl mt-1">{formatRupiah(product.price)}</p>
+            </div>
 
-          {(product.size || product.plus || product.minus) && (
-            <div className="flex flex-col gap-2 text-xs font-medium">
-              <div className="flex flex-wrap gap-2 items-start">
+            {(product.size || product.plus || product.minus) && (
+              <div className="flex flex-wrap gap-2 text-xs font-medium items-start">
                 {product.size && (
-                  <span className="bg-secondary text-secondary-foreground px-3 py-1.5 rounded-lg whitespace-normal leading-tight w-fit">
+                  <span className="bg-secondary text-secondary-foreground px-3 py-1.5 rounded-lg truncate max-w-full leading-tight">
                     {t('productCard.sizePrefix')} {product.size}
                   </span>
                 )}
                 {product.plus && (
-                  <span className="bg-secondary text-secondary-foreground px-3 py-1.5 rounded-lg whitespace-normal leading-tight w-fit">
+                  <span className="bg-secondary text-secondary-foreground px-3 py-1.5 rounded-lg truncate max-w-full leading-tight">
                     {product.plus}
                   </span>
                 )}
-              </div>
-              
-              {product.minus && (
-                <div className="flex flex-wrap">
-                  <span className="bg-destructive/10 text-destructive px-3 py-1.5 rounded-lg border border-destructive/20 whitespace-normal leading-tight font-bold w-fit mt-1">
+                {product.minus && (
+                  <span className="bg-destructive/10 text-destructive px-3 py-1.5 rounded-lg border border-destructive/20 truncate max-w-full leading-tight font-bold">
                     {product.minus}
                   </span>
-                </div>
-              )}
-            </div>
-          )}
+                )}
+              </div>
+            )}
+          </div>
 
           {!product.isSoldOut && (
             <button 
               onClick={() => setIsDrawerOpen(true)}
-              className="w-full mt-2 bg-primary text-primary-foreground hover:brightness-110 active:scale-[0.98] transition-all py-3.5 rounded-2xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20"
+              className="w-full mt-5 bg-primary text-primary-foreground hover:brightness-110 active:scale-[0.98] transition-all py-3.5 rounded-2xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 shrink-0"
             >
               <ShoppingBag className="w-5 h-5" />
               {t('productCard.buyButton')}
