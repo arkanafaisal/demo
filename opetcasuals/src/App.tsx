@@ -6,10 +6,18 @@ import { useState, useEffect } from 'react';
 import { Toaster } from 'sonner';
 import { BottomNav } from './components/BottomNav';
 import { useTranslation } from 'react-i18next';
+import { useThemeStore } from './store/themeStore';
 
 export default function App() {
   const [products, setProducts] = useState<Product[]>([]);
   const { t } = useTranslation();
+  const theme = useThemeStore((state) => state.theme);
+
+  useEffect(() => {
+    const root = window.document.documentElement;
+    root.classList.remove('light', 'dark');
+    root.classList.add(theme);
+  }, [theme]);
 
   useEffect(() => {
     const rawProducts = generateMockProducts(15);

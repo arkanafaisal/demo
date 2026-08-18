@@ -34,6 +34,11 @@ const resources = {
         waButton: "Beli via WhatsApp",
         shopeeButton: "Beli via Shopee",
         waMessageTemplate: "Halo {{brandName}}, saya mau beli {{productName}} {{productSize}}seharga {{productPrice}}. Masih ada?",
+      },
+      settings: {
+        title: "Pengaturan",
+        darkTheme: "Tema Gelap",
+        language: "Bahasa",
       }
     }
   },
@@ -61,6 +66,11 @@ const resources = {
         waButton: "Buy via WhatsApp",
         shopeeButton: "Buy via Shopee",
         waMessageTemplate: "Hello {{brandName}}, I want to buy {{productName}} {{productSize}}for {{productPrice}}. Is it still available?",
+      },
+      settings: {
+        title: "Settings",
+        darkTheme: "Dark Theme",
+        language: "Language",
       }
     }
   }
