@@ -176,7 +176,7 @@ export function ProductCard({ product }: ProductCardProps) {
               
               <div className="flex flex-col gap-3">
                 <a 
-                  href={`https://wa.me/6289510504341?text=${encodeURIComponent(`Halo OpetCasuals, saya mau beli ${product.name} ${product.size ? `(Size ${product.size}) ` : ''}seharga ${formatRupiah(product.price)}. Masih ada?`)}`}
+                  href={`https://wa.me/${product.whatsapp || '6289510504341'}?text=${encodeURIComponent(`Halo OpetCasuals, saya mau beli ${product.name} ${product.size ? `(Size ${product.size}) ` : ''}seharga ${formatRupiah(product.price)}. Masih ada?`)}`}
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setIsDrawerOpen(false)}

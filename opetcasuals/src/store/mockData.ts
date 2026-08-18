@@ -10,6 +10,7 @@ export type Product = {
   images: string[];
   isSoldOut: boolean;
   shopeeLink?: string | null;
+  whatsapp?: string | null;
 };
 
 export function generateMockProducts(count: number = 10): Product[] {
@@ -24,6 +25,7 @@ export function generateMockProducts(count: number = 10): Product[] {
     const hasMinus = faker.datatype.boolean({ probability: 0.5 });
     const hasPlus = faker.datatype.boolean({ probability: 0.8 });
     const hasShopee = faker.datatype.boolean({ probability: 0.85 });
+    const hasCustomWa = faker.datatype.boolean({ probability: 0.2 });
     
     const numImages = faker.helpers.arrayElement([0, 1, 2, 3]);
     const imageBank = [
@@ -48,7 +50,8 @@ export function generateMockProducts(count: number = 10): Product[] {
       plus: hasPlus ? faker.helpers.arrayElement(['Fullset (Box + Tag)', 'Like New', 'Extra Laces', 'Sudah dilaundry wangi']) : null,
       images,
       isSoldOut: faker.datatype.boolean({ probability: 0.25 }),
-      shopeeLink: hasShopee ? 'https://shopee.co.id' : null
+      shopeeLink: hasShopee ? 'https://shopee.co.id' : null,
+      whatsapp: hasCustomWa ? '6281234567890' : null
     };
   });
 }
