@@ -7,16 +7,16 @@ import { Toaster } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { useThemeStore } from './store/themeStore';
 import { useWishlistStore } from './store/wishlistStore';
+import { useUIStore } from './store/uiStore';
 import { Heart } from 'lucide-react';
-import { cn } from './lib/utils';
 
 export default function App() {
   const [products, setProducts] = useState<Product[]>([]);
-  const [filterMode, setFilterMode] = useState<'all' | 'wishlist'>('all');
   
   const { t } = useTranslation();
   const theme = useThemeStore((state) => state.theme);
   const wishlistedIds = useWishlistStore(state => state.wishlistedIds);
+  const filterMode = useUIStore(state => state.filterMode);
 
   useEffect(() => {
     const root = window.document.documentElement;
@@ -49,29 +49,6 @@ export default function App() {
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight">{t('home.heroTitle')}</h1>
           <p className="text-muted-foreground mt-1 md:text-lg md:mt-3 max-w-xl md:mx-auto">{t('home.heroSubtitle')}</p>
         </motion.div>
-
-        {/* Filter Toolbar */}
-        <div className="flex items-center bg-background p-1.5 rounded-2xl shadow-sm border border-border w-fit md:mx-auto">
-          <button 
-            onClick={() => setFilterMode('all')}
-            className={cn(
-              "px-5 py-2.5 rounded-xl text-sm font-bold transition-all", 
-              filterMode === 'all' ? "bg-primary text-primary-foreground shadow-md" : "text-muted-foreground hover:bg-muted"
-            )}
-          >
-            {t('home.filterAll')}
-          </button>
-          <button 
-            onClick={() => setFilterMode('wishlist')}
-            className={cn(
-              "px-5 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2", 
-              filterMode === 'wishlist' ? "bg-destructive text-destructive-foreground shadow-md" : "text-muted-foreground hover:bg-muted"
-            )}
-          >
-            <Heart className={cn("w-4 h-4", filterMode === 'wishlist' && "fill-current")} />
-            {t('home.filterFav')} ({wishlistedIds.length})
-          </button>
-        </div>
 
         {/* Product Grid */}
         {displayProducts.length === 0 ? (

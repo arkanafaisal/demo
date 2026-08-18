@@ -1,8 +1,10 @@
-import { Search, Globe, Moon, Sun, Settings, X, Home, Heart } from 'lucide-react';
+import { Search, Globe, Moon, Sun, Settings, X, Heart } from 'lucide-react';
 import { Logo } from './Logo';
 import { siteConfig } from '../i18n/config';
 import { useTranslation } from 'react-i18next';
 import { useThemeStore } from '../store/themeStore';
+import { useWishlistStore } from '../store/wishlistStore';
+import { useUIStore } from '../store/uiStore';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../lib/utils';
@@ -12,6 +14,9 @@ export function TopNav() {
   const theme = useThemeStore(state => state.theme);
   const toggleTheme = useThemeStore(state => state.toggleTheme);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  
+  const { filterMode, setFilterMode, isSearchOpen, toggleSearch } = useUIStore();
+  const wishlistedIds = useWishlistStore(state => state.wishlistedIds);
 
   const toggleLanguage = () => {
     i18n.changeLanguage(i18n.language === 'id' ? 'en' : 'id');
@@ -19,8 +24,8 @@ export function TopNav() {
 
   return (
     <>
-      <nav className="border-b border-border bg-background/80 backdrop-blur-xl sticky top-0 z-40">
-        <div className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-4 h-16 flex items-center justify-between relative">
+      <nav className="border-b border-border bg-background/80 backdrop-blur-xl sticky top-0 z-50">
+        <div className="max-w-md md:max-w-3xl lg:max-w-6xl w-full mx-auto px-4 h-16 flex items-center justify-between relative z-10">
           <div className="flex items-center gap-3 font-black text-xl tracking-tight">
             <Logo className="w-10 h-10" />
             <span>{siteConfig.brand.name}</span>
@@ -34,13 +39,47 @@ export function TopNav() {
               <Settings className="w-6 h-6" />
             </button>
             <button 
-              onClick={() => alert(t('nav.searchPlaceholder'))}
-              className="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors active:scale-95"
+              onClick={toggleSearch}
+              className={cn(
+                "p-2 -mr-2 transition-colors active:scale-95",
+                isSearchOpen ? "text-primary" : "text-muted-foreground hover:text-foreground"
+              )}
             >
               <Search className="w-6 h-6" />
             </button>
           </div>
         </div>
+
+        {/* Filter/Search Extension Layer */}
+        <AnimatePresence>
+          {isSearchOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="absolute left-0 right-0 top-[100%] border-b border-border/50 bg-background/95 backdrop-blur-xl shadow-lg overflow-hidden"
+            >
+              <div className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-4 py-5 flex flex-col gap-3">
+                <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Filter & Pencarian</p>
+                <div className="flex items-center gap-2">
+                  <button 
+                    onClick={() => setFilterMode('all')}
+                    className={cn("px-4 py-2 rounded-xl text-sm font-bold transition-all", filterMode === 'all' ? "bg-primary text-primary-foreground shadow-md" : "bg-muted border border-border text-muted-foreground hover:brightness-95")}
+                  >
+                    {t('home.filterAll')}
+                  </button>
+                  <button 
+                    onClick={() => setFilterMode('wishlist')}
+                    className={cn("px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2", filterMode === 'wishlist' ? "bg-destructive text-destructive-foreground shadow-md" : "bg-muted border border-border text-muted-foreground hover:brightness-95")}
+                  >
+                    <Heart className={cn("w-4 h-4", filterMode === 'wishlist' && "fill-current")} />
+                    {t('home.filterFav')} ({wishlistedIds.length})
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
 
       {/* Settings Modal */}
