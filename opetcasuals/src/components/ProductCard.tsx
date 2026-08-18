@@ -3,7 +3,8 @@ import { MessageCircle, ShoppingBag, ImageOff } from 'lucide-react';
 import type { Product } from '../store/mockData';
 import { useState, useEffect } from 'react';
 import { cn } from '../lib/utils';
-import { siteConfig } from '../config/site';
+import { siteConfig } from '../i18n/config';
+import { useTranslation } from 'react-i18next';
 
 interface ProductCardProps {
   product: Product;
@@ -13,6 +14,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [imageErrors, setImageErrors] = useState<Record<number, boolean>>({});
+  const { t } = useTranslation();
 
   useEffect(() => {
     setImageErrors({});
@@ -34,11 +36,12 @@ export function ProductCard({ product }: ProductCardProps) {
     }
   };
 
-  const waMessage = siteConfig.modal.waMessageTemplate
-    .replace('{brandName}', siteConfig.brand.name)
-    .replace('{productName}', product.name)
-    .replace('{productSize}', product.size ? `(${siteConfig.productCard.sizePrefix} ${product.size}) ` : '')
-    .replace('{productPrice}', formatRupiah(product.price));
+  const waMessage = t('modal.waMessageTemplate', {
+    brandName: siteConfig.brand.name,
+    productName: product.name,
+    productSize: product.size ? `(${t('productCard.sizePrefix')} ${product.size}) ` : '',
+    productPrice: formatRupiah(product.price)
+  });
 
   const waHref = `https://wa.me/${product.whatsapp || siteConfig.brand.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
 
@@ -55,7 +58,7 @@ export function ProductCard({ product }: ProductCardProps) {
           {product.images.length === 0 ? (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-muted/80 text-muted-foreground border-b border-border/50">
               <ImageOff className="w-12 h-12 mb-3 opacity-30" />
-              <span className="text-sm font-semibold opacity-50">{siteConfig.productCard.noImageTitle}</span>
+              <span className="text-sm font-semibold opacity-50">{t('productCard.noImageTitle')}</span>
             </div>
           ) : (
             <div 
@@ -70,7 +73,7 @@ export function ProductCard({ product }: ProductCardProps) {
                   {imageErrors[idx] ? (
                     <div className="absolute inset-0 flex flex-col items-center justify-center bg-muted/80 text-muted-foreground">
                       <ImageOff className="w-10 h-10 mb-2 opacity-30" />
-                      <span className="text-sm font-semibold opacity-50">{siteConfig.productCard.errorImageTitle}</span>
+                      <span className="text-sm font-semibold opacity-50">{t('productCard.errorImageTitle')}</span>
                     </div>
                   ) : (
                     <img 
@@ -110,7 +113,7 @@ export function ProductCard({ product }: ProductCardProps) {
           {product.isSoldOut && (
             <div className="absolute inset-0 bg-background/20 flex items-center justify-center backdrop-blur-[2px] pointer-events-none z-10">
               <span className="bg-destructive text-destructive-foreground px-6 py-2 rounded-full font-black tracking-widest text-lg uppercase rotate-[-12deg] shadow-2xl border-4 border-dashed border-destructive-foreground">
-                {siteConfig.productCard.soldOutBadge}
+                {t('productCard.soldOutBadge')}
               </span>
             </div>
           )}
@@ -128,7 +131,7 @@ export function ProductCard({ product }: ProductCardProps) {
               <div className="flex flex-wrap gap-2 items-start">
                 {product.size && (
                   <span className="bg-secondary text-secondary-foreground px-3 py-1.5 rounded-lg whitespace-normal leading-tight w-fit">
-                    {siteConfig.productCard.sizePrefix} {product.size}
+                    {t('productCard.sizePrefix')} {product.size}
                   </span>
                 )}
                 {product.plus && (
@@ -154,7 +157,7 @@ export function ProductCard({ product }: ProductCardProps) {
               className="w-full mt-2 bg-primary text-primary-foreground hover:brightness-110 active:scale-[0.98] transition-all py-3.5 rounded-2xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20"
             >
               <ShoppingBag className="w-5 h-5" />
-              {siteConfig.productCard.buyButton}
+              {t('productCard.buyButton')}
             </button>
           )}
         </div>
@@ -181,10 +184,10 @@ export function ProductCard({ product }: ProductCardProps) {
               <div className="w-12 h-1.5 bg-muted mx-auto rounded-full mb-8" />
               
               <h2 className="text-xl font-bold text-center mb-1">
-                {siteConfig.modal.titleTemplate.replace('{productName}', product.name)}
+                {t('modal.titleTemplate', { productName: product.name })}
               </h2>
               <p className="text-muted-foreground text-center text-sm mb-6 px-4">
-                {siteConfig.modal.subtitle}
+                {t('modal.subtitle')}
               </p>
               
               <div className="flex flex-col gap-3">
@@ -196,7 +199,7 @@ export function ProductCard({ product }: ProductCardProps) {
                   className="flex items-center justify-center gap-3 w-full bg-[#25D366] text-white hover:bg-[#20bd5a] py-3.5 rounded-2xl font-bold text-lg transition-transform active:scale-95"
                 >
                   <MessageCircle className="w-5 h-5" />
-                  {siteConfig.modal.waButton}
+                  {t('modal.waButton')}
                 </a>
                 {product.shopeeLink && (
                   <a 
@@ -207,7 +210,7 @@ export function ProductCard({ product }: ProductCardProps) {
                     className="flex items-center justify-center gap-3 w-full bg-[#EE4D2D] text-white hover:bg-[#d74325] py-3.5 rounded-2xl font-bold text-lg transition-transform active:scale-95"
                   >
                     <ShoppingBag className="w-5 h-5" />
-                    {siteConfig.modal.shopeeButton}
+                    {t('modal.shopeeButton')}
                   </a>
                 )}
               </div>

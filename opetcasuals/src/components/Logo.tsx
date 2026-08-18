@@ -1,4 +1,4 @@
-import { siteConfig } from '../config/site';
+import { siteConfig } from '../i18n/config';
 
 export function Logo({ className }: { className?: string }) {
   return (

@@ -1,15 +1,15 @@
-import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Toaster } from 'sonner';
 import { TopNav } from './components/TopNav';
-import { BottomNav } from './components/BottomNav';
 import { ProductCard } from './components/ProductCard';
 import { generateMockProducts, type Product } from './store/mockData';
-
-import { siteConfig } from './config/site';
+import { useState, useEffect } from 'react';
+import { Toaster } from 'sonner';
+import { BottomNav } from './components/BottomNav';
+import { useTranslation } from 'react-i18next';
 
 export default function App() {
   const [products, setProducts] = useState<Product[]>([]);
+  const { t } = useTranslation();
 
   useEffect(() => {
     const rawProducts = generateMockProducts(15);
@@ -28,8 +28,8 @@ export default function App() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <h1 className="text-3xl font-extrabold tracking-tight">{siteConfig.home.heroTitle}</h1>
-          <p className="text-muted-foreground mt-1">{siteConfig.home.heroSubtitle}</p>
+          <h1 className="text-3xl font-extrabold tracking-tight">{t('home.heroTitle')}</h1>
+          <p className="text-muted-foreground mt-1">{t('home.heroSubtitle')}</p>
         </motion.div>
 
         <div className="flex flex-col gap-8">
