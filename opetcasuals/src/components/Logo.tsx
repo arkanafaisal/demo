@@ -1,3 +1,5 @@
+import { siteConfig } from '../config/site';
+
 export function Logo({ className }: { className?: string }) {
   return (
     <svg 
@@ -28,7 +30,7 @@ export function Logo({ className }: { className?: string }) {
         fontSize="17.5"
         letterSpacing="0.5"
       >
-        OPET.CASUALS13
+        {siteConfig.brand.logoText}
       </text>
     </svg>
   );

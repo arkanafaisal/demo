@@ -6,6 +6,8 @@ import { BottomNav } from './components/BottomNav';
 import { ProductCard } from './components/ProductCard';
 import { generateMockProducts, type Product } from './store/mockData';
 
+import { siteConfig } from './config/site';
+
 export default function App() {
   const [products, setProducts] = useState<Product[]>([]);
 
@@ -26,8 +28,8 @@ export default function App() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <h1 className="text-3xl font-extrabold tracking-tight">Ready Stock.</h1>
-          <p className="text-muted-foreground mt-1">Sepatu hype original harga pelajar, sikat sebelum diambil orang!</p>
+          <h1 className="text-3xl font-extrabold tracking-tight">{siteConfig.home.heroTitle}</h1>
+          <p className="text-muted-foreground mt-1">{siteConfig.home.heroSubtitle}</p>
         </motion.div>
 
         <div className="flex flex-col gap-8">
