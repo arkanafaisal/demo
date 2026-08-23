@@ -127,26 +127,26 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* Content */}
-        <div className="p-3 sm:p-4 flex flex-col flex-1">
-          <div className="flex flex-col gap-2 sm:gap-4 flex-1">
+        <div className="p-2 sm:p-3.5 flex flex-col flex-1">
+          <div className="flex flex-col gap-1.5 sm:gap-3 flex-1">
             <div>
-              <h3 className="font-bold text-sm sm:text-lg line-clamp-2 leading-tight">{product.name}</h3>
+              <h3 className="font-bold text-xs sm:text-base line-clamp-2 leading-tight">{product.name}</h3>
             </div>
 
             {(product.size || product.plus || product.minus) && (
-              <div className="flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-medium items-start">
+              <div className="flex flex-wrap gap-1 sm:gap-1.5 text-[9px] sm:text-xs font-medium items-start">
                 {product.size && (
-                  <span className="bg-secondary text-secondary-foreground px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg truncate max-w-full leading-tight">
+                  <span className="bg-secondary text-secondary-foreground px-1.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-md truncate max-w-full leading-tight">
                     {t('productCard.sizePrefix')} {product.size}
                   </span>
                 )}
                 {product.plus && (
-                  <span className="bg-secondary text-secondary-foreground px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg truncate max-w-full leading-tight">
+                  <span className="bg-secondary text-secondary-foreground px-1.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-md truncate max-w-full leading-tight">
                     {product.plus}
                   </span>
                 )}
                 {product.minus && (
-                  <span className="bg-destructive/10 text-destructive px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg border border-destructive/20 truncate max-w-full leading-tight font-bold">
+                  <span className="bg-destructive/10 text-destructive px-1.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-md border border-destructive/20 truncate max-w-full leading-tight font-bold">
                     {product.minus}
                   </span>
                 )}
@@ -157,9 +157,9 @@ export function ProductCard({ product }: ProductCardProps) {
           {!product.isSoldOut && (
             <button 
               onClick={() => setIsDrawerOpen(true)}
-              className="w-full mt-4 bg-primary text-primary-foreground hover:brightness-110 active:scale-[0.98] transition-all py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl font-bold flex items-center justify-center gap-1.5 sm:gap-2 shadow-lg shadow-primary/20 shrink-0 text-xs sm:text-sm"
+              className="w-full mt-2.5 sm:mt-4 bg-primary text-primary-foreground hover:brightness-110 active:scale-[0.98] transition-all py-2 sm:py-2.5 rounded-lg sm:rounded-xl font-bold flex items-center justify-center gap-1 sm:gap-1.5 shadow-sm shadow-primary/20 shrink-0 text-[11px] sm:text-sm"
             >
-              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
+              <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               {t('productCard.buyButton')}
             </button>
           )}
