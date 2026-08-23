@@ -87,7 +87,7 @@ export function ProductCard({ product }: ProductCardProps) {
                       src={img} 
                       alt={`${product.name} - Slide ${idx + 1}`}
                       className={cn(
-                        "w-full h-full object-cover transition-transform duration-700", 
+                        "w-full h-full object-cover object-center transition-transform duration-700", 
                         product.images.length === 1 && "group-hover:scale-105", 
                         product.isSoldOut && "grayscale opacity-80"
                       )}

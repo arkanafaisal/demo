@@ -12,13 +12,28 @@ export interface Product {
   whatsapp?: string; // Optional custom WA number
 }
 
+const SHOE_IMAGES = [
+  "https://images.unsplash.com/photo-1542291026-7eec264c27ff", // Lanskap
+  "https://images.unsplash.com/photo-1508296695146-257a814050b4", // Lanskap
+  "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2", // Potret (Sangat tinggi)
+  "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb", // Lanskap
+  "https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111", // Lanskap
+  "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a", // Lanskap
+  "https://images.unsplash.com/photo-1579338559194-a162d19bf842", // Hampir kotak
+  "https://images.unsplash.com/photo-1460353581641-37baddab0fa2", // Lanskap
+  "https://images.unsplash.com/photo-1560769629-975ec94e6a86", // Lanskap
+  "https://images.unsplash.com/photo-1608231387042-66d1773070a5", // Potret
+];
+
 export function generateMockProducts(count: number = 10): Product[] {
   return Array.from({ length: count }).map(() => {
-    // Generate 0 to 4 images
-    const imageCount = faker.number.int({ min: 0, max: 4 });
-    const images = Array.from({ length: imageCount }).map(() =>
-      faker.image.urlLoremFlickr({ category: 'shoes', width: 600, height: 800 })
-    );
+    const imageCount = faker.number.int({ min: 1, max: 3 });
+    // Mengambil foto sepatu asli, lalu menambahkan parameter resolusi acak untuk menguji CSS
+    const images = faker.helpers.arrayElements(SHOE_IMAGES, imageCount).map(url => {
+       const randomWidth = faker.number.int({ min: 600, max: 1000 });
+       const randomHeight = faker.number.int({ min: 400, max: 1200 }); // Aspek rasio berantakan
+       return `${url}?w=${randomWidth}&h=${randomHeight}&fit=crop&q=80`;
+    });
 
     return {
       id: faker.string.uuid(),
