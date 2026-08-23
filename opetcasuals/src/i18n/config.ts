@@ -17,7 +17,7 @@ const resources = {
         heroSubtitle: "Sepatu hype original harga pelajar, sikat sebelum diambil orang!",
         filterAll: "Semua Produk",
         filterFav: "Favorit",
-        emptyFav: "Belum ada sepatu favorit",
+        emptyFav: "Belum ada barang favorit",
       },
       nav: {
         home: "Beranda",
@@ -33,10 +33,10 @@ const resources = {
       },
       modal: {
         titleTemplate: "Beli {{productName}}",
-        subtitle: "Pilih metode transaksi yang Anda inginkan.",
-        waButton: "Beli via WhatsApp",
+        subtitle: "Beli via Shopee, atau hubungi admin via WhatsApp untuk tanya-tanya, Transfer Bank, maupun COD.",
+        waButton: "Tanya / Beli via WhatsApp",
         shopeeButton: "Beli via Shopee",
-        waMessageTemplate: "Halo {{brandName}}, saya mau beli {{productName}} {{productSize}}seharga {{productPrice}}. Masih ada?",
+        waMessageTemplate: "Halo {{brandName}}, saya mau tanya tentang {{productName}} {{productSize}}seharga {{productPrice}}. Apakah masih ada?",
       },
       settings: {
         title: "Pengaturan",
@@ -68,10 +68,10 @@ const resources = {
       },
       modal: {
         titleTemplate: "Buy {{productName}}",
-        subtitle: "Choose your preferred payment method.",
-        waButton: "Buy via WhatsApp",
+        subtitle: "Buy via Shopee, or contact admin via WhatsApp for inquiries, Bank Transfer, or COD.",
+        waButton: "Inquire / Buy via WhatsApp",
         shopeeButton: "Buy via Shopee",
-        waMessageTemplate: "Hello {{brandName}}, I want to buy {{productName}} {{productSize}}for {{productPrice}}. Is it still available?",
+        waMessageTemplate: "Hello {{brandName}}, I want to ask about {{productName}} {{productSize}}for {{productPrice}}. Is it still available?",
       },
       settings: {
         title: "Settings",
