@@ -36,7 +36,7 @@ const resources = {
         subtitle: "Beli via Shopee, atau hubungi admin via WhatsApp untuk tanya-tanya, Transfer Bank, maupun COD.",
         waButton: "Tanya / Beli via WhatsApp",
         shopeeButton: "Beli via Shopee",
-        waMessageTemplate: "Halo {{brandName}}, saya mau tanya tentang {{productName}} {{productSize}}seharga {{productPrice}}. Apakah masih ada?",
+        waMessageTemplate: "Halo {{brandName}}, saya mau tanya tentang {{productName}} {{productSize}}. Apakah masih ada?",
       },
       settings: {
         title: "Pengaturan",
@@ -71,7 +71,7 @@ const resources = {
         subtitle: "Buy via Shopee, or contact admin via WhatsApp for inquiries, Bank Transfer, or COD.",
         waButton: "Inquire / Buy via WhatsApp",
         shopeeButton: "Buy via Shopee",
-        waMessageTemplate: "Hello {{brandName}}, I want to ask about {{productName}} {{productSize}}for {{productPrice}}. Is it still available?",
+        waMessageTemplate: "Hello {{brandName}}, I want to ask about {{productName}} {{productSize}}. Is it still available?",
       },
       settings: {
         title: "Settings",

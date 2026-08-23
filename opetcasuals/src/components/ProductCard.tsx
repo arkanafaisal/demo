@@ -25,10 +25,6 @@ export function ProductCard({ product }: ProductCardProps) {
     setActiveImageIndex(0);
   }, [product.images]);
 
-  const formatRupiah = (price: number) => {
-    return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(price);
-  };
-
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
     const scrollLeft = e.currentTarget.scrollLeft;
     const width = e.currentTarget.clientWidth;
@@ -44,7 +40,6 @@ export function ProductCard({ product }: ProductCardProps) {
     brandName: siteConfig.brand.name,
     productName: product.name,
     productSize: product.size ? `(${t('productCard.sizePrefix')} ${product.size}) ` : '',
-    productPrice: formatRupiah(product.price)
   });
 
   const waHref = `https://wa.me/${product.whatsapp || siteConfig.brand.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
@@ -55,22 +50,22 @@ export function ProductCard({ product }: ProductCardProps) {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
-        className="relative bg-card text-card-foreground border-2 border-border/50 rounded-3xl overflow-hidden shadow-sm flex flex-col"
+        className="relative bg-card text-card-foreground border-2 border-border/50 rounded-2xl overflow-hidden shadow-sm flex flex-col"
       >
-        <div className="relative aspect-[4/3] w-full bg-muted overflow-hidden group">
+        <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden group">
           
           {/* Heart Button */}
           <button 
             onClick={(e) => { e.stopPropagation(); toggleWishlist(product.id); }}
-            className="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-background/50 backdrop-blur-md shadow-sm border border-border/20 transition-all hover:scale-110 active:scale-95"
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 p-2 sm:p-2.5 rounded-full bg-background/50 backdrop-blur-md shadow-sm border border-border/20 transition-all hover:scale-110 active:scale-95"
           >
-            <Heart className={cn("w-5 h-5 transition-colors duration-300", wishlisted ? "fill-destructive text-destructive" : "text-foreground")} />
+            <Heart className={cn("w-4 h-4 sm:w-5 sm:h-5 transition-colors duration-300", wishlisted ? "fill-destructive text-destructive" : "text-foreground")} />
           </button>
 
           {product.images.length === 0 ? (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-muted/80 text-muted-foreground border-b border-border/50">
-              <ImageOff className="w-12 h-12 mb-3 opacity-30" />
-              <span className="text-sm font-semibold opacity-50">{t('productCard.noImageTitle')}</span>
+              <ImageOff className="w-10 h-10 mb-2 opacity-30" />
+              <span className="text-xs font-semibold opacity-50">{t('productCard.noImageTitle')}</span>
             </div>
           ) : (
             <div 
@@ -84,8 +79,8 @@ export function ProductCard({ product }: ProductCardProps) {
                 <div key={`${img}-${idx}`} className="w-full h-full shrink-0 snap-center relative bg-muted">
                   {imageErrors[idx] ? (
                     <div className="absolute inset-0 flex flex-col items-center justify-center bg-muted/80 text-muted-foreground">
-                      <ImageOff className="w-10 h-10 mb-2 opacity-30" />
-                      <span className="text-sm font-semibold opacity-50">{t('productCard.errorImageTitle')}</span>
+                      <ImageOff className="w-8 h-8 mb-2 opacity-30" />
+                      <span className="text-[10px] sm:text-xs font-semibold opacity-50 text-center px-2">{t('productCard.errorImageTitle')}</span>
                     </div>
                   ) : (
                     <img 
@@ -113,8 +108,8 @@ export function ProductCard({ product }: ProductCardProps) {
                 <div 
                   key={idx} 
                   className={cn(
-                    "h-1.5 rounded-full shadow-sm transition-all duration-300",
-                    activeImageIndex === idx ? "w-4 bg-white" : "w-1.5 bg-white/50"
+                    "h-1 sm:h-1.5 rounded-full shadow-sm transition-all duration-300",
+                    activeImageIndex === idx ? "w-3 sm:w-4 bg-white" : "w-1 sm:w-1.5 bg-white/50"
                   )} 
                 />
               ))}
@@ -124,7 +119,7 @@ export function ProductCard({ product }: ProductCardProps) {
           {/* Sold Out Overlay */}
           {product.isSoldOut && (
             <div className="absolute inset-0 bg-background/20 flex items-center justify-center backdrop-blur-[2px] pointer-events-none z-10">
-              <span className="bg-destructive text-destructive-foreground px-6 py-2 rounded-full font-black tracking-widest text-lg uppercase rotate-[-12deg] shadow-2xl border-4 border-dashed border-destructive-foreground">
+              <span className="bg-destructive text-destructive-foreground px-4 sm:px-6 py-1.5 sm:py-2 rounded-full font-black tracking-widest text-sm sm:text-lg uppercase rotate-[-12deg] shadow-2xl border-2 sm:border-4 border-dashed border-destructive-foreground">
                 {t('productCard.soldOutBadge')}
               </span>
             </div>
@@ -132,27 +127,26 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* Content */}
-        <div className="p-5 flex flex-col flex-1">
-          <div className="flex flex-col gap-4 flex-1">
+        <div className="p-3 sm:p-4 flex flex-col flex-1">
+          <div className="flex flex-col gap-2 sm:gap-4 flex-1">
             <div>
-              <h3 className="font-bold text-xl line-clamp-1">{product.name}</h3>
-              <p className="text-primary font-black text-2xl mt-1">{formatRupiah(product.price)}</p>
+              <h3 className="font-bold text-sm sm:text-lg line-clamp-2 leading-tight">{product.name}</h3>
             </div>
 
             {(product.size || product.plus || product.minus) && (
-              <div className="flex flex-wrap gap-2 text-xs font-medium items-start">
+              <div className="flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-medium items-start">
                 {product.size && (
-                  <span className="bg-secondary text-secondary-foreground px-3 py-1.5 rounded-lg truncate max-w-full leading-tight">
+                  <span className="bg-secondary text-secondary-foreground px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg truncate max-w-full leading-tight">
                     {t('productCard.sizePrefix')} {product.size}
                   </span>
                 )}
                 {product.plus && (
-                  <span className="bg-secondary text-secondary-foreground px-3 py-1.5 rounded-lg truncate max-w-full leading-tight">
+                  <span className="bg-secondary text-secondary-foreground px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg truncate max-w-full leading-tight">
                     {product.plus}
                   </span>
                 )}
                 {product.minus && (
-                  <span className="bg-destructive/10 text-destructive px-3 py-1.5 rounded-lg border border-destructive/20 truncate max-w-full leading-tight font-bold">
+                  <span className="bg-destructive/10 text-destructive px-2 sm:px-3 py-1 sm:py-1.5 rounded-md sm:rounded-lg border border-destructive/20 truncate max-w-full leading-tight font-bold">
                     {product.minus}
                   </span>
                 )}
@@ -163,9 +157,9 @@ export function ProductCard({ product }: ProductCardProps) {
           {!product.isSoldOut && (
             <button 
               onClick={() => setIsDrawerOpen(true)}
-              className="w-full mt-5 bg-primary text-primary-foreground hover:brightness-110 active:scale-[0.98] transition-all py-3.5 rounded-2xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 shrink-0"
+              className="w-full mt-4 bg-primary text-primary-foreground hover:brightness-110 active:scale-[0.98] transition-all py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl font-bold flex items-center justify-center gap-1.5 sm:gap-2 shadow-lg shadow-primary/20 shrink-0 text-xs sm:text-sm"
             >
-              <ShoppingBag className="w-5 h-5" />
+              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
               {t('productCard.buyButton')}
             </button>
           )}
@@ -192,7 +186,7 @@ export function ProductCard({ product }: ProductCardProps) {
             >
               <div className="w-12 h-1.5 bg-muted mx-auto rounded-full mb-8" />
               
-              <h2 className="text-xl font-bold text-center mb-1">
+              <h2 className="text-xl font-bold text-center mb-1 line-clamp-2">
                 {t('modal.titleTemplate', { productName: product.name })}
               </h2>
               <p className="text-muted-foreground text-center text-sm mb-6 px-4">

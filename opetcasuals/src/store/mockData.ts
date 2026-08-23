@@ -1,57 +1,35 @@
 import { faker } from '@faker-js/faker';
 
-export type Product = {
+export interface Product {
   id: string;
   name: string;
-  price: number;
-  size?: string | null;
-  minus?: string | null;
-  plus?: string | null;
   images: string[];
+  size?: string;
+  minus?: string;
+  plus?: string;
   isSoldOut: boolean;
-  shopeeLink?: string | null;
-  whatsapp?: string | null;
-};
+  shopeeLink?: string;
+  whatsapp?: string; // Optional custom WA number
+}
 
 export function generateMockProducts(count: number = 10): Product[] {
-  faker.seed(999);
-  
   return Array.from({ length: count }).map(() => {
-    const brands = ['Nike', 'Adidas', 'New Balance', 'Vans', 'Converse'];
-    const models = ['Air Force 1', 'Dunk Low Panda', 'Samba OG', '550 White', 'Old Skool BW', 'Chuck 70s'];
-    
-    // Logic Empty States (hide if null)
-    const hasSize = faker.datatype.boolean({ probability: 0.9 });
-    const hasMinus = faker.datatype.boolean({ probability: 0.5 });
-    const hasPlus = faker.datatype.boolean({ probability: 0.8 });
-    const hasShopee = faker.datatype.boolean({ probability: 0.85 });
-    const hasCustomWa = faker.datatype.boolean({ probability: 0.2 });
-    
-    const numImages = faker.helpers.arrayElement([0, 1, 2, 3]);
-    const imageBank = [
-      '1542291026-7eec264c27ff',
-      '1551107696-a4b0c5a0d9a2',
-      '1608231387042-66d1773070a5',
-      '1595950653106-6c9ebd61f102'
-    ];
-    
-    const images = Array.from({ length: numImages }).map(() => 
-      `https://images.unsplash.com/photo-${faker.helpers.arrayElement(imageBank)}?q=80&w=800&auto=format&fit=crop`
+    // Generate 0 to 4 images
+    const imageCount = faker.number.int({ min: 0, max: 4 });
+    const images = Array.from({ length: imageCount }).map(() =>
+      faker.image.urlLoremFlickr({ category: 'shoes', width: 600, height: 800 })
     );
 
-    // If no images, leave array empty so UI can handle it gracefully
-    
     return {
       id: faker.string.uuid(),
-      name: `${faker.helpers.arrayElement(brands)} ${faker.helpers.arrayElement(models)}`,
-      price: parseInt(faker.commerce.price({ min: 150000, max: 2500000, dec: 0 })),
-      size: hasSize ? faker.helpers.arrayElement(['39', '40', '41', '42', '42.5', '43', '44']) : null,
-      minus: hasMinus ? faker.helpers.arrayElement(['Reglue tipis', 'No Box (Batangan)', 'Lecet pemakaian 10%', 'Insole replacement']) : null,
-      plus: hasPlus ? faker.helpers.arrayElement(['Fullset (Box + Tag)', 'Like New', 'Extra Laces', 'Sudah dilaundry wangi']) : null,
+      name: faker.commerce.productName(),
       images,
-      isSoldOut: faker.datatype.boolean({ probability: 0.25 }),
-      shopeeLink: hasShopee ? 'https://shopee.co.id' : null,
-      whatsapp: hasCustomWa ? '6281234567890' : null
+      size: faker.helpers.maybe(() => faker.helpers.arrayElement(['39', '40', '41', '42', '43', '44', '42.5', 'US 9']), { probability: 0.8 }),
+      minus: faker.helpers.maybe(() => faker.lorem.words({ min: 2, max: 8 }), { probability: 0.3 }),
+      plus: faker.helpers.maybe(() => faker.lorem.words({ min: 2, max: 5 }), { probability: 0.4 }),
+      isSoldOut: faker.datatype.boolean({ probability: 0.2 }),
+      shopeeLink: faker.helpers.maybe(() => 'https://shopee.co.id/opetcasuals', { probability: 0.7 }),
+      whatsapp: faker.helpers.maybe(() => '6281234567890', { probability: 0.1 }),
     };
   });
 }
