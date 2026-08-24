@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useThemeStore } from '../store/themeStore';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../lib/utils';
+import { useScrollLock } from '../hooks/useScrollLock';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -13,6 +14,8 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
   const { t, i18n } = useTranslation();
   const theme = useThemeStore(state => state.theme);
   const toggleTheme = useThemeStore(state => state.toggleTheme);
+  
+  useScrollLock(isOpen);
 
   const toggleLanguage = () => {
     i18n.changeLanguage(i18n.language === 'id' ? 'en' : 'id');

@@ -13,7 +13,7 @@ const resources = {
   id: {
     translation: {
       home: {
-        heroTitle: "Ready Stock.",
+        heroTitle: "Ready Stock",
         heroSubtitle: "Sepatu hype original harga pelajar, sikat sebelum diambil orang!",
         filterAll: "Semua Produk",
         filterFav: "Favorit",
@@ -48,7 +48,7 @@ const resources = {
   en: {
     translation: {
       home: {
-        heroTitle: "Ready Stock.",
+        heroTitle: "Ready Stock",
         heroSubtitle: "Original hype sneakers at student prices, grab them before they're gone!",
         filterAll: "All Products",
         filterFav: "Favorites",

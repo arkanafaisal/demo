@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import type { Product } from '../store/mockData';
 import { ProductDetailInfo } from './ProductDetailInfo';
+import { useScrollLock } from '../hooks/useScrollLock';
 
 interface ProductDetailModalProps {
   isOpen: boolean;
@@ -12,6 +13,8 @@ interface ProductDetailModalProps {
 }
 
 export function ProductDetailModal({ isOpen, onClose, product, activeImageIndex, handleScroll }: ProductDetailModalProps) {
+  useScrollLock(isOpen);
+
   return (
     <AnimatePresence>
       {isOpen && (
