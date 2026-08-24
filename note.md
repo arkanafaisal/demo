@@ -8,3 +8,7 @@ tag
 slider
 scrollbar
 hide minus
+
+pc & tablet search modal
+
+product details modal: lock scroll, layered modal position & size
