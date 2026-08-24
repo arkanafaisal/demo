@@ -2,8 +2,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import type { Product } from '../store/mockData';
 import { ProductDetailInfo } from './ProductDetailInfo';
-import { ProductPurchaseOptions } from './ProductPurchaseOptions';
-import { useState } from 'react';
 
 interface ProductDetailModalProps {
   isOpen: boolean;
@@ -14,13 +12,6 @@ interface ProductDetailModalProps {
 }
 
 export function ProductDetailModal({ isOpen, onClose, product, activeImageIndex, handleScroll }: ProductDetailModalProps) {
-  const [isPurchaseModalOpen, setIsPurchaseModalOpen] = useState(false);
-
-  const handleClose = () => {
-    setIsPurchaseModalOpen(false);
-    onClose();
-  };
-
   return (
     <AnimatePresence>
       {isOpen && (
@@ -30,7 +21,7 @@ export function ProductDetailModal({ isOpen, onClose, product, activeImageIndex,
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 bg-black/60 backdrop-blur-sm" 
-            onClick={handleClose}
+            onClick={onClose}
           />
           <motion.div 
             initial={{ y: "100%" }}
@@ -43,7 +34,7 @@ export function ProductDetailModal({ isOpen, onClose, product, activeImageIndex,
             <div className="w-full flex justify-center pt-4 pb-2 shrink-0 bg-background sticky top-0 z-10">
               <div className="w-12 h-1.5 bg-muted rounded-full sm:hidden" />
               <button 
-                onClick={handleClose}
+                onClick={onClose}
                 className="hidden sm:block absolute right-4 top-4 p-2 bg-muted rounded-full hover:bg-muted/80 transition-colors"
               >
                 <X className="w-4 h-4" />
@@ -57,54 +48,10 @@ export function ProductDetailModal({ isOpen, onClose, product, activeImageIndex,
                 product={product} 
                 activeImageIndex={activeImageIndex} 
                 handleScroll={handleScroll} 
-                onOpenPurchaseModal={() => setIsPurchaseModalOpen(true)}
+                onClose={onClose}
               />
-
-              {/* Separator (Mobile only) */}
-              <div className="w-full h-px bg-border/50 shrink-0 md:hidden mt-6 mb-6" />
-              
-              {/* Purchase Options (Mobile only) */}
-              <div className="w-full md:hidden">
-                <ProductPurchaseOptions 
-                  product={product} 
-                  onClose={handleClose} 
-                />
-              </div>
               
             </div>
-
-            {/* Layered Purchase Modal for PC */}
-            <AnimatePresence>
-              {isPurchaseModalOpen && (
-                <div className="absolute inset-0 z-50 hidden md:flex items-center justify-center p-4">
-                  <motion.div 
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="absolute inset-0 bg-background/80 backdrop-blur-sm" 
-                    onClick={() => setIsPurchaseModalOpen(false)}
-                  />
-                  <motion.div 
-                    initial={{ opacity: 0, scale: 0.95, y: 10 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.95, y: 10 }}
-                    className="relative z-10 w-full max-w-sm bg-card border border-border shadow-2xl rounded-3xl p-6 flex flex-col"
-                  >
-                    <button 
-                      onClick={() => setIsPurchaseModalOpen(false)}
-                      className="absolute right-4 top-4 p-2 bg-muted rounded-full hover:bg-muted/80 transition-colors"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                    <h3 className="text-xl font-bold mb-6 text-center">Purchase Options</h3>
-                    <ProductPurchaseOptions 
-                      product={product} 
-                      onClose={handleClose} 
-                    />
-                  </motion.div>
-                </div>
-              )}
-            </AnimatePresence>
           </motion.div>
         </div>
       )}

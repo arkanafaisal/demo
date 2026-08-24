@@ -20,7 +20,7 @@ export function ProductPurchaseOptions({ product, onClose }: ProductPurchaseOpti
   const waHref = `https://wa.me/${product.whatsapp || siteConfig.brand.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
 
   return (
-    <div className="flex flex-col gap-3 shrink-0 w-full md:w-64">
+    <div className="flex flex-col gap-3 shrink-0 w-full">
       <p className="text-center md:text-left text-sm font-semibold text-muted-foreground mb-1 md:mb-2">
         {t('modal.subtitle')}
       </p>
