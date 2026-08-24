@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, ShoppingBag, ImageOff, Heart } from 'lucide-react';
+import { MessageCircle, ShoppingBag, ImageOff, Heart, X } from 'lucide-react';
 import type { Product } from '../store/mockData';
 import { useState, useEffect } from 'react';
 import { cn } from '../lib/utils';
@@ -50,9 +50,10 @@ export function ProductCard({ product }: ProductCardProps) {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
-        className="relative bg-card text-card-foreground border-2 border-border/50 rounded-2xl overflow-hidden shadow-sm flex flex-col"
+        onClick={() => setIsDrawerOpen(true)}
+        className="relative bg-card dark:bg-muted/10 text-card-foreground border border-muted-foreground/20 hover:border-muted-foreground/40 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 rounded-2xl overflow-hidden flex flex-col cursor-pointer group"
       >
-        <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden group">
+        <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden">
           
           {/* Heart Button */}
           <button 
@@ -130,46 +131,31 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="p-2 sm:p-3.5 flex flex-col flex-1">
           <div className="flex flex-col gap-1.5 sm:gap-3 flex-1">
             <div>
-              <h3 className="font-bold text-xs sm:text-base line-clamp-2 leading-tight">{product.name}</h3>
+              <h3 className="font-bold text-xs sm:text-base line-clamp-2 leading-tight h-[2.5em]">{product.name}</h3>
             </div>
 
-            {(product.size || product.plus || product.minus) && (
-              <div className="flex flex-wrap gap-1 sm:gap-1.5 text-[9px] sm:text-xs font-medium items-start">
+            {(product.size || product.plus) && (
+              <div className="flex flex-nowrap gap-1 sm:gap-1.5 text-[9px] sm:text-xs font-medium items-center overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] w-full pointer-events-auto">
                 {product.size && (
-                  <span className="bg-secondary text-secondary-foreground px-1.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-md truncate max-w-full leading-tight">
+                  <span className="shrink-0 bg-secondary text-secondary-foreground px-1.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-md leading-tight">
                     {t('productCard.sizePrefix')} {product.size}
                   </span>
                 )}
                 {product.plus && (
-                  <span className="bg-secondary text-secondary-foreground px-1.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-md truncate max-w-full leading-tight">
+                  <span className="shrink-0 bg-secondary text-secondary-foreground px-1.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-md leading-tight">
                     {product.plus}
-                  </span>
-                )}
-                {product.minus && (
-                  <span className="bg-destructive/10 text-destructive px-1.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-md border border-destructive/20 truncate max-w-full leading-tight font-bold">
-                    {product.minus}
                   </span>
                 )}
               </div>
             )}
           </div>
-
-          {!product.isSoldOut && (
-            <button 
-              onClick={() => setIsDrawerOpen(true)}
-              className="w-full mt-2.5 sm:mt-4 bg-primary text-primary-foreground hover:brightness-110 active:scale-[0.98] transition-all py-2 sm:py-2.5 rounded-lg sm:rounded-xl font-bold flex items-center justify-center gap-1 sm:gap-1.5 shadow-sm shadow-primary/20 shrink-0 text-[11px] sm:text-sm"
-            >
-              <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              {t('productCard.buyButton')}
-            </button>
-          )}
         </div>
       </motion.div>
 
-      {/* Drawer Purchase Options */}
+      {/* Drawer Product Detail & Purchase Options */}
       <AnimatePresence>
         {isDrawerOpen && (
-          <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
+          <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -182,40 +168,81 @@ export function ProductCard({ product }: ProductCardProps) {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="relative z-50 w-full max-w-md bg-background rounded-t-[2.5rem] sm:rounded-[2rem] p-6 pb-12 sm:pb-6 shadow-2xl border-t border-border"
+              className="relative z-50 w-full max-w-md bg-background rounded-t-[2.5rem] sm:rounded-[2rem] shadow-2xl border-t border-border overflow-hidden flex flex-col max-h-[90vh]"
             >
-              <div className="w-12 h-1.5 bg-muted mx-auto rounded-full mb-8" />
-              
-              <h2 className="text-xl font-bold text-center mb-1 line-clamp-2">
-                {t('modal.titleTemplate', { productName: product.name })}
-              </h2>
-              <p className="text-muted-foreground text-center text-sm mb-6 px-4">
-                {t('modal.subtitle')}
-              </p>
-              
-              <div className="flex flex-col gap-3">
-                <a 
-                  href={waHref}
-                  target="_blank"
-                  rel="noreferrer"
+              {/* Close / Drag Handle */}
+              <div className="w-full flex justify-center pt-4 pb-2 shrink-0 bg-background sticky top-0 z-10">
+                <div className="w-12 h-1.5 bg-muted rounded-full" />
+                <button 
                   onClick={() => setIsDrawerOpen(false)}
-                  className="flex items-center justify-center gap-3 w-full bg-[#25D366] text-white hover:bg-[#20bd5a] py-3.5 rounded-2xl font-bold text-lg transition-transform active:scale-95"
+                  className="absolute right-4 top-4 p-2 bg-muted rounded-full hover:bg-muted/80 transition-colors"
                 >
-                  <MessageCircle className="w-5 h-5" />
-                  {t('modal.waButton')}
-                </a>
-                {product.shopeeLink && (
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              
+              <div className="overflow-y-auto px-6 pb-8 flex flex-col gap-6 [&::-webkit-scrollbar]:hidden">
+                {/* Full Details Modal Content */}
+                <div className="flex flex-col items-center gap-4">
+                  {product.images.length > 0 && (
+                    <div className="w-1/2 aspect-[3/4] rounded-2xl overflow-hidden bg-muted relative shadow-sm border border-border/50 shrink-0">
+                      <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover object-center" />
+                    </div>
+                  )}
+                  
+                  <h2 className="text-xl sm:text-2xl font-bold text-center leading-tight">
+                    {product.name}
+                  </h2>
+                  
+                  {/* Expanded Tags without truncation */}
+                  <div className="flex flex-wrap justify-center gap-2 mt-1">
+                    {product.size && (
+                      <span className="bg-secondary text-secondary-foreground px-3 py-1.5 rounded-lg text-sm font-medium">
+                        {t('productCard.sizePrefix')} {product.size}
+                      </span>
+                    )}
+                    {product.plus && (
+                      <span className="bg-secondary text-secondary-foreground px-3 py-1.5 rounded-lg text-sm font-medium text-center">
+                        {product.plus}
+                      </span>
+                    )}
+                    {product.minus && (
+                      <span className="bg-destructive/10 text-destructive px-3 py-1.5 rounded-lg border border-destructive/20 text-sm font-bold text-center">
+                        {product.minus}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="w-full h-px bg-border/50 my-2 shrink-0" />
+                
+                <div className="flex flex-col gap-2 shrink-0">
+                  <p className="text-center text-sm font-semibold text-muted-foreground mb-2">
+                    {t('modal.subtitle')}
+                  </p>
                   <a 
-                    href={product.shopeeLink}
+                    href={waHref}
                     target="_blank"
                     rel="noreferrer"
                     onClick={() => setIsDrawerOpen(false)}
-                    className="flex items-center justify-center gap-3 w-full bg-[#EE4D2D] text-white hover:bg-[#d74325] py-3.5 rounded-2xl font-bold text-lg transition-transform active:scale-95"
+                    className="flex items-center justify-center gap-3 w-full bg-[#25D366] text-white hover:bg-[#20bd5a] py-3.5 rounded-2xl font-bold text-lg transition-transform active:scale-95 shadow-md shadow-[#25D366]/20"
                   >
-                    <ShoppingBag className="w-5 h-5" />
-                    {t('modal.shopeeButton')}
+                    <MessageCircle className="w-5 h-5" />
+                    {t('modal.waButton')}
                   </a>
-                )}
+                  {product.shopeeLink && (
+                    <a 
+                      href={product.shopeeLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => setIsDrawerOpen(false)}
+                      className="flex items-center justify-center gap-3 w-full bg-[#EE4D2D] text-white hover:bg-[#d74325] py-3.5 rounded-2xl font-bold text-lg transition-transform active:scale-95 shadow-md shadow-[#EE4D2D]/20"
+                    >
+                      <ShoppingBag className="w-5 h-5" />
+                      {t('modal.shopeeButton')}
+                    </a>
+                  )}
+                </div>
               </div>
             </motion.div>
           </div>
