@@ -64,7 +64,7 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
 
               <div className="flex items-center justify-between p-4 bg-muted/50 rounded-2xl border border-border/50">
                 <div className="flex items-center gap-3">
-                  <Globe className="w-5 h-5 text-blue-500" />
+                  <Globe className="w-5 h-5 text-primary" />
                   <span className="font-semibold">{t('settings.language')}</span>
                 </div>
                 <button 

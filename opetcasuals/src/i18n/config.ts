@@ -22,7 +22,7 @@ const resources = {
       nav: {
         home: "Beranda",
         wishlist: "Wishlist",
-        searchPlaceholder: "Fitur pencarian akan segera hadir!",
+        searchPlaceholder: "Cari (ex: Samba, Dunk Low)...",
       },
       productCard: {
         soldOutBadge: "SOLD OUT",
@@ -57,7 +57,7 @@ const resources = {
       nav: {
         home: "Home",
         wishlist: "Wishlist",
-        searchPlaceholder: "Search feature coming soon!",
+        searchPlaceholder: "Search (ex: Samba, Dunk Low)...",
       },
       productCard: {
         soldOutBadge: "SOLD OUT",

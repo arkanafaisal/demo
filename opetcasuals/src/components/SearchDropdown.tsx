@@ -29,11 +29,12 @@ export function SearchDropdown() {
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: 'auto', opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
-          className="absolute left-0 right-0 top-[100%] border-b border-border/50 bg-background/95 backdrop-blur-xl shadow-lg overflow-hidden"
+          className="absolute left-0 right-0 top-[100%] border-b border-border/50 md:border-none bg-background/95 md:bg-transparent backdrop-blur-xl md:backdrop-blur-none shadow-lg md:shadow-none overflow-hidden md:overflow-visible flex justify-center"
         >
-          <div className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-4 py-5 flex flex-col gap-5">
-            
-            {/* Search Input */}
+          <div className="w-full max-w-md md:max-w-3xl lg:max-w-6xl mx-auto md:px-4 md:flex md:justify-end">
+            <div className="w-full md:w-[360px] px-4 py-5 md:py-4 md:mt-2 flex flex-col gap-5 md:bg-background/95 md:backdrop-blur-xl md:border md:border-border/50 md:rounded-2xl md:shadow-2xl">
+              
+              {/* Search Input */}
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted-foreground">
                 <Search className="h-5 w-5" />
@@ -43,7 +44,7 @@ export function SearchDropdown() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t('home.searchPlaceholder') || "Cari nama sepatu..."}
+                placeholder={t('nav.searchPlaceholder') || "Cari nama sepatu..."}
                 className="block w-full pl-10 pr-10 py-3 bg-muted/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all font-medium"
               />
               {searchQuery && (
@@ -75,6 +76,7 @@ export function SearchDropdown() {
               </div>
             </div>
 
+            </div>
           </div>
         </motion.div>
       )}

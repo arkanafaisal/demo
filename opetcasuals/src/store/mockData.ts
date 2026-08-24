@@ -38,12 +38,12 @@ export function generateMockProducts(count: number = 10): Product[] {
        return `${url}?w=${randomWidth}&h=${randomHeight}&fit=crop&q=80`;
     });
 
-    const isSoldOut = Math.random() > 0.8;
+    const isSoldOut = faker.datatype.boolean({ probability: 0.2 });
     
     // Determine random variations
-    const hasSize = Math.random() > 0.2;
-    const hasPlus = Math.random() > 0.3;
-    const hasMinus = Math.random() > 0.5;
+    const hasSize = faker.datatype.boolean({ probability: 0.8 });
+    const hasPlus = faker.datatype.boolean({ probability: 0.7 });
+    const hasMinus = faker.datatype.boolean({ probability: 0.5 });
 
     return {
       id: faker.string.uuid(),
@@ -54,7 +54,7 @@ export function generateMockProducts(count: number = 10): Product[] {
       size: hasSize ? faker.number.int({ min: 36, max: 45 }).toString() : undefined,
       plus: hasPlus ? faker.helpers.arrayElements(PLUS_OPTIONS, faker.number.int({ min: 2, max: 5 })) : undefined,
       minus: hasMinus ? faker.helpers.arrayElement(['No Box', 'Replacement Box', 'Need Wash', 'Yellowing', 'Slight Heel Drag']) : undefined,
-      shopeeLink: Math.random() > 0.3 ? 'https://shopee.co.id' : undefined,
+      shopeeLink: faker.datatype.boolean({ probability: 0.7 }) ? 'https://shopee.co.id' : undefined,
       whatsapp: '6281234567890',
     };
   });
