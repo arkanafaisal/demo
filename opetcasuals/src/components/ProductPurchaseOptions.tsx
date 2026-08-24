@@ -1,0 +1,51 @@
+import { MessageCircle, ShoppingBag } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { siteConfig } from '../i18n/config';
+import type { Product } from '../store/mockData';
+
+interface ProductPurchaseOptionsProps {
+  product: Product;
+  onClose: () => void;
+}
+
+export function ProductPurchaseOptions({ product, onClose }: ProductPurchaseOptionsProps) {
+  const { t } = useTranslation();
+
+  const waMessage = t('modal.waMessageTemplate', {
+    brandName: siteConfig.brand.name,
+    productName: product.name,
+    productSize: product.size ? `(${t('productCard.sizePrefix')} ${product.size}) ` : '',
+  });
+
+  const waHref = `https://wa.me/${product.whatsapp || siteConfig.brand.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
+
+  return (
+    <div className="flex flex-col gap-3 shrink-0 w-full md:w-64 md:justify-center">
+      <p className="text-center md:text-left text-sm font-semibold text-muted-foreground mb-1 md:mb-2">
+        {t('modal.subtitle')}
+      </p>
+      <a 
+        href={waHref}
+        target="_blank"
+        rel="noreferrer"
+        onClick={onClose}
+        className="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white hover:bg-[#20bd5a] py-3 rounded-2xl font-bold text-sm sm:text-base transition-transform active:scale-95 shadow-md shadow-[#25D366]/20"
+      >
+        <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
+        {t('modal.waButton')}
+      </a>
+      {product.shopeeLink && (
+        <a 
+          href={product.shopeeLink}
+          target="_blank"
+          rel="noreferrer"
+          onClick={onClose}
+          className="flex items-center justify-center gap-2 w-full bg-[#EE4D2D] text-white hover:bg-[#d74325] py-3 rounded-2xl font-bold text-sm sm:text-base transition-transform active:scale-95 shadow-md shadow-[#EE4D2D]/20"
+        >
+          <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
+          {t('modal.shopeeButton')}
+        </a>
+      )}
+    </div>
+  );
+}

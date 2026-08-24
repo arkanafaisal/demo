@@ -1,11 +1,11 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, ShoppingBag, ImageOff, Heart, X } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ImageOff, Heart } from 'lucide-react';
 import type { Product } from '../store/mockData';
 import { useState, useEffect, useRef } from 'react';
 import { cn } from '../lib/utils';
-import { siteConfig } from '../i18n/config';
 import { useTranslation } from 'react-i18next';
 import { useWishlistStore } from '../store/wishlistStore';
+import { ProductDetailModal } from './ProductDetailModal';
 
 interface ProductCardProps {
   product: Product;
@@ -102,14 +102,6 @@ export function ProductCard({ product }: ProductCardProps) {
       }
     }
   };
-
-  const waMessage = t('modal.waMessageTemplate', {
-    brandName: siteConfig.brand.name,
-    productName: product.name,
-    productSize: product.size ? `(${t('productCard.sizePrefix')} ${product.size}) ` : '',
-  });
-
-  const waHref = `https://wa.me/${product.whatsapp || siteConfig.brand.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
 
   return (
     <>
@@ -223,142 +215,13 @@ export function ProductCard({ product }: ProductCardProps) {
       </motion.div>
 
       {/* Drawer Product Detail & Purchase Options */}
-      <AnimatePresence>
-        {isDrawerOpen && (
-          <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm" 
-              onClick={() => setIsDrawerOpen(false)}
-            />
-            <motion.div 
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="relative z-50 w-full max-w-md sm:max-w-2xl md:max-w-4xl bg-background rounded-t-[2.5rem] sm:rounded-[2rem] shadow-2xl border-t sm:border border-border overflow-hidden flex flex-col max-h-[80vh] sm:max-h-[85vh]"
-            >
-              {/* Close / Drag Handle */}
-              <div className="w-full flex justify-center pt-4 pb-2 shrink-0 bg-background sticky top-0 z-10">
-                <div className="w-12 h-1.5 bg-muted rounded-full sm:hidden" />
-                <button 
-                  onClick={() => setIsDrawerOpen(false)}
-                  className="hidden sm:block absolute right-4 top-4 p-2 bg-muted rounded-full hover:bg-muted/80 transition-colors"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-              
-              <div className="overflow-y-auto px-6 sm:px-8 md:px-10 pb-8 flex flex-col md:flex-row gap-6 md:gap-10 w-full [&::-webkit-scrollbar]:hidden items-center md:items-stretch">
-                
-                {/* Product Details (Selalu Flex Col) */}
-                <div className="flex flex-col items-center gap-5 sm:gap-6 flex-1 w-full">
-                  
-                  {/* Image Carousel */}
-                  {product.images.length > 0 && (
-                    <div className="w-2/3 sm:w-1/2 md:w-3/5 max-w-[280px] shrink-0 aspect-[3/4] rounded-2xl overflow-hidden bg-muted shadow-sm border border-border/50 relative">
-                      
-                      <div 
-                        onScroll={handleScroll}
-                        className={cn(
-                          "absolute inset-0 flex snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]",
-                          product.images.length === 1 ? "overflow-x-hidden" : "overflow-x-auto"
-                        )}
-                      >
-                        {product.images.map((img, idx) => (
-                          <div key={`modal-${img}-${idx}`} className="w-full h-full shrink-0 snap-center relative bg-muted">
-                            <img 
-                              src={img} 
-                              alt={`${product.name} - Slide ${idx + 1}`}
-                              className="w-full h-full object-cover object-center"
-                            />
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Active Dots Indicator */}
-                      {product.images.length > 1 && (
-                        <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 pointer-events-none z-10">
-                          {product.images.map((_, idx) => (
-                            <div 
-                              key={`dot-${idx}`} 
-                              className={cn(
-                                "h-1.5 rounded-full shadow-sm transition-all duration-300",
-                                activeImageIndex === idx ? "w-4 bg-white" : "w-1.5 bg-white/50"
-                              )} 
-                            />
-                          ))}
-                        </div>
-                      )}
-
-                    </div>
-                  )}
-                  
-                  {/* Title & Tags */}
-                  <div className="flex flex-col items-center gap-3 sm:gap-4 w-full">
-                    <h2 className="text-lg sm:text-2xl font-bold text-center leading-tight">
-                      {product.name}
-                    </h2>
-                    
-                    {/* Expanded Tags */}
-                    <div className="flex flex-wrap justify-center gap-2 mt-1">
-                      {product.size && (
-                        <span className="bg-secondary text-secondary-foreground px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium">
-                          {t('productCard.sizePrefix')} {product.size}
-                        </span>
-                      )}
-                      {product.plus && product.plus.map((p, i) => (
-                        <span key={i} className="bg-secondary text-secondary-foreground px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-center">
-                          {p}
-                        </span>
-                      ))}
-                      {product.minus && (
-                        <span className="bg-destructive/10 text-destructive px-3 py-1.5 rounded-lg border border-destructive/20 text-xs sm:text-sm font-bold text-center">
-                          {product.minus}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Separator (Horizontal on Mobile, Vertical on PC) */}
-                <div className="w-full h-px md:w-px md:h-auto md:min-h-full bg-border/50 shrink-0" />
-                
-                {/* Purchase Options */}
-                <div className="flex flex-col gap-3 shrink-0 w-full md:w-64 md:justify-center">
-                  <p className="text-center md:text-left text-sm font-semibold text-muted-foreground mb-1 md:mb-2">
-                    {t('modal.subtitle')}
-                  </p>
-                  <a 
-                    href={waHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => setIsDrawerOpen(false)}
-                    className="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white hover:bg-[#20bd5a] py-3 rounded-2xl font-bold text-sm sm:text-base transition-transform active:scale-95 shadow-md shadow-[#25D366]/20"
-                  >
-                    <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
-                    {t('modal.waButton')}
-                  </a>
-                  {product.shopeeLink && (
-                    <a 
-                      href={product.shopeeLink}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={() => setIsDrawerOpen(false)}
-                      className="flex items-center justify-center gap-2 w-full bg-[#EE4D2D] text-white hover:bg-[#d74325] py-3 rounded-2xl font-bold text-sm sm:text-base transition-transform active:scale-95 shadow-md shadow-[#EE4D2D]/20"
-                    >
-                      <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
-                      {t('modal.shopeeButton')}
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+      <ProductDetailModal
+        isOpen={isDrawerOpen}
+        onClose={() => setIsDrawerOpen(false)}
+        product={product}
+        activeImageIndex={activeImageIndex}
+        handleScroll={handleScroll}
+      />
     </>
   );
 }
