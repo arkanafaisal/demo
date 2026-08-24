@@ -15,8 +15,9 @@ export default function App() {
   
   const { t } = useTranslation();
   const theme = useThemeStore((state) => state.theme);
-  const wishlistedIds = useWishlistStore(state => state.wishlistedIds);
-  const filterMode = useUIStore(state => state.filterMode);
+  const wishlistedIds = useWishlistStore((state) => state.wishlistedIds);
+  const filterMode = useUIStore((state) => state.filterMode);
+  const searchQuery = useUIStore((state) => state.searchQuery);
 
   useEffect(() => {
     const root = window.document.documentElement;
@@ -30,9 +31,28 @@ export default function App() {
     setProducts(sortedProducts);
   }, []);
 
-  const displayProducts = filterMode === 'all' 
-    ? products 
-    : products.filter(p => wishlistedIds.includes(p.id));
+  const displayProducts = products.filter(p => {
+    // 1. Filter by Wishlist if mode is 'wishlist'
+    if (filterMode === 'wishlist' && !wishlistedIds.includes(p.id)) {
+      return false;
+    }
+    
+    // 2. Filter by Search Query
+    if (searchQuery.trim() !== '') {
+      const q = searchQuery.toLowerCase();
+      // Search in name, size, plus tags, and minus tags
+      const matchName = p.name.toLowerCase().includes(q);
+      const matchSize = p.size?.toLowerCase().includes(q);
+      const matchPlus = p.plus?.some(tag => tag.toLowerCase().includes(q));
+      const matchMinus = p.minus?.toLowerCase().includes(q);
+      
+      if (!matchName && !matchSize && !matchPlus && !matchMinus) {
+        return false;
+      }
+    }
+    
+    return true;
+  });
 
   return (
     <div className="min-h-screen bg-muted/20 text-foreground font-sans pb-10 selection:bg-primary/30">
@@ -53,8 +73,17 @@ export default function App() {
         {/* Product Grid */}
         {displayProducts.length === 0 ? (
           <div className="py-20 text-center flex flex-col items-center opacity-50">
-            <Heart className="w-16 h-16 mb-4 text-muted-foreground" />
-            <p className="font-bold text-lg">{t('home.emptyFav')}</p>
+            {searchQuery ? (
+              <>
+                <p className="font-bold text-lg">Pencarian tidak ditemukan</p>
+                <p className="text-sm mt-2">Coba kata kunci lain atau hapus filter</p>
+              </>
+            ) : (
+              <>
+                <Heart className="w-16 h-16 mb-4 text-muted-foreground" />
+                <p className="font-bold text-lg">{t('home.emptyFav')}</p>
+              </>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3 md:gap-4 lg:gap-6">

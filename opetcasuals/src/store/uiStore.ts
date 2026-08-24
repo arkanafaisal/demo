@@ -5,6 +5,8 @@ interface UIState {
   setFilterMode: (mode: 'all' | 'wishlist') => void;
   isSearchOpen: boolean;
   toggleSearch: () => void;
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
 }
 
 export const useUIStore = create<UIState>((set) => ({
@@ -12,4 +14,6 @@ export const useUIStore = create<UIState>((set) => ({
   setFilterMode: (mode) => set({ filterMode: mode }),
   isSearchOpen: false,
   toggleSearch: () => set((state) => ({ isSearchOpen: !state.isSearchOpen })),
+  searchQuery: '',
+  setSearchQuery: (query) => set({ searchQuery: query }),
 }));
