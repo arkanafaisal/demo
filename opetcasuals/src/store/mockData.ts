@@ -8,7 +8,7 @@ export interface Product {
   isSoldOut: boolean;
   size?: string;
   plus?: string[];
-  minus?: string;
+  minus?: string[];
   shopeeLink?: string;
   whatsapp?: string; // Optional custom WA number
 }
@@ -29,6 +29,7 @@ const SHOE_IMAGES = [
 const PLUS_OPTIONS = ['Original Box', 'Extra Laces', 'Receipt', 'Cleaned', 'No Yellowing', 'Good Condition', 'Rare Item', 'Limited Edition', 'VNDS', 'Authentic'];
 
 export function generateMockProducts(count: number = 10): Product[] {
+  faker.seed(123);
   return Array.from({ length: count }).map(() => {
     const imageCount = faker.number.int({ min: 1, max: 3 });
     // Mengambil foto sepatu asli, lalu menambahkan parameter resolusi acak untuk menguji CSS
@@ -52,8 +53,8 @@ export function generateMockProducts(count: number = 10): Product[] {
       isWishlisted: false, // Handled by global state now
       isSoldOut,
       size: hasSize ? faker.number.int({ min: 36, max: 45 }).toString() : undefined,
-      plus: hasPlus ? faker.helpers.arrayElements(PLUS_OPTIONS, faker.number.int({ min: 2, max: 5 })) : undefined,
-      minus: hasMinus ? faker.helpers.arrayElement(['No Box', 'Replacement Box', 'Need Wash', 'Yellowing', 'Slight Heel Drag']) : undefined,
+      plus: hasPlus ? faker.helpers.arrayElements(PLUS_OPTIONS, faker.number.int({ min: 3, max: 8 })) : undefined,
+      minus: hasMinus ? faker.helpers.arrayElements(['No Box', 'Replacement Box', 'Need Wash', 'Yellowing', 'Slight Heel Drag', 'Insole Replacement', 'Reglue', 'Scratches'], faker.number.int({ min: 2, max: 5 })) : undefined,
       shopeeLink: faker.datatype.boolean({ probability: 0.7 }) ? 'https://shopee.co.id' : undefined,
       whatsapp: '6281234567890',
     };

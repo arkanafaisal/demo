@@ -74,11 +74,11 @@ export function ProductDetailInfo({ product, activeImageIndex, handleScroll, onC
               {p}
             </span>
           ))}
-          {product.minus && (
-            <span className="bg-destructive/10 text-destructive px-3 py-1.5 rounded-lg border border-destructive/20 text-xs sm:text-sm font-bold text-center">
-              {product.minus}
+          {product.minus && product.minus.map((m, i) => (
+            <span key={`modal-minus-${i}`} className="bg-destructive/10 text-destructive px-3 py-1.5 rounded-lg border border-destructive/20 text-xs sm:text-sm font-bold text-center">
+              {m}
             </span>
-          )}
+          ))}
         </div>
         
         {/* Inline Purchase Options (Mobile & PC) */}

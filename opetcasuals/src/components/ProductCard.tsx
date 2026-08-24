@@ -106,9 +106,10 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <>
       <motion.div 
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-50px" }}
+        viewport={{ once: true, margin: "150px" }}
+        transition={{ duration: 0.35, ease: "easeOut" }}
         onClick={() => setIsDrawerOpen(true)}
         className="relative bg-card dark:bg-muted/10 text-card-foreground border border-muted-foreground/20 hover:border-muted-foreground/40 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 rounded-2xl overflow-hidden flex flex-col cursor-pointer group"
       >
@@ -193,7 +194,7 @@ export function ProductCard({ product }: ProductCardProps) {
               <h3 className="font-bold text-xs sm:text-base line-clamp-2 leading-tight h-[2.5em]">{product.name}</h3>
             </div>
 
-            {(product.size || product.plus) && (
+            {(product.size || product.plus || product.minus) && (
               <div 
                 ref={tagsScrollRef}
                 className="flex flex-nowrap gap-1 sm:gap-1.5 text-[9px] sm:text-xs font-medium items-center overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] w-full pointer-events-auto"
@@ -204,8 +205,13 @@ export function ProductCard({ product }: ProductCardProps) {
                   </span>
                 )}
                 {product.plus && product.plus.map((p, i) => (
-                  <span key={i} className="shrink-0 bg-secondary text-secondary-foreground px-1.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-md leading-tight">
+                  <span key={`plus-${i}`} className="shrink-0 bg-secondary text-secondary-foreground px-1.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-md leading-tight">
                     {p}
+                  </span>
+                ))}
+                {product.minus && product.minus.map((m, i) => (
+                  <span key={`minus-${i}`} className="shrink-0 bg-destructive/10 text-destructive px-1.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-md border border-destructive/20 leading-tight font-bold">
+                    {m}
                   </span>
                 ))}
               </div>

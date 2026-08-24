@@ -13,7 +13,7 @@ export function TopNav() {
 
   return (
     <>
-      <nav className="border-b border-border bg-background/80 backdrop-blur-xl sticky top-0 z-50">
+      <nav className="border-b border-border bg-background sticky top-0 z-50">
         <div className="max-w-md md:max-w-3xl lg:max-w-6xl w-full mx-auto px-4 h-16 flex items-center justify-between relative z-10">
           <div className="flex items-center gap-3 font-black text-xl tracking-tight">
             <Logo className="w-10 h-10" />
