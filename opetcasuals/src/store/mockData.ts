@@ -4,10 +4,11 @@ export interface Product {
   id: string;
   name: string;
   images: string[];
-  size?: string;
-  minus?: string;
-  plus?: string;
+  isWishlisted: boolean;
   isSoldOut: boolean;
+  size?: string;
+  plus?: string[];
+  minus?: string;
   shopeeLink?: string;
   whatsapp?: string; // Optional custom WA number
 }
@@ -25,6 +26,8 @@ const SHOE_IMAGES = [
   "https://images.unsplash.com/photo-1608231387042-66d1773070a5", // Potret
 ];
 
+const PLUS_OPTIONS = ['Original Box', 'Extra Laces', 'Receipt', 'Cleaned', 'No Yellowing', 'Good Condition', 'Rare Item', 'Limited Edition', 'VNDS', 'Authentic'];
+
 export function generateMockProducts(count: number = 10): Product[] {
   return Array.from({ length: count }).map(() => {
     const imageCount = faker.number.int({ min: 1, max: 3 });
@@ -35,16 +38,24 @@ export function generateMockProducts(count: number = 10): Product[] {
        return `${url}?w=${randomWidth}&h=${randomHeight}&fit=crop&q=80`;
     });
 
+    const isSoldOut = Math.random() > 0.8;
+    
+    // Determine random variations
+    const hasSize = Math.random() > 0.2;
+    const hasPlus = Math.random() > 0.3;
+    const hasMinus = Math.random() > 0.5;
+
     return {
       id: faker.string.uuid(),
-      name: faker.commerce.productName(),
+      name: faker.commerce.productName() + ' ' + faker.commerce.productAdjective(),
       images,
-      size: faker.helpers.maybe(() => faker.helpers.arrayElement(['39', '40', '41', '42', '43', '44', '42.5', 'US 9']), { probability: 0.8 }),
-      minus: faker.helpers.maybe(() => faker.lorem.words({ min: 2, max: 8 }), { probability: 0.3 }),
-      plus: faker.helpers.maybe(() => faker.lorem.words({ min: 2, max: 5 }), { probability: 0.4 }),
-      isSoldOut: faker.datatype.boolean({ probability: 0.2 }),
-      shopeeLink: faker.helpers.maybe(() => 'https://shopee.co.id/opetcasuals', { probability: 0.7 }),
-      whatsapp: faker.helpers.maybe(() => '6281234567890', { probability: 0.1 }),
+      isWishlisted: false, // Handled by global state now
+      isSoldOut,
+      size: hasSize ? faker.number.int({ min: 36, max: 45 }).toString() : undefined,
+      plus: hasPlus ? faker.helpers.arrayElements(PLUS_OPTIONS, faker.number.int({ min: 2, max: 5 })) : undefined,
+      minus: hasMinus ? faker.helpers.arrayElement(['No Box', 'Replacement Box', 'Need Wash', 'Yellowing', 'Slight Heel Drag']) : undefined,
+      shopeeLink: Math.random() > 0.3 ? 'https://shopee.co.id' : undefined,
+      whatsapp: '6281234567890',
     };
   });
 }

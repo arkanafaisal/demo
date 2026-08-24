@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, ShoppingBag, ImageOff, Heart, X } from 'lucide-react';
 import type { Product } from '../store/mockData';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { cn } from '../lib/utils';
 import { siteConfig } from '../i18n/config';
 import { useTranslation } from 'react-i18next';
@@ -19,11 +19,78 @@ export function ProductCard({ product }: ProductCardProps) {
   
   const { toggleWishlist, isWishlisted } = useWishlistStore();
   const wishlisted = isWishlisted(product.id);
+  
+  const tagsScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setImageErrors({});
     setActiveImageIndex(0);
   }, [product.images]);
+
+  // Auto-scroll logic for tags
+  useEffect(() => {
+    const el = tagsScrollRef.current;
+    if (!el) return;
+    
+    let animationFrameId: number;
+    let isPaused = false;
+    let pauseTimeout: NodeJS.Timeout;
+    let currentScroll = el.scrollLeft;
+
+    const scroll = () => {
+      if (!isPaused && el.scrollWidth > el.clientWidth) {
+        currentScroll += 0.4; // Kecepatan scroll
+        el.scrollLeft = currentScroll;
+        
+        // Jika sudah mentok di ujung kanan
+        if (Math.ceil(el.scrollLeft) >= el.scrollWidth - el.clientWidth) {
+          isPaused = true;
+          // Jeda sejenak di ujung kanan
+          setTimeout(() => {
+            if (el) {
+              el.scrollLeft = 0;
+              currentScroll = 0;
+            }
+            // Berikan jeda napas di awal (setelah reset) agar user bisa membaca tag pertama
+            setTimeout(() => {
+              isPaused = false;
+            }, 1500);
+          }, 1500);
+        }
+      } else {
+        // Saat sedang di-pause (user scroll manual), sinkronkan nilai float dengan posisi asli
+        currentScroll = el.scrollLeft;
+      }
+      animationFrameId = requestAnimationFrame(scroll);
+    };
+
+    // Mulai animasi setelah jeda baca awal
+    const initialDelay = setTimeout(() => {
+      animationFrameId = requestAnimationFrame(scroll);
+    }, 2000);
+
+    // Pause jika user berinteraksi
+    const handleInteraction = () => {
+      isPaused = true;
+      clearTimeout(pauseTimeout);
+      pauseTimeout = setTimeout(() => {
+        isPaused = false;
+      }, 2500); 
+    };
+
+    el.addEventListener('touchstart', handleInteraction, { passive: true });
+    el.addEventListener('mousedown', handleInteraction, { passive: true });
+    el.addEventListener('wheel', handleInteraction, { passive: true });
+
+    return () => {
+      clearTimeout(initialDelay);
+      cancelAnimationFrame(animationFrameId);
+      clearTimeout(pauseTimeout);
+      el.removeEventListener('touchstart', handleInteraction);
+      el.removeEventListener('mousedown', handleInteraction);
+      el.removeEventListener('wheel', handleInteraction);
+    };
+  }, []);
 
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
     const scrollLeft = e.currentTarget.scrollLeft;
@@ -135,17 +202,20 @@ export function ProductCard({ product }: ProductCardProps) {
             </div>
 
             {(product.size || product.plus) && (
-              <div className="flex flex-nowrap gap-1 sm:gap-1.5 text-[9px] sm:text-xs font-medium items-center overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] w-full pointer-events-auto">
+              <div 
+                ref={tagsScrollRef}
+                className="flex flex-nowrap gap-1 sm:gap-1.5 text-[9px] sm:text-xs font-medium items-center overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] w-full pointer-events-auto"
+              >
                 {product.size && (
                   <span className="shrink-0 bg-secondary text-secondary-foreground px-1.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-md leading-tight">
                     {t('productCard.sizePrefix')} {product.size}
                   </span>
                 )}
-                {product.plus && (
-                  <span className="shrink-0 bg-secondary text-secondary-foreground px-1.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-md leading-tight">
-                    {product.plus}
+                {product.plus && product.plus.map((p, i) => (
+                  <span key={i} className="shrink-0 bg-secondary text-secondary-foreground px-1.5 sm:px-2 py-0.5 sm:py-1 rounded sm:rounded-md leading-tight">
+                    {p}
                   </span>
-                )}
+                ))}
               </div>
             )}
           </div>
@@ -201,11 +271,11 @@ export function ProductCard({ product }: ProductCardProps) {
                         {t('productCard.sizePrefix')} {product.size}
                       </span>
                     )}
-                    {product.plus && (
-                      <span className="bg-secondary text-secondary-foreground px-3 py-1.5 rounded-lg text-sm font-medium text-center">
-                        {product.plus}
+                    {product.plus && product.plus.map((p, i) => (
+                      <span key={i} className="bg-secondary text-secondary-foreground px-3 py-1.5 rounded-lg text-sm font-medium text-center">
+                        {p}
                       </span>
-                    )}
+                    ))}
                     {product.minus && (
                       <span className="bg-destructive/10 text-destructive px-3 py-1.5 rounded-lg border border-destructive/20 text-sm font-bold text-center">
                         {product.minus}
