@@ -17,7 +17,8 @@ export default function App() {
   const { t } = useTranslation();
   const theme = useThemeStore((state) => state.theme);
   const wishlistedIds = useWishlistStore((state) => state.wishlistedIds);
-  const filterMode = useUIStore((state) => state.filterMode);
+  const showWishlistOnly = useUIStore((state) => state.showWishlistOnly);
+  const selectedTags = useUIStore((state) => state.selectedTags);
   const searchQuery = useUIStore((state) => state.searchQuery);
 
   useEffect(() => {
@@ -33,15 +34,23 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (filterMode === 'wishlist') {
+    if (showWishlistOnly) {
       setWishlistSnapshot(wishlistedIds);
     }
-  }, [filterMode]);
+  }, [showWishlistOnly]);
+
+  const uniqueTags = Array.from(new Set(products.flatMap(p => p.plus || []))).sort();
 
   let displayProducts = products.filter(p => {
-    // 1. Filter by Wishlist if mode is 'wishlist'
-    if (filterMode === 'wishlist' && !wishlistSnapshot.includes(p.id)) {
+    // 1. Filter by Wishlist if active
+    if (showWishlistOnly && !wishlistSnapshot.includes(p.id)) {
       return false;
+    }
+
+    // 2. Filter by Tags (ANY tag matches = OR logic)
+    if (selectedTags.length > 0) {
+      const hasAnyTag = selectedTags.some(tag => p.plus?.includes(tag));
+      if (!hasAnyTag) return false;
     }
     
     // 2. Filter by Search Query
@@ -61,7 +70,7 @@ export default function App() {
     return true;
   });
 
-  if (filterMode === 'wishlist' && searchQuery.trim() === '') {
+  if (showWishlistOnly && searchQuery.trim() === '' && selectedTags.length === 0) {
     const validIds = products.map(p => p.id);
     const brokenIds = wishlistSnapshot.filter(id => !validIds.includes(id));
     
@@ -83,7 +92,7 @@ export default function App() {
     <div className="min-h-screen bg-muted/20 text-foreground font-sans pb-10 selection:bg-primary/30">
       <Toaster theme="system" position="top-center" />
       
-      <TopNav />
+      <TopNav uniqueTags={uniqueTags} filteredCount={displayProducts.length} />
 
       <main className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-2 sm:px-4 py-4 md:py-8 flex flex-col gap-6 md:gap-10">
         <motion.div 

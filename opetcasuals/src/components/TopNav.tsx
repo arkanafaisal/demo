@@ -7,9 +7,14 @@ import { cn } from '../lib/utils';
 import { SettingsModal } from './SettingsModal';
 import { SearchDropdown } from './SearchDropdown';
 
-export function TopNav() {
+export function TopNav({ uniqueTags = [], filteredCount = 0 }: { uniqueTags?: string[], filteredCount?: number }) {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const { isSearchOpen, toggleSearch } = useUIStore();
+  const { isSearchOpen, toggleSearch, searchQuery, showWishlistOnly, selectedTags } = useUIStore();
+
+  let activeFilterCount = 0;
+  if (searchQuery.trim() !== '') activeFilterCount++;
+  if (showWishlistOnly) activeFilterCount++;
+  activeFilterCount += selectedTags.length;
 
   return (
     <>
@@ -30,17 +35,22 @@ export function TopNav() {
             <button 
               onClick={toggleSearch}
               className={cn(
-                "p-2 -mr-2 transition-colors active:scale-95",
-                isSearchOpen ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                "p-2 -mr-2 transition-colors active:scale-95 relative",
+                isSearchOpen || activeFilterCount > 0 ? "text-primary" : "text-muted-foreground hover:text-foreground"
               )}
             >
-              <Search className="w-6 h-6" />
+              <Search className={cn("w-6 h-6", (isSearchOpen || activeFilterCount > 0) && "fill-primary/20")} />
+              {activeFilterCount > 0 && (
+                <span className="absolute top-1 right-1 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground outline outline-2 outline-background">
+                  {activeFilterCount}
+                </span>
+              )}
             </button>
           </div>
         </div>
 
         {/* Modular Filter/Search Extension Layer */}
-        <SearchDropdown />
+        <SearchDropdown uniqueTags={uniqueTags} filteredCount={filteredCount} />
       </nav>
 
       {/* Modular Settings Modal */}

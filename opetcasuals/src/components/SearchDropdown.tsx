@@ -6,9 +6,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../lib/utils';
 import { useRef, useEffect } from 'react';
 
-export function SearchDropdown() {
+export function SearchDropdown({ uniqueTags = [], filteredCount = 0 }: { uniqueTags?: string[], filteredCount?: number }) {
   const { t } = useTranslation();
-  const { filterMode, setFilterMode, isSearchOpen, searchQuery, setSearchQuery } = useUIStore();
+  const { showWishlistOnly, setShowWishlistOnly, selectedTags, toggleTag, isSearchOpen, searchQuery, setSearchQuery } = useUIStore();
   const wishlistedIds = useWishlistStore(state => state.wishlistedIds);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -36,43 +36,58 @@ export function SearchDropdown() {
               
               {/* Search Input */}
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted-foreground">
-                <Search className="h-5 w-5" />
-              </div>
               <input
                 ref={inputRef}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t('nav.searchPlaceholder') || "Cari nama sepatu..."}
-                className="block w-full pl-10 pr-10 py-3 bg-muted/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all font-medium"
+                className="block w-full pl-4 pr-12 py-3 bg-muted/50 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all font-medium"
               />
               {searchQuery && (
                 <button 
                   onClick={() => setSearchQuery('')}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-muted-foreground hover:text-foreground transition-colors"
+                  className="absolute inset-y-0 right-0 pr-4 flex items-center transition-all hover:opacity-70 active:scale-90"
                 >
-                  <X className="h-5 w-5 bg-muted rounded-full p-0.5" />
+                  <X className="h-6 w-6 text-destructive" strokeWidth={3} />
                 </button>
               )}
             </div>
 
             <div className="flex flex-col gap-3">
-              <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Kategori & Filter</p>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
+                  Filter <span className="lowercase normal-case font-medium text-sm">({filteredCount} ditemukan)</span>
+                </p>
+                {/* Favorit Toggle */}
                 <button 
-                  onClick={() => setFilterMode('all')}
-                  className={cn("px-4 py-2 rounded-xl text-sm font-bold transition-all", filterMode === 'all' ? "bg-primary text-primary-foreground shadow-md" : "bg-muted border border-border text-muted-foreground hover:brightness-95")}
+                  onClick={() => setShowWishlistOnly(!showWishlistOnly)}
+                  className={cn("px-3 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 shrink-0", showWishlistOnly ? "bg-destructive text-destructive-foreground shadow-sm" : "bg-muted border border-border text-muted-foreground hover:brightness-95")}
                 >
-                  {t('home.filterAll')}
+                  <Heart className={cn("w-3.5 h-3.5", showWishlistOnly && "fill-current")} />
+                  {t('home.filterFav')} {wishlistedIds.length > 0 && `(${wishlistedIds.length})`}
                 </button>
-                <button 
-                  onClick={() => setFilterMode('wishlist')}
-                  className={cn("px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2", filterMode === 'wishlist' ? "bg-destructive text-destructive-foreground shadow-md" : "bg-muted border border-border text-muted-foreground hover:brightness-95")}
-                >
-                  <Heart className={cn("w-4 h-4", filterMode === 'wishlist' && "fill-current")} />
-                  {t('home.filterFav')} ({wishlistedIds.length})
-                </button>
+              </div>
+              
+              {/* Tags (Horizontal Scroll, 2 rows) */}
+              <div className="grid grid-rows-2 grid-flow-col gap-2 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] w-full pb-1">
+                {uniqueTags.map(tag => {
+                  const isSelected = selectedTags.includes(tag);
+                  return (
+                    <button
+                      key={tag}
+                      onClick={() => toggleTag(tag)}
+                      className={cn(
+                        "px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 border h-full",
+                        isSelected 
+                          ? "bg-primary border-primary text-primary-foreground shadow-sm" 
+                          : "bg-muted border-border text-muted-foreground hover:brightness-95"
+                      )}
+                    >
+                      {tag}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
