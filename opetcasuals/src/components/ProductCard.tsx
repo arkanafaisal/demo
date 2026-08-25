@@ -106,10 +106,9 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <>
       <motion.div 
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "150px" }}
-        transition={{ duration: 0.35, ease: "easeOut" }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.3 }}
         onClick={() => !product.isBroken && setIsDrawerOpen(true)}
         className={cn("relative bg-card dark:bg-muted/10 text-card-foreground border border-muted-foreground/20 hover:border-muted-foreground/40 shadow-sm transition-all duration-300 rounded-2xl overflow-hidden flex flex-col group", !product.isBroken && "hover:-translate-y-1 hover:shadow-md cursor-pointer", product.isBroken && "opacity-75 grayscale-[50%]")}
       >
