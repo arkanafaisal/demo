@@ -31,7 +31,7 @@ export default function App() {
     setProducts(sortedProducts);
   }, []);
 
-  const displayProducts = products.filter(p => {
+  let displayProducts = products.filter(p => {
     // 1. Filter by Wishlist if mode is 'wishlist'
     if (filterMode === 'wishlist' && !wishlistedIds.includes(p.id)) {
       return false;
@@ -53,6 +53,24 @@ export default function App() {
     
     return true;
   });
+
+  if (filterMode === 'wishlist' && searchQuery.trim() === '') {
+    const validIds = products.map(p => p.id);
+    const brokenIds = wishlistedIds.filter(id => !validIds.includes(id));
+    
+    if (brokenIds.length > 0) {
+      const brokenProducts: Product[] = brokenIds.map(id => ({
+        id,
+        name: t('productCard.itemNotFound') || "Item Not Found",
+        images: [],
+        isWishlisted: true,
+        isSoldOut: false,
+        isBroken: true
+      }));
+      
+      displayProducts = [...displayProducts, ...brokenProducts];
+    }
+  }
 
   return (
     <div className="min-h-screen bg-muted/20 text-foreground font-sans pb-10 selection:bg-primary/30">

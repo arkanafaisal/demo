@@ -110,8 +110,8 @@ export function ProductCard({ product }: ProductCardProps) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "150px" }}
         transition={{ duration: 0.35, ease: "easeOut" }}
-        onClick={() => setIsDrawerOpen(true)}
-        className="relative bg-card dark:bg-muted/10 text-card-foreground border border-muted-foreground/20 hover:border-muted-foreground/40 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 rounded-2xl overflow-hidden flex flex-col cursor-pointer group"
+        onClick={() => !product.isBroken && setIsDrawerOpen(true)}
+        className={cn("relative bg-card dark:bg-muted/10 text-card-foreground border border-muted-foreground/20 hover:border-muted-foreground/40 shadow-sm hover:shadow-md transition-all duration-300 rounded-2xl overflow-hidden flex flex-col group", !product.isBroken && "hover:-translate-y-1 cursor-pointer", product.isBroken && "opacity-75 grayscale-[50%]")}
       >
         <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden">
           
@@ -163,7 +163,7 @@ export function ProductCard({ product }: ProductCardProps) {
           )}
           
           {/* Active Dots Indicator */}
-          {product.images.length > 1 && (
+          {!product.isBroken && product.images.length > 1 && (
             <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 pointer-events-none z-10">
               {product.images.map((_, idx) => (
                 <div 
@@ -178,10 +178,19 @@ export function ProductCard({ product }: ProductCardProps) {
           )}
 
           {/* Sold Out Overlay */}
-          {product.isSoldOut && (
+          {!product.isBroken && product.isSoldOut && (
             <div className="absolute inset-0 bg-background/20 flex items-center justify-center backdrop-blur-[2px] pointer-events-none z-10">
               <span className="bg-destructive text-destructive-foreground px-4 sm:px-6 py-1.5 sm:py-2 rounded-full font-black tracking-widest text-sm sm:text-lg uppercase rotate-[-12deg] shadow-2xl border-2 sm:border-4 border-dashed border-destructive-foreground">
                 {t('productCard.soldOutBadge')}
+              </span>
+            </div>
+          )}
+
+          {/* Broken Overlay */}
+          {product.isBroken && (
+            <div className="absolute inset-0 bg-background/60 flex items-center justify-center backdrop-blur-[1px] pointer-events-none z-10">
+              <span className="bg-muted text-muted-foreground px-3 sm:px-4 py-1 sm:py-1.5 rounded-xl font-black tracking-widest text-xs sm:text-sm uppercase shadow-xl border-2 border-dashed border-muted-foreground/50 text-center leading-tight">
+                {t('productCard.unavailableBadge')}
               </span>
             </div>
           )}
@@ -189,10 +198,17 @@ export function ProductCard({ product }: ProductCardProps) {
 
         {/* Content */}
         <div className="p-2 sm:p-3.5 flex flex-col flex-1">
-          <div className="flex flex-col gap-1.5 sm:gap-3 flex-1">
-            <div>
-              <h3 className="font-bold text-xs sm:text-base line-clamp-2 leading-tight h-[2.5em]">{product.name}</h3>
+          {product.isBroken ? (
+            <div className="flex flex-col flex-1 items-center justify-center text-center">
+              <p className="text-[10px] sm:text-xs font-semibold text-muted-foreground leading-snug">
+                {t('productCard.itemDeleted')}
+              </p>
             </div>
+          ) : (
+            <div className="flex flex-col gap-1.5 sm:gap-3 flex-1">
+              <div>
+                <h3 className="font-bold text-xs sm:text-base line-clamp-2 leading-tight h-[2.5em]">{product.name}</h3>
+              </div>
 
             {(product.size || product.plus || product.minus) && (
               <div 
@@ -217,6 +233,7 @@ export function ProductCard({ product }: ProductCardProps) {
               </div>
             )}
           </div>
+          )}
         </div>
       </motion.div>
 

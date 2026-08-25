@@ -11,6 +11,7 @@ export interface Product {
   minus?: string[];
   shopeeLink?: string;
   whatsapp?: string; // Optional custom WA number
+  isBroken?: boolean;
 }
 
 const SHOE_IMAGES = [

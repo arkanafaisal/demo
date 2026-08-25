@@ -25,11 +25,14 @@ const resources = {
         searchPlaceholder: "Cari (ex: Samba, Dunk Low)...",
       },
       productCard: {
-        soldOutBadge: "SOLD OUT",
+        soldOutBadge: "HABIS",
         sizePrefix: "Size",
         noImageTitle: "Belum Ada Foto",
-        errorImageTitle: "Gambar Gagal Dimuat",
+        errorImageTitle: "Gagal Memuat Foto",
         buyButton: "Beli Sekarang",
+        itemNotFound: "Produk Tidak Ditemukan",
+        itemDeleted: "Produk ini mungkin sudah dihapus atau tidak ditemukan.",
+        unavailableBadge: "TIDAK DITEMUKAN",
       },
       modal: {
         titleTemplate: "Beli {{productName}}",
@@ -65,6 +68,9 @@ const resources = {
         noImageTitle: "No Photo Available",
         errorImageTitle: "Failed to Load Image",
         buyButton: "Buy Now",
+        itemNotFound: "Item Not Found",
+        itemDeleted: "This product might have been deleted or is not found.",
+        unavailableBadge: "NOT FOUND",
       },
       modal: {
         titleTemplate: "Buy {{productName}}",
