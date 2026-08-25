@@ -29,13 +29,25 @@ export function ProductDetailModal({ isOpen, onClose, product, activeImageIndex,
           <motion.div 
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
-            exit={{ y: "100%" }}
+            exit={{ 
+              y: "100%",
+              transition: { type: "spring", bounce: 0, duration: 0.3 }
+            }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="relative z-50 w-full max-w-md sm:max-w-2xl md:max-w-4xl bg-background rounded-t-[2.5rem] sm:rounded-[2rem] shadow-2xl border-t sm:border border-border dark:border-white/20 sm:dark:border-border overflow-hidden flex flex-col max-h-[80vh] sm:max-h-[85vh]"
+            drag="y"
+            dragDirectionLock
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={{ top: 0, bottom: 1 }}
+            onDragEnd={(e, info) => {
+              if (info.offset.y > 100 || info.velocity.y > 400) {
+                onClose();
+              }
+            }}
+            className="relative z-50 w-full max-w-md sm:max-w-2xl md:max-w-4xl bg-background rounded-t-[2.5rem] sm:rounded-[2rem] shadow-2xl border-t-2 sm:border border-foreground/10 dark:border-white/30 sm:dark:border-border overflow-hidden flex flex-col max-h-[80vh] sm:max-h-[85vh]"
           >
             {/* Close / Drag Handle */}
             <div className="w-full flex justify-center pt-4 pb-2 shrink-0 bg-background sticky top-0 z-10">
-              <div className="w-12 h-1.5 bg-muted rounded-full sm:hidden" />
+              <div className="w-12 h-1.5 bg-foreground/20 dark:bg-white/40 rounded-full sm:hidden" />
               <button 
                 onClick={onClose}
                 className="hidden sm:block absolute right-4 top-4 p-2 bg-muted rounded-full hover:bg-muted/80 transition-colors"

@@ -31,11 +31,30 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
             onClick={onClose}
           />
           <motion.div 
-            initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
+            initial={{ y: "100%" }} animate={{ y: 0 }} 
+            exit={{ 
+              y: "100%",
+              transition: { type: "spring", bounce: 0, duration: 0.3 }
+            }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="relative z-50 w-full max-w-md bg-background rounded-t-[2.5rem] sm:rounded-[2rem] p-6 pb-12 sm:pb-6 shadow-2xl border-t border-border dark:border-white/20 sm:dark:border-border"
+            drag="y"
+            dragDirectionLock
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={{ top: 0, bottom: 1 }}
+            onDragEnd={(e, info) => {
+              if (info.offset.y > 100 || info.velocity.y > 400) {
+                onClose();
+              }
+            }}
+            className="relative z-50 w-full max-w-md bg-background rounded-t-[2.5rem] sm:rounded-[2rem] p-6 pb-12 sm:pb-6 shadow-2xl border-t-2 sm:border border-foreground/10 dark:border-white/30 sm:dark:border-border"
           >
-            <div className="flex justify-between items-center mb-6">
+            {/* Drag Handle (Mobile only) */}
+            <div className="w-full flex justify-center mb-6 sm:hidden shrink-0">
+              <div className="w-12 h-1.5 bg-foreground/20 dark:bg-white/40 rounded-full" />
+            </div>
+
+            {/* Desktop Header */}
+            <div className="hidden sm:flex justify-between items-center mb-6">
               <h2 className="text-xl font-bold">{t('settings.title')}</h2>
               <button onClick={onClose} className="p-2 bg-muted rounded-full hover:bg-muted/80 transition-colors">
                 <X className="w-5 h-5" />
