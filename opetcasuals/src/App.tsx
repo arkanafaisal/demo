@@ -12,6 +12,7 @@ import { Heart } from 'lucide-react';
 
 export default function App() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [wishlistSnapshot, setWishlistSnapshot] = useState<string[]>([]);
   
   const { t } = useTranslation();
   const theme = useThemeStore((state) => state.theme);
@@ -31,9 +32,15 @@ export default function App() {
     setProducts(sortedProducts);
   }, []);
 
+  useEffect(() => {
+    if (filterMode === 'wishlist') {
+      setWishlistSnapshot(wishlistedIds);
+    }
+  }, [filterMode]);
+
   let displayProducts = products.filter(p => {
     // 1. Filter by Wishlist if mode is 'wishlist'
-    if (filterMode === 'wishlist' && !wishlistedIds.includes(p.id)) {
+    if (filterMode === 'wishlist' && !wishlistSnapshot.includes(p.id)) {
       return false;
     }
     
@@ -56,7 +63,7 @@ export default function App() {
 
   if (filterMode === 'wishlist' && searchQuery.trim() === '') {
     const validIds = products.map(p => p.id);
-    const brokenIds = wishlistedIds.filter(id => !validIds.includes(id));
+    const brokenIds = wishlistSnapshot.filter(id => !validIds.includes(id));
     
     if (brokenIds.length > 0) {
       const brokenProducts: Product[] = brokenIds.map(id => ({
