@@ -44,7 +44,7 @@ export default function App() {
       const matchName = p.name.toLowerCase().includes(q);
       const matchSize = p.size?.toLowerCase().includes(q);
       const matchPlus = p.plus?.some(tag => tag.toLowerCase().includes(q));
-      const matchMinus = p.minus?.toLowerCase().includes(q);
+      const matchMinus = p.minus?.some(tag => tag.toLowerCase().includes(q));
       
       if (!matchName && !matchSize && !matchPlus && !matchMinus) {
         return false;
