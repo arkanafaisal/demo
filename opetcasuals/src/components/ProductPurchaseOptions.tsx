@@ -19,6 +19,18 @@ export function ProductPurchaseOptions({ product, onClose }: ProductPurchaseOpti
 
   const waHref = `https://wa.me/${product.whatsapp || siteConfig.brand.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
 
+  if (product.isSoldOut) {
+    return (
+      <div className="flex flex-col gap-3 shrink-0 w-full">
+        <div className="flex items-center justify-center p-4 bg-muted/50 rounded-2xl border border-border">
+          <p className="text-center font-bold text-muted-foreground text-sm sm:text-base">
+            {t('productCard.itemSoldOut', 'Maaf, sepatu ini sudah terjual.')}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-3 shrink-0 w-full">
       <p className="text-center md:text-left text-sm font-semibold text-muted-foreground mb-1 md:mb-2">

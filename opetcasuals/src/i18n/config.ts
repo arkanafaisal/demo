@@ -25,13 +25,14 @@ const resources = {
         searchPlaceholder: "Cari (ex: Samba, Dunk Low)...",
       },
       productCard: {
-        soldOutBadge: "HABIS",
+        soldOutBadge: "TERJUAL",
         sizePrefix: "Size",
         noImageTitle: "Belum Ada Foto",
         errorImageTitle: "Gagal Memuat Foto",
         buyButton: "Beli Sekarang",
         itemNotFound: "Produk Tidak Ditemukan",
         itemDeleted: "Produk ini mungkin sudah dihapus atau tidak ditemukan.",
+        itemSoldOut: "Maaf, sepatu ini sudah terjual.",
         unavailableBadge: "TIDAK DITEMUKAN",
       },
       modal: {
@@ -63,13 +64,14 @@ const resources = {
         searchPlaceholder: "Search (ex: Samba, Dunk Low)...",
       },
       productCard: {
-        soldOutBadge: "SOLD OUT",
+        soldOutBadge: "SOLD",
         sizePrefix: "Size",
         noImageTitle: "No Photo Available",
         errorImageTitle: "Failed to Load Image",
         buyButton: "Buy Now",
         itemNotFound: "Item Not Found",
         itemDeleted: "This product might have been deleted or is not found.",
+        itemSoldOut: "Sorry, this pair is already sold.",
         unavailableBadge: "NOT FOUND",
       },
       modal: {

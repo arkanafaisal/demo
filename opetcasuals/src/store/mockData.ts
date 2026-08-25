@@ -31,7 +31,7 @@ const PLUS_OPTIONS = ['Original Box', 'Extra Laces', 'Receipt', 'Cleaned', 'No Y
 
 export function generateMockProducts(count: number = 10): Product[] {
   faker.seed(123);
-  return Array.from({ length: count }).map(() => {
+  return Array.from({ length: count }).map((_, index) => {
     const imageCount = faker.number.int({ min: 1, max: 3 });
     // Mengambil foto sepatu asli, lalu menambahkan parameter resolusi acak untuk menguji CSS
     const images = faker.helpers.arrayElements(SHOE_IMAGES, imageCount).map(url => {
@@ -40,7 +40,7 @@ export function generateMockProducts(count: number = 10): Product[] {
        return `${url}?w=${randomWidth}&h=${randomHeight}&fit=crop&q=80`;
     });
 
-    const isSoldOut = faker.datatype.boolean({ probability: 0.2 });
+    const isSoldOut = index === 2 || index === 7 ? true : faker.datatype.boolean({ probability: 0.1 });
     
     // Determine random variations
     const hasSize = faker.datatype.boolean({ probability: 0.8 });

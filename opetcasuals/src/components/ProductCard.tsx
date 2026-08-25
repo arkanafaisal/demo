@@ -111,7 +111,7 @@ export function ProductCard({ product }: ProductCardProps) {
         viewport={{ once: true, margin: "150px" }}
         transition={{ duration: 0.35, ease: "easeOut" }}
         onClick={() => !product.isBroken && setIsDrawerOpen(true)}
-        className={cn("relative bg-card dark:bg-muted/10 text-card-foreground border border-muted-foreground/20 hover:border-muted-foreground/40 shadow-sm hover:shadow-md transition-all duration-300 rounded-2xl overflow-hidden flex flex-col group", !product.isBroken && "hover:-translate-y-1 cursor-pointer", product.isBroken && "opacity-75 grayscale-[50%]")}
+        className={cn("relative bg-card dark:bg-muted/10 text-card-foreground border border-muted-foreground/20 hover:border-muted-foreground/40 shadow-sm transition-all duration-300 rounded-2xl overflow-hidden flex flex-col group", !product.isBroken && "hover:-translate-y-1 hover:shadow-md cursor-pointer", product.isBroken && "opacity-75 grayscale-[50%]")}
       >
         <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden">
           
