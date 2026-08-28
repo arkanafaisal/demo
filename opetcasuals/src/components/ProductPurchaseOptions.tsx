@@ -41,7 +41,8 @@ export function ProductPurchaseOptions({ product, onClose }: ProductPurchaseOpti
         target="_blank"
         rel="noreferrer"
         onClick={onClose}
-        className="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white hover:bg-[#20bd5a] py-3 rounded-2xl font-bold text-sm sm:text-base transition-transform active:scale-95 shadow-md shadow-[#25D366]/20"
+        className="flex items-center justify-center gap-2 w-full bg-[#25D366] text-white hover:bg-[#20bd5a] py-3 rounded-2xl font-bold text-sm sm:text-base transition-transform active:scale-95 shadow-md shadow-[#25D366]/20 cursor-pointer"
+        title="Hubungi penjual via WhatsApp"
       >
         <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
         {t('modal.waButton')}
@@ -52,7 +53,8 @@ export function ProductPurchaseOptions({ product, onClose }: ProductPurchaseOpti
           target="_blank"
           rel="noreferrer"
           onClick={onClose}
-          className="flex items-center justify-center gap-2 w-full bg-[#EE4D2D] text-white hover:bg-[#d74325] py-3 rounded-2xl font-bold text-sm sm:text-base transition-transform active:scale-95 shadow-md shadow-[#EE4D2D]/20"
+          className="flex items-center justify-center gap-2 w-full bg-[#EE4D2D] text-white hover:bg-[#d74325] py-3 rounded-2xl font-bold text-sm sm:text-base transition-transform active:scale-95 shadow-md shadow-[#EE4D2D]/20 cursor-pointer"
+          title="Beli produk ini di Shopee"
         >
           <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
           {t('modal.shopeeButton')}

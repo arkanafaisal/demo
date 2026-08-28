@@ -50,7 +50,8 @@ export function ProductDetailModal({ isOpen, onClose, product, activeImageIndex,
               <div className="w-12 h-1.5 bg-foreground/20 dark:bg-white/40 rounded-full sm:hidden" />
               <button 
                 onClick={onClose}
-                className="hidden sm:block absolute right-4 top-4 p-2 bg-muted rounded-full hover:bg-muted/80 transition-colors"
+                className="hidden sm:block absolute right-4 top-4 p-2 bg-muted rounded-full hover:bg-muted/80 transition-colors cursor-pointer"
+                title="Tutup"
               >
                 <X className="w-4 h-4" />
               </button>

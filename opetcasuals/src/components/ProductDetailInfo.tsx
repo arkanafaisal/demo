@@ -90,7 +90,8 @@ export function ProductDetailInfo({ product, activeImageIndex, handleScroll, onC
         {/* Tablet Modal Trigger (Visible only on Tablet) */}
         <button 
           onClick={() => setIsTabletModalOpen(true)}
-          className="hidden md:flex lg:hidden items-center justify-center w-full max-w-[200px] bg-foreground text-background hover:bg-foreground/90 py-3 mt-6 rounded-2xl font-bold text-sm transition-transform active:scale-95 shadow-md"
+          className="hidden md:flex lg:hidden items-center justify-center w-full max-w-[200px] bg-foreground text-background hover:bg-foreground/90 py-3 mt-6 rounded-2xl font-bold text-sm transition-transform active:scale-95 shadow-md cursor-pointer"
+          title="Tampilkan pilihan pembelian"
         >
           {t('modal.purchaseOptionsBtn', 'Purchase Options')}
         </button>
@@ -106,7 +107,8 @@ export function ProductDetailInfo({ product, activeImageIndex, handleScroll, onC
             >
               <button 
                 onClick={() => setIsTabletModalOpen(false)}
-                className="absolute right-4 top-4 p-2 bg-muted rounded-full hover:bg-muted/80 transition-colors"
+                className="absolute right-4 top-4 p-2 bg-muted rounded-full hover:bg-muted/80 transition-colors cursor-pointer"
+                title="Tutup pilihan pembelian"
               >
                 <X className="w-4 h-4" />
               </button>

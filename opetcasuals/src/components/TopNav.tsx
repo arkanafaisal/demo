@@ -6,8 +6,10 @@ import { useState } from 'react';
 import { cn } from '../lib/utils';
 import { SettingsModal } from './SettingsModal';
 import { SearchDropdown } from './SearchDropdown';
+import { useTranslation } from 'react-i18next';
 
 export function TopNav({ uniqueTags = [], filteredCount = 0 }: { uniqueTags?: string[], filteredCount?: number }) {
+  const { t } = useTranslation();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const { isSearchOpen, toggleSearch, searchQuery, showWishlistOnly, selectedTags } = useUIStore();
 
@@ -26,18 +28,20 @@ export function TopNav({ uniqueTags = [], filteredCount = 0 }: { uniqueTags?: st
           </div>
 
           <div className="flex items-center gap-1">
-            <button 
+            <button
               onClick={() => setIsSettingsOpen(true)}
-              className="p-2 text-muted-foreground hover:text-foreground transition-colors active:scale-95"
+              className="p-2 text-muted-foreground hover:text-foreground transition-colors active:scale-95 cursor-pointer"
+              title={t('settings.title') || "Pengaturan"}
             >
               <Settings className="w-6 h-6" />
             </button>
-            <button 
+            <button
               onClick={toggleSearch}
               className={cn(
-                "p-2 -mr-2 transition-colors active:scale-95 relative",
+                "p-2 -mr-2 transition-colors active:scale-95 relative cursor-pointer",
                 isSearchOpen || activeFilterCount > 0 ? "text-primary" : "text-muted-foreground hover:text-foreground"
               )}
+              title={isSearchOpen ? "Tutup Pencarian" : "Cari & Saring"}
             >
               <Search className={cn("w-6 h-6", (isSearchOpen || activeFilterCount > 0) && "fill-primary/20")} />
               {activeFilterCount > 0 && (
@@ -54,9 +58,9 @@ export function TopNav({ uniqueTags = [], filteredCount = 0 }: { uniqueTags?: st
       </nav>
 
       {/* Modular Settings Modal */}
-      <SettingsModal 
-        isOpen={isSettingsOpen} 
-        onClose={() => setIsSettingsOpen(false)} 
+      <SettingsModal
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
       />
     </>
   );

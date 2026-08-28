@@ -56,7 +56,7 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
             {/* Desktop Header */}
             <div className="hidden sm:flex justify-between items-center mb-6">
               <h2 className="text-xl font-bold">{t('settings.title')}</h2>
-              <button onClick={onClose} className="p-2 bg-muted rounded-full hover:bg-muted/80 transition-colors">
+              <button onClick={onClose} className="p-2 bg-muted rounded-full hover:bg-muted/80 transition-colors cursor-pointer" title="Tutup Pengaturan">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -70,9 +70,10 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                 <button 
                   onClick={toggleTheme}
                   className={cn(
-                    "w-12 h-6 rounded-full transition-colors relative",
+                    "w-12 h-6 rounded-full transition-colors relative cursor-pointer",
                     theme === 'dark' ? "bg-primary" : "bg-border"
                   )}
+                  title={theme === 'dark' ? "Ubah ke Mode Terang" : "Ubah ke Mode Gelap"}
                 >
                   <div className={cn(
                     "w-5 h-5 bg-white rounded-full absolute top-0.5 transition-transform",
@@ -88,7 +89,8 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                 </div>
                 <button 
                   onClick={toggleLanguage}
-                  className="px-4 py-1.5 bg-background border border-border rounded-lg font-bold text-sm uppercase shadow-sm active:scale-95 transition-transform"
+                  className="px-4 py-1.5 bg-background border border-border rounded-lg font-bold text-sm uppercase shadow-sm active:scale-95 transition-transform cursor-pointer"
+                  title="Ganti Bahasa (ID/EN)"
                 >
                   {i18n.language}
                 </button>

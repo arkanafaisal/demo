@@ -47,7 +47,8 @@ export function SearchDropdown({ uniqueTags = [], filteredCount = 0 }: { uniqueT
               {searchQuery && (
                 <button 
                   onClick={() => setSearchQuery('')}
-                  className="absolute inset-y-0 right-0 pr-4 flex items-center transition-all hover:opacity-70 active:scale-90"
+                  className="absolute inset-y-0 right-0 pr-4 flex items-center transition-all hover:opacity-70 active:scale-90 cursor-pointer"
+                  title="Hapus pencarian"
                 >
                   <X className="h-6 w-6 text-destructive" strokeWidth={3} />
                 </button>
@@ -62,7 +63,8 @@ export function SearchDropdown({ uniqueTags = [], filteredCount = 0 }: { uniqueT
                 {/* Favorit Toggle */}
                 <button 
                   onClick={() => setShowWishlistOnly(!showWishlistOnly)}
-                  className={cn("px-3 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 shrink-0", showWishlistOnly ? "bg-destructive text-destructive-foreground shadow-sm" : "bg-muted border border-border text-muted-foreground hover:brightness-95")}
+                  className={cn("px-3 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 cursor-pointer", showWishlistOnly ? "bg-destructive text-destructive-foreground shadow-sm" : "bg-muted border border-border text-muted-foreground hover:brightness-95")}
+                  title={showWishlistOnly ? "Kembali tampilkan semua sepatu" : "Hanya tampilkan sepatu favorit saya"}
                 >
                   <Heart className={cn("w-3.5 h-3.5", showWishlistOnly && "fill-current")} />
                   {t('home.filterFav')} {wishlistedIds.length > 0 && `(${wishlistedIds.length})`}
@@ -78,11 +80,12 @@ export function SearchDropdown({ uniqueTags = [], filteredCount = 0 }: { uniqueT
                       key={tag}
                       onClick={() => toggleTag(tag)}
                       className={cn(
-                        "px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 border h-full",
+                        "px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 border h-full cursor-pointer",
                         isSelected 
                           ? "bg-primary border-primary text-primary-foreground shadow-sm" 
                           : "bg-muted border-border text-muted-foreground hover:brightness-95"
                       )}
+                      title={isSelected ? `Hapus saringan: ${tag}` : `Saring dengan tag: ${tag}`}
                     >
                       {tag}
                     </button>

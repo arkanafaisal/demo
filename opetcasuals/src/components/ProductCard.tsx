@@ -111,13 +111,15 @@ export function ProductCard({ product }: ProductCardProps) {
         transition={{ duration: 0.3 }}
         onClick={() => !product.isBroken && setIsDrawerOpen(true)}
         className={cn("relative bg-card dark:bg-muted/10 text-card-foreground border border-muted-foreground/20 hover:border-muted-foreground/40 shadow-sm transition-all duration-300 rounded-2xl overflow-hidden flex flex-col group", !product.isBroken && "hover:-translate-y-1 hover:shadow-md cursor-pointer", product.isBroken && "opacity-75 grayscale-[50%]")}
+        title={product.isBroken ? "Sepatu tidak tersedia" : `Lihat detail sepatu: ${product.name}`}
       >
         <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden">
           
           {/* Heart Button */}
           <button 
             onClick={(e) => { e.stopPropagation(); toggleWishlist(product.id); }}
-            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 p-2 sm:p-2.5 rounded-full bg-background/50 backdrop-blur-md shadow-sm border border-border/20 transition-all hover:scale-110 active:scale-95"
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 p-2 sm:p-2.5 rounded-full bg-background/50 backdrop-blur-md shadow-sm border border-border/20 transition-all hover:scale-110 active:scale-95 cursor-pointer"
+            title={wishlisted ? "Hapus dari Favorit" : "Simpan ke Favorit"}
           >
             <Heart className={cn("w-4 h-4 sm:w-5 sm:h-5 transition-colors duration-300", wishlisted ? "fill-destructive text-destructive" : "text-foreground")} />
           </button>
