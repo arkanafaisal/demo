@@ -6,27 +6,11 @@ import { triggerAuth, getSessionToken } from './utils/authTrigger';
 import { PORTFOLIO_CONTENT } from '../constants/content';
 
 const DEFAULT_ADMIN_DATA = {
-  intro: {
-    fullName: PORTFOLIO_CONTENT.hero.fullName || '',
-    role: PORTFOLIO_CONTENT.hero.role || '',
-    description: PORTFOLIO_CONTENT.hero.description || '',
-    ctaSecondaryLink: PORTFOLIO_CONTENT.hero.ctaSecondaryLink || '',
-    statusText: (PORTFOLIO_CONTENT.hero as any).statusText || ''
-  },
-  projects: PORTFOLIO_CONTENT.projects || [],
-  services: PORTFOLIO_CONTENT.services || [],
-  skills: PORTFOLIO_CONTENT.skills || { zone1: [], zone2: [], zone3: [] },
-  about: PORTFOLIO_CONTENT.about || {},
-  contact: PORTFOLIO_CONTENT.contact || {}
+  products: []
 };
 
 const EMPTY_SECTION_DATA: Record<string, any> = {
-  intro: { fullName: '', role: '', description: '', ctaSecondaryLink: '', statusText: '' },
-  projects: [],
-  services: [],
-  skills: { zone1Title: '', zone1: [], zone2Title: '', zone2: [], zone3Title: '', zone3: [] },
-  about: { imageUrl: '', imageRatio: 'portrait', description: '', education: [], experience: [] },
-  contact: { socialLinks: { email: '', linkedin: '', github: '', instagram: '', whatsapp: '' } }
+  products: []
 };
 
 interface DashboardProps {
@@ -35,11 +19,11 @@ interface DashboardProps {
   setToken?: (newToken: string, expiresAt: number) => void;
 }
 
-const VALID_SECTIONS = ['intro', 'projects', 'services', 'about', 'contact'];
+const VALID_SECTIONS = ['products'];
 
 const getSectionFromHash = () => {
   const hash = window.location.hash.replace('#', '');
-  return VALID_SECTIONS.includes(hash) ? hash : 'intro';
+  return VALID_SECTIONS.includes(hash) ? hash : 'products';
 };
 
 export function Dashboard({ onLogout }: DashboardProps) {
@@ -157,9 +141,6 @@ export function Dashboard({ onLogout }: DashboardProps) {
                 ...data,
                 [activeSection]: json?.[activeSection] || DEFAULT_ADMIN_DATA[activeSection as keyof typeof DEFAULT_ADMIN_DATA]
               };
-              if (activeSection === 'services') {
-                revertedData.skills = json?.skills || DEFAULT_ADMIN_DATA.skills;
-              }
               setData(revertedData);
               localStorage.setItem('cms_draft', JSON.stringify(revertedData));
               setModalDialog(null);
@@ -181,10 +162,6 @@ export function Dashboard({ onLogout }: DashboardProps) {
                         ...backendData,
                         [activeSection]: EMPTY_SECTION_DATA[activeSection] || {}
                       };
-                      if (activeSection === 'services') {
-                        emptyData['skills'] = EMPTY_SECTION_DATA['skills'];
-                        emptyBackend['skills'] = EMPTY_SECTION_DATA['skills'];
-                      }
                       setData(emptyData);
                       setBackendData(emptyBackend);
                       localStorage.setItem('cms_draft', JSON.stringify(emptyData));
@@ -205,11 +182,6 @@ export function Dashboard({ onLogout }: DashboardProps) {
 
   let activeSectionData = data?.[activeSection];
   let activeBackendData = backendData?.[activeSection];
-  
-  if (activeSection === 'services') {
-    activeSectionData = { services: data?.services, skills: data?.skills };
-    activeBackendData = { services: backendData?.services, skills: backendData?.skills };
-  }
 
   const hasChanges = JSON.stringify(activeSectionData) !== JSON.stringify(activeBackendData);
 
@@ -236,23 +208,11 @@ export function Dashboard({ onLogout }: DashboardProps) {
         }
       };
 
-      if (activeSection === 'services') {
-        await Promise.all([
-          saveSection('services', data.services),
-          saveSection('skills', data.skills)
-        ]);
-        setBackendData((prev: any) => ({
-          ...prev,
-          services: data.services,
-          skills: data.skills
-        }));
-      } else {
-        await saveSection(activeSection, data[activeSection]);
-        setBackendData((prev: any) => ({
-          ...prev,
-          [activeSection]: data[activeSection]
-        }));
-      }
+      await saveSection(activeSection, data[activeSection]);
+      setBackendData((prev: any) => ({
+        ...prev,
+        [activeSection]: data[activeSection]
+      }));
       
       showToast('Berhasil disimpan', 'success');
       setModalDialog({

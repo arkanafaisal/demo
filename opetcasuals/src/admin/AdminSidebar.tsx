@@ -7,11 +7,7 @@ interface AdminSidebarProps {
 }
 
 const SECTIONS = [
-  { id: 'intro', label: 'Intro' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'services', label: 'Services' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' }
+  { id: 'products', label: 'Produk (Sepatu)' }
 ];
 
 export function AdminSidebar({ isSidebarOpen, setIsSidebarOpen, activeSection, setActiveSection, onLogout }: AdminSidebarProps) {

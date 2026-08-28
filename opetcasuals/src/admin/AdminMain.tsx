@@ -13,31 +13,14 @@ interface AdminMainProps {
 }
 
 const SECTIONS = [
-  { id: 'intro', label: 'Intro' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'services', label: 'Services' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' }
+  { id: 'products', label: 'Produk (Sepatu)' }
 ];
 
 const DEFAULT_SCHEMAS: Record<string, any> = {
-  intro: { role: '', description: '', ctaSecondaryLink: '', statusText: '' },
-  projects: [],
-  services: [],
-  skills: { zone1: [], zone2: [], zone3: [] },
-  about: { imageUrl: '', imageRatio: 'portrait', description: '', education: [], experience: [] },
-  contact: { socialLinks: { email: '', linkedin: '', github: '', instagram: '' } }
+  products: []
 };
 
 const getPreviewData = (sectionId: string, fullData: any) => {
-  if (sectionId === 'services') {
-    const srvData = Array.isArray(fullData?.services) && fullData.services.length > 0 ? fullData.services : [];
-    const sklData = { ...DEFAULT_SCHEMAS['skills'], ...(fullData?.['skills'] || {}) };
-    return {
-      services: srvData,
-      skills: sklData
-    };
-  }
 
   const schema = DEFAULT_SCHEMAS[sectionId];
   const currentData = fullData?.[sectionId];
