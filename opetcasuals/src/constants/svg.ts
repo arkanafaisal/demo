@@ -1,0 +1,1 @@
+export const WOOD_PATTERN_SVG = `linear-gradient(rgba(255,255,255,0.3), rgba(0,0,0,0.05)), url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm20 20h20v20H20V20zM0 20h20v20H0V20z' fill='%23c99a61' fill-opacity='0.5' fill-rule='evenodd'/%3E%3C/svg%3E")`;
