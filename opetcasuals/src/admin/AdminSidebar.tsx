@@ -22,7 +22,7 @@ export function AdminSidebar({ isSidebarOpen, setIsSidebarOpen, activeSection, s
       {/* Sidebar - MOBILE FIRST: w-4/5 for mobile, md:w-64 for desktop */}
       <aside className={`fixed md:static top-0 left-0 h-full w-4/5 max-w-[280px] md:w-64 bg-slate-900 border-r border-slate-800 p-5! md:p-6! flex flex-col z-40 transition-transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}>
         <h2 className="text-xl font-bold text-white px-2 mb-8">
-          Sections
+          OpetCasuals CMS
         </h2>
         
         <nav className="flex-1 space-y-2 overflow-y-auto pr-2">

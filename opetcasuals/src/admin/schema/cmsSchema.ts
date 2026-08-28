@@ -20,13 +20,27 @@ export interface SectionSchema {
 
 export const CMS_SCHEMA: SectionSchema[] = [
   {
+    id: 'storeSettings',
+    label: 'Pengaturan Toko',
+    type: 'object',
+    fields: [
+      { id: 'defaultWhatsApp', type: 'string', label: 'Nomor WhatsApp Utama', placeholder: '6281234567890', hint: 'Gunakan awalan 62 tanpa spasi atau +.' },
+      { id: 'heroJargon_id', type: 'text', label: 'Jargon / Hook Halaman Depan (ID)', placeholder: 'Ready Stock, Sepatu Hype Original, Harga Pelajar, Sikat Sebelum Diambil Orang' },
+      { id: 'heroJargon_en', type: 'text', label: 'Jargon / Hook Halaman Depan (EN)', placeholder: 'Ready Stock, Original Hype Sneakers, Student Prices, Grab Em Before They Are Gone' },
+      { id: 'purchaseExplanation_id', type: 'text', label: 'Penjelasan Metode Pembelian (ID)', placeholder: 'Beli via Shopee atau hubungi admin via WhatsApp untuk pertanyaan, transfer bank, atau COD' },
+      { id: 'purchaseExplanation_en', type: 'text', label: 'Penjelasan Metode Pembelian (EN)', placeholder: 'Buy via Shopee or contact admin via WhatsApp for inquiries, bank transfer, or COD' },
+      { id: 'waPretext_id', type: 'text', label: 'Pre-text Template Pesan WhatsApp (ID)', placeholder: 'Halo admin OpetCasuals, saya tertarik untuk membeli produk...' },
+      { id: 'waPretext_en', type: 'text', label: 'Pre-text Template Pesan WhatsApp (EN)', placeholder: 'Hello OpetCasuals admin, I am interested in buying...' }
+    ]
+  },
+  {
     id: 'products',
-    label: 'Produk (Sepatu)',
+    label: 'Daftar Produk',
     type: 'array',
     itemTitleField: 'name',
     fields: [
-      { id: 'name', type: 'string', label: 'Nama Sepatu', required: true, placeholder: 'Nike Air Force 1' },
-      { id: 'size', type: 'string', label: 'Ukuran (Size)', placeholder: '42' },
+      { id: 'name', type: 'string', label: 'Nama Produk', required: true, placeholder: 'Nike Air Force 1' },
+      { id: 'size', type: 'string', label: 'Ukuran (Size)', placeholder: '42', hint: 'Kosongkan jika produk tidak memiliki ukuran (misal: shawl).' },
       { 
         id: 'isSoldOut', 
         type: 'select', 
@@ -37,7 +51,7 @@ export const CMS_SCHEMA: SectionSchema[] = [
         ] 
       },
       { id: 'shopeeLink', type: 'string', label: 'Link Shopee (Opsional)', placeholder: 'https://shopee.co.id/...' },
-      { id: 'whatsapp', type: 'string', label: 'Nomor WhatsApp (Opsional)', hint: 'Kosongkan jika menggunakan nomor WA toko bawaan', placeholder: '6281234...' },
+      { id: 'whatsapp', type: 'string', label: 'Nomor WhatsApp Khusus (Opsional)', hint: 'Kosongkan jika ingin menggunakan Nomor WhatsApp Utama toko', placeholder: '6281234...' },
       { id: 'plus', type: 'array_string', label: 'Kelebihan (Plus / Kondisi Baik)' },
       { id: 'minus', type: 'array_string', label: 'Kekurangan (Minus / Defect)' },
       { id: 'images', type: 'array_image', label: 'Gambar Produk' }
