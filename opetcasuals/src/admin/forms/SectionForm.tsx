@@ -1,4 +1,5 @@
 import { InputField, TextAreaField, SelectField, ArrayField, ImageUploadField } from '../components/FormFields';
+import { CMS_SCHEMA, generateEmptyItemForArray, FieldSchema } from '../schema/cmsSchema';
 
 interface SectionFormProps {
   sectionId: string;
@@ -8,9 +9,15 @@ interface SectionFormProps {
 
 export function SectionForm({ sectionId, data, onChange }: SectionFormProps) {
   const rootData = data || {};
-  const formData = rootData[sectionId] || (sectionId === 'projects' || sectionId === 'services' ? [] : {});
+  const schema = CMS_SCHEMA.find(s => s.id === sectionId);
 
-  const handleChange = (field: string, value: any) => {
+  if (!schema) {
+    return <p className="text-slate-500">Schema for {sectionId} is not found.</p>;
+  }
+
+  const formData = rootData[sectionId] || (schema.type === 'array' ? [] : {});
+
+  const handleObjectChange = (field: string, value: any) => {
     onChange({
       ...rootData,
       [sectionId]: { ...formData, [field]: value }
@@ -24,80 +31,131 @@ export function SectionForm({ sectionId, data, onChange }: SectionFormProps) {
     });
   };
 
-  const renderForm = () => {
-    switch (sectionId) {
-      case 'products': {
-        const productsList = Array.isArray(formData) ? formData : [];
+  const renderField = (field: FieldSchema, value: any, onFieldChange: (val: any) => void) => {
+    switch (field.type) {
+      case 'string':
+        return (
+          <InputField 
+            key={field.id}
+            label={field.label} 
+            value={value || ''} 
+            onChange={onFieldChange} 
+            placeholder={field.placeholder} 
+            required={field.required}
+            hint={field.hint}
+          />
+        );
+      case 'text':
+        return (
+          <TextAreaField 
+            key={field.id}
+            label={field.label} 
+            value={value || ''} 
+            onChange={onFieldChange} 
+            placeholder={field.placeholder} 
+            required={field.required}
+          />
+        );
+      case 'boolean':
+        return (
+          <SelectField 
+            key={field.id}
+            label={field.label}
+            value={value ? 'true' : 'false'}
+            onChange={(val) => onFieldChange(val === 'true')}
+            options={[
+              { value: 'false', label: 'False' },
+              { value: 'true', label: 'True' }
+            ]}
+          />
+        );
+      case 'select':
+        return (
+          <SelectField 
+            key={field.id}
+            label={field.label}
+            value={value || ''}
+            onChange={onFieldChange}
+            options={field.options || []}
+          />
+        );
+      case 'image':
+        return (
+          <ImageUploadField 
+            key={field.id}
+            label={field.label} 
+            value={value || ''} 
+            onChange={onFieldChange} 
+            placeholder={field.placeholder} 
+          />
+        );
+      case 'array_string':
         return (
           <ArrayField
-            title="Daftar Produk Sepatu"
-            items={productsList}
-            onChange={setFormData}
-            emptyItem={{ id: '', name: '', images: [], isSoldOut: false, size: '', plus: [], minus: [], shopeeLink: '', whatsapp: '' }}
-            getItemTitle={(item) => item.name || 'Produk Baru'}
-            renderItem={(product: any, _idx: number, updateItem: (val: any) => void) => (
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <InputField label="Nama Sepatu" value={product.name || ''} onChange={(val) => updateItem({ ...product, name: val })} placeholder="Nike Air Force 1" required />
-                  <InputField label="Ukuran (Size)" value={product.size || ''} onChange={(val) => updateItem({ ...product, size: val })} placeholder="42" />
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <SelectField 
-                    label="Status Penjualan"
-                    value={product.isSoldOut ? 'true' : 'false'}
-                    onChange={(val) => updateItem({ ...product, isSoldOut: val === 'true' })}
-                    options={[
-                      { value: 'false', label: 'Tersedia' },
-                      { value: 'true', label: 'Terjual (Sold Out)' }
-                    ]}
-                  />
-                  <InputField label="Link Shopee (Opsional)" value={product.shopeeLink || ''} onChange={(val) => updateItem({ ...product, shopeeLink: val })} placeholder="https://shopee.co.id/..." />
-                </div>
-
-                <InputField label="Nomor WhatsApp (Opsional)" value={product.whatsapp || ''} onChange={(val) => updateItem({ ...product, whatsapp: val })} placeholder="6281234..." hint="Kosongkan jika menggunakan nomor WA toko bawaan" />
-
-                <ArrayField
-                  title="Kelebihan (Plus / Kondisi Baik)"
-                  items={Array.isArray(product.plus) ? product.plus : []}
-                  onChange={(newPlus) => updateItem({ ...product, plus: newPlus })}
-                  emptyItem={""}
-                  getItemTitle={(item) => typeof item === 'string' && item.trim() !== '' ? item : ''}
-                  renderItem={(plus: string, _dIdx: number, updatePlus: (val: string) => void) => (
-                    <InputField value={plus} onChange={updatePlus} placeholder="Original Box" />
-                  )}
-                />
-
-                <ArrayField
-                  title="Kekurangan (Minus / Defect)"
-                  items={Array.isArray(product.minus) ? product.minus : []}
-                  onChange={(newMinus) => updateItem({ ...product, minus: newMinus })}
-                  emptyItem={""}
-                  getItemTitle={(item) => typeof item === 'string' && item.trim() !== '' ? item : ''}
-                  renderItem={(minus: string, _dIdx: number, updateMinus: (val: string) => void) => (
-                    <InputField value={minus} onChange={updateMinus} placeholder="No Box" />
-                  )}
-                />
-
-                <ArrayField
-                  title="Gambar Produk"
-                  items={Array.isArray(product.images) ? product.images : []}
-                  onChange={(newImgs) => updateItem({ ...product, images: newImgs })}
-                  emptyItem={""}
-                  getItemTitle={(item) => typeof item === 'string' && item.trim() !== '' ? 'Gambar' : ''}
-                  renderItem={(imgUrl: string, _dIdx: number, updateImg: (val: string) => void) => (
-                    <ImageUploadField label="URL Gambar" value={imgUrl} onChange={updateImg} placeholder="https://..." />
-                  )}
-                />
-              </div>
+            key={field.id}
+            title={field.label}
+            hint={field.hint}
+            items={Array.isArray(value) ? value : []}
+            onChange={onFieldChange}
+            emptyItem={""}
+            getItemTitle={(item) => typeof item === 'string' && item.trim() !== '' ? item : ''}
+            renderItem={(itemValue: string, _dIdx: number, updateItem: (val: string) => void) => (
+              <InputField value={itemValue} onChange={updateItem} placeholder={field.placeholder || "Enter value..."} />
             )}
           />
         );
-      }
-
+      case 'array_image':
+        return (
+          <ArrayField
+            key={field.id}
+            title={field.label}
+            hint={field.hint}
+            items={Array.isArray(value) ? value : []}
+            onChange={onFieldChange}
+            emptyItem={""}
+            getItemTitle={(item) => typeof item === 'string' && item.trim() !== '' ? 'Gambar' : ''}
+            renderItem={(imgUrl: string, _dIdx: number, updateImg: (val: string) => void) => (
+              <ImageUploadField label="URL Gambar" value={imgUrl} onChange={updateImg} placeholder={field.placeholder || "https://..."} />
+            )}
+          />
+        );
       default:
-        return <p className="text-slate-500">Form for {sectionId} is not available.</p>;
+        return null;
     }
+  };
+
+  const renderForm = () => {
+    if (schema.type === 'object') {
+      return (
+        <div className="space-y-4">
+          {schema.fields.map(field => 
+            renderField(field, formData[field.id], (val) => handleObjectChange(field.id, val))
+          )}
+        </div>
+      );
+    }
+
+    if (schema.type === 'array') {
+      const itemsList = Array.isArray(formData) ? formData : [];
+      return (
+        <ArrayField
+          title={schema.label}
+          items={itemsList}
+          onChange={setFormData}
+          emptyItem={generateEmptyItemForArray(schema)}
+          getItemTitle={(item) => item[schema.itemTitleField || 'id'] || 'Item Baru'}
+          renderItem={(itemData: any, _idx: number, updateItem: (val: any) => void) => (
+            <div className="space-y-4">
+              {schema.fields.map(field => 
+                renderField(field, itemData[field.id], (val) => updateItem({ ...itemData, [field.id]: val }))
+              )}
+            </div>
+          )}
+        />
+      );
+    }
+
+    return null;
   };
 
   return (

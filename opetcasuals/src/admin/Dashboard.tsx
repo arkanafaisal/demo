@@ -3,15 +3,14 @@ import { AdminHeader } from './AdminHeader';
 import { AdminSidebar } from './AdminSidebar';
 import { AdminMain } from './AdminMain';
 import { triggerAuth, getSessionToken } from './utils/authTrigger';
-import { PORTFOLIO_CONTENT } from '../constants/content';
+import { CMS_SCHEMA, generateEmptyDataForSchema } from './schema/cmsSchema';
 
-const DEFAULT_ADMIN_DATA = {
-  products: []
-};
+const DEFAULT_ADMIN_DATA = CMS_SCHEMA.reduce((acc, section) => {
+  acc[section.id] = generateEmptyDataForSchema(section);
+  return acc;
+}, {} as Record<string, any>);
 
-const EMPTY_SECTION_DATA: Record<string, any> = {
-  products: []
-};
+const EMPTY_SECTION_DATA = DEFAULT_ADMIN_DATA;
 
 interface DashboardProps {
   token?: string;
@@ -19,11 +18,11 @@ interface DashboardProps {
   setToken?: (newToken: string, expiresAt: number) => void;
 }
 
-const VALID_SECTIONS = ['products'];
+const VALID_SECTIONS = CMS_SCHEMA.map(s => s.id);
 
 const getSectionFromHash = () => {
   const hash = window.location.hash.replace('#', '');
-  return VALID_SECTIONS.includes(hash) ? hash : 'products';
+  return VALID_SECTIONS.includes(hash) ? hash : VALID_SECTIONS[0] || '';
 };
 
 export function Dashboard({ onLogout }: DashboardProps) {

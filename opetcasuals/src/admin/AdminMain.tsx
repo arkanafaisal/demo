@@ -1,4 +1,5 @@
 import { SectionForm } from './forms/SectionForm';
+import { CMS_SCHEMA, generateEmptyDataForSchema } from './schema/cmsSchema';
 
 interface AdminMainProps {
   data: any;
@@ -12,13 +13,10 @@ interface AdminMainProps {
   onDiscard: () => void;
 }
 
-const SECTIONS = [
-  { id: 'products', label: 'Produk (Sepatu)' }
-];
-
-const DEFAULT_SCHEMAS: Record<string, any> = {
-  products: []
-};
+const DEFAULT_SCHEMAS = CMS_SCHEMA.reduce((acc, section) => {
+  acc[section.id] = generateEmptyDataForSchema(section);
+  return acc;
+}, {} as Record<string, any>);
 
 const getPreviewData = (sectionId: string, fullData: any) => {
 
@@ -35,7 +33,7 @@ const getPreviewData = (sectionId: string, fullData: any) => {
 };
 
 export function AdminMain({ data, setData, loading, activeSection, onSave, isSaving, hasChanges, onDiscard }: AdminMainProps) {
-  const currentSectionLabel = SECTIONS.find(s => s.id === activeSection)?.label || activeSection;
+  const currentSectionLabel = CMS_SCHEMA.find(s => s.id === activeSection)?.label || activeSection;
 
   return (
     <form 

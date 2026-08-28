@@ -6,9 +6,7 @@ interface AdminSidebarProps {
   onLogout: () => void;
 }
 
-const SECTIONS = [
-  { id: 'products', label: 'Produk (Sepatu)' }
-];
+import { CMS_SCHEMA } from './schema/cmsSchema';
 
 export function AdminSidebar({ isSidebarOpen, setIsSidebarOpen, activeSection, setActiveSection, onLogout }: AdminSidebarProps) {
   return (
@@ -28,7 +26,7 @@ export function AdminSidebar({ isSidebarOpen, setIsSidebarOpen, activeSection, s
         </h2>
         
         <nav className="flex-1 space-y-2 overflow-y-auto pr-2">
-          {SECTIONS.map((section) => (
+          {CMS_SCHEMA.map((section) => (
             <button
               key={section.id}
               onClick={() => {
