@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
 import { TopNav } from './components/TopNav';
+import { HeroSection } from './components/HeroSection';
 import { ProductCard } from './components/ProductCard';
 import { generateMockProducts, type Product } from './store/mockData';
 import { useState, useEffect } from 'react';
@@ -95,14 +95,10 @@ export default function App() {
       <TopNav uniqueTags={uniqueTags} filteredCount={displayProducts.length} />
 
       <main className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-2 sm:px-4 py-4 md:py-8 flex flex-col gap-6 md:gap-10">
-        <motion.div 
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="md:text-center md:py-4"
-        >
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight">{t('home.heroTitle')}</h1>
-          <p className="text-muted-foreground mt-1 md:text-lg md:mt-3 max-w-xl md:mx-auto">{t('home.heroSubtitle')}</p>
-        </motion.div>
+        <HeroSection 
+          title={t('home.heroTitle')}
+          subtitle={t('home.heroSubtitle')}
+        />
 
         {/* Product Grid */}
         {displayProducts.length === 0 ? (

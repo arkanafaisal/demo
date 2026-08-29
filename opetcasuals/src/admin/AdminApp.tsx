@@ -37,8 +37,6 @@ export function AdminApp() {
   }
 
   return (
-    <div className="min-h-[100svh] w-full bg-slate-950 text-white font-sans">
-      <Dashboard onLogout={() => setAuthStatus('unauthenticated')} />
-    </div>
+    <Dashboard onLogout={() => setAuthStatus('unauthenticated')} />
   );
 }

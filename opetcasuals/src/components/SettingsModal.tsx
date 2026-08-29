@@ -1,4 +1,4 @@
-import { Moon, Sun, Globe, X } from 'lucide-react';
+import { Moon, Sun, Globe, X, LogOut } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useThemeStore } from '../store/themeStore';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -8,9 +8,11 @@ import { useScrollLock } from '../hooks/useScrollLock';
 interface SettingsModalProps {
   isOpen: boolean;
   onClose: () => void;
+  isAdminMode?: boolean;
+  onLogout?: () => void;
 }
 
-export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
+export function SettingsModal({ isOpen, onClose, isAdminMode, onLogout }: SettingsModalProps) {
   const { t, i18n } = useTranslation();
   const theme = useThemeStore(state => state.theme);
   const toggleTheme = useThemeStore(state => state.toggleTheme);
@@ -95,6 +97,19 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                   {i18n.language}
                 </button>
               </div>
+
+              {isAdminMode && onLogout && (
+                <button 
+                  onClick={() => {
+                    onClose();
+                    onLogout();
+                  }}
+                  className="mt-2 flex items-center justify-center gap-2 w-full p-4 bg-destructive text-destructive-foreground rounded-2xl font-bold shadow-sm active:scale-95 transition-transform cursor-pointer"
+                >
+                  <LogOut className="w-5 h-5" />
+                  <span>Logout CMS</span>
+                </button>
+              )}
             </div>
           </motion.div>
         </div>

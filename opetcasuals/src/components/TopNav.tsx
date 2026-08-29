@@ -8,7 +8,7 @@ import { SettingsModal } from './SettingsModal';
 import { SearchDropdown } from './SearchDropdown';
 import { useTranslation } from 'react-i18next';
 
-export function TopNav({ uniqueTags = [], filteredCount = 0 }: { uniqueTags?: string[], filteredCount?: number }) {
+export function TopNav({ uniqueTags = [], filteredCount = 0, isAdminMode, onLogout }: { uniqueTags?: string[], filteredCount?: number, isAdminMode?: boolean, onLogout?: () => void }) {
   const { t } = useTranslation();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const { isSearchOpen, toggleSearch, searchQuery, showWishlistOnly, selectedTags } = useUIStore();
@@ -23,8 +23,14 @@ export function TopNav({ uniqueTags = [], filteredCount = 0 }: { uniqueTags?: st
       <nav className="border-b border-border bg-background sticky top-0 z-50">
         <div className="max-w-md md:max-w-3xl lg:max-w-6xl w-full mx-auto px-4 h-16 flex items-center justify-between relative z-10">
           <div className="flex items-center gap-3 font-black text-xl tracking-tight">
-            <Logo className="w-10 h-10" />
-            <span>{siteConfig.brand.name}</span>
+            {isAdminMode ? (
+              <span className="text-primary font-extrabold uppercase">Admin Mode</span>
+            ) : (
+              <>
+                <Logo className="w-10 h-10" />
+                <span>{siteConfig.brand.name}</span>
+              </>
+            )}
           </div>
 
           <div className="flex items-center gap-1">
@@ -61,6 +67,8 @@ export function TopNav({ uniqueTags = [], filteredCount = 0 }: { uniqueTags?: st
       <SettingsModal
         isOpen={isSettingsOpen}
         onClose={() => setIsSettingsOpen(false)}
+        isAdminMode={isAdminMode}
+        onLogout={onLogout}
       />
     </>
   );
