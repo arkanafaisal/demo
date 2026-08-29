@@ -4,7 +4,7 @@ import { ProductEditModal } from './components/ProductEditModal';
 import { ProductCard } from '../components/ProductCard';
 import { type Product, useProductStore } from '../store/productStore';
 import { useState, useEffect } from 'react';
-import { Toaster } from 'sonner';
+import { Toaster, toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { useThemeStore } from '../store/themeStore';
 import { useWishlistStore } from '../store/wishlistStore';
@@ -19,15 +19,16 @@ interface DashboardProps {
 
 export function Dashboard({ onLogout }: DashboardProps) {
   const { t, i18n } = useTranslation();
-  const { products, addProduct, updateProduct } = useProductStore();
+  const { products, setProducts, addProduct, updateProduct } = useProductStore();
   const [wishlistSnapshot, setWishlistSnapshot] = useState<string[]>([]);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
   // Hero section state (from CMS store, reactive to language)
   const currentLang = (i18n.language === 'id' || i18n.language === 'en') ? i18n.language : 'id';
-  const { content, updateHeroContent } = useCmsStore();
-  const heroContent = content[currentLang];
+  const heroContent = useCmsStore((state) => state.content[currentLang]);
+  const updateHeroContent = useCmsStore((state) => state.updateHeroContent);
+  const setContent = useCmsStore((state) => state.setContent);
   const theme = useThemeStore((state) => state.theme);
   const wishlistedIds = useWishlistStore((state) => state.wishlistedIds);
   const showWishlistOnly = useUIStore((state) => state.showWishlistOnly);
@@ -39,6 +40,21 @@ export function Dashboard({ onLogout }: DashboardProps) {
     root.classList.remove('light', 'dark');
     root.classList.add(theme);
   }, [theme]);
+
+  useEffect(() => {
+    async function fetchData() {
+      const res = await api('cms');
+      if (res.success && res.data) {
+        if (Array.isArray(res.data.products)) {
+          setProducts(res.data.products);
+        }
+        if (res.data.storeSettings && Object.keys(res.data.storeSettings).length > 0) {
+          setContent(res.data.storeSettings);
+        }
+      }
+    }
+    fetchData();
+  }, [setProducts, setContent]);
 
   useEffect(() => {
     if (showWishlistOnly) {
@@ -118,6 +134,7 @@ export function Dashboard({ onLogout }: DashboardProps) {
               heroTitle: newTitle,
               heroSubtitle: newSubtitle
             });
+            toast.success('Teks Hero Section berhasil diperbarui!');
           }}
         />
 
@@ -168,6 +185,7 @@ export function Dashboard({ onLogout }: DashboardProps) {
         onSave={(updatedProduct) => {
           updateProduct(updatedProduct);
           setEditingProduct(null);
+          toast.success('Perubahan produk berhasil disimpan!');
         }}
       />
 
@@ -178,6 +196,7 @@ export function Dashboard({ onLogout }: DashboardProps) {
         onSave={(newProduct) => {
           addProduct(newProduct);
           setIsAddModalOpen(false);
+          toast.success('Produk baru berhasil ditambahkan!');
         }}
       />
     </div>

@@ -10,16 +10,16 @@ import { useWishlistStore } from './store/wishlistStore';
 import { useUIStore } from './store/uiStore';
 import { Heart } from 'lucide-react';
 import { useCmsStore } from './store/cmsStore';
+import { api } from './utils/api';
 
 export default function App() {
   const { t, i18n } = useTranslation();
-  const { products } = useProductStore();
+  const { products, setProducts } = useProductStore();
   const [wishlistSnapshot, setWishlistSnapshot] = useState<string[]>([]);
   
-  // Hero section state (from CMS store, reactive to language)
+  const setContent = useCmsStore((state) => state.setContent);
   const currentLang = (i18n.language === 'id' || i18n.language === 'en') ? i18n.language : 'id';
-  const { content } = useCmsStore();
-  const heroContent = content[currentLang];
+  const heroContent = useCmsStore((state) => state.content[currentLang]);
   
   const theme = useThemeStore((state) => state.theme);
   const wishlistedIds = useWishlistStore((state) => state.wishlistedIds);
@@ -32,6 +32,21 @@ export default function App() {
     root.classList.remove('light', 'dark');
     root.classList.add(theme);
   }, [theme]);
+
+  useEffect(() => {
+    async function fetchData() {
+      const res = await api('cms');
+      if (res.success && res.data) {
+        if (Array.isArray(res.data.products)) {
+          setProducts(res.data.products);
+        }
+        if (res.data.storeSettings && Object.keys(res.data.storeSettings).length > 0) {
+          setContent(res.data.storeSettings);
+        }
+      }
+    }
+    fetchData();
+  }, [setProducts, setContent]);
 
   useEffect(() => {
     if (showWishlistOnly) {

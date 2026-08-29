@@ -32,6 +32,23 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
       setShopeeLink(product.shopeeLink || '');
       setWhatsapp(product.whatsapp || '');
     } else if (mode === 'add' && isOpen) {
+      const savedDraft = localStorage.getItem('opetcasuals_add_draft');
+      if (savedDraft) {
+        try {
+          const parsed = JSON.parse(savedDraft);
+          setName(parsed.name || '');
+          setSize(parsed.size || '');
+          setPlus(parsed.plus || []);
+          setMinus(parsed.minus || []);
+          setIsSoldOut(parsed.isSoldOut || false);
+          setShopeeLink(parsed.shopeeLink || '');
+          setWhatsapp(parsed.whatsapp || '');
+          return;
+        } catch (e) {
+          // ignore parse error
+        }
+      }
+      // Fallback to empty if no draft or error
       setName('');
       setSize('');
       setPlus([]);
@@ -41,6 +58,14 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
       setWhatsapp('');
     }
   }, [product, mode, isOpen]);
+
+  // Save draft continuously when adding
+  useEffect(() => {
+    if (mode === 'add' && isOpen) {
+      const draft = { name, size, plus, minus, isSoldOut, shopeeLink, whatsapp };
+      localStorage.setItem('opetcasuals_add_draft', JSON.stringify(draft));
+    }
+  }, [name, size, plus, minus, isSoldOut, shopeeLink, whatsapp, mode, isOpen]);
 
   const handleSave = () => {
     if (mode === 'edit' && !product) return;
@@ -59,6 +84,7 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
         isWishlisted: false,
         isBroken: false
       });
+      localStorage.removeItem('opetcasuals_add_draft');
     } else if (product) {
       onSave({
         ...product,
