@@ -86,6 +86,8 @@ const resources = {
           saveButton: "Simpan Perubahan",
           deleteButton: "Hapus Produk",
           deleteConfirm: "Apakah Anda yakin ingin menghapus produk ini?",
+          addImage: "Tambah Gambar",
+          uploading: "Mengunggah...",
         }
       },
       api: {
@@ -98,6 +100,8 @@ const resources = {
           saveCmsServer: "Gagal menyimpan pengaturan, sedang ada gangguan.",
           fetchCmsServer: "Gagal memuat data dari server.",
           uploadFormat: "Format gambar tidak valid atau ukurannya terlalu besar.",
+          uploadNoFile: "Tidak ada gambar yang diunggah.",
+          uploadTooLarge: "Ukuran gambar masih terlalu besar setelah dikompresi.",
           uploadServer: "Gagal mengupload gambar.",
           authError: "Sesi tidak valid, silakan login kembali.",
           serverError: "Sistem sedang gangguan, mohon coba beberapa saat lagi.",
@@ -193,6 +197,8 @@ const resources = {
           saveButton: "Save Changes",
           deleteButton: "Delete Product",
           deleteConfirm: "Are you sure you want to delete this product?",
+          addImage: "Add Image",
+          uploading: "Uploading...",
         }
       },
       api: {
@@ -204,7 +210,9 @@ const resources = {
           authSession: "Your session has expired, please login again.",
           saveCmsServer: "Failed to save settings due to system issues.",
           fetchCmsServer: "Failed to load data from server.",
-          uploadFormat: "Invalid image format or size too large.",
+          uploadFormat: "Invalid image format or size is too large.",
+          uploadNoFile: "No image was uploaded.",
+          uploadTooLarge: "Image size is still too large after compression.",
           uploadServer: "Failed to upload image.",
           authError: "Invalid session, please login again.",
           serverError: "System is experiencing issues, please try again later.",

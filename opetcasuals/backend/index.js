@@ -5,6 +5,7 @@ import dotenv from 'dotenv';
 import db from './db.js';
 import authRoutes from './auth.js';
 import cmsRoutes from './cms.js';
+import uploadRoutes from './upload.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -37,6 +38,7 @@ app.use(session({
 // API Routes
 app.use('/api', authRoutes);
 app.use('/api', cmsRoutes);
+app.use('/api', uploadRoutes);
 
 // Serve static frontend files
 app.use(express.static(path.join(__dirname, '../dist')));

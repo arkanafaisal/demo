@@ -94,10 +94,17 @@ export const api = async <T = any>(endpoint: string, options: ApiOptions = {}): 
       };
     }
 
+    let errorCode = responseData?.error || responseData?.message || message;
+    
+    // Map specific backend errors to i18n keys
+    if (errorCode === 'err_no_file') errorCode = 'api.error.uploadNoFile';
+    if (errorCode === 'err_too_large') errorCode = 'api.error.uploadTooLarge';
+    if (errorCode === 'err_format_invalid') errorCode = 'api.error.uploadFormat';
+
     return {
       success: false,
-      error: responseData?.error || responseData?.message || message,
-      message,
+      error: errorCode,
+      message: errorCode, // Use the specific error key instead of the generic one if available
       status
     };
   } catch (err: any) {
