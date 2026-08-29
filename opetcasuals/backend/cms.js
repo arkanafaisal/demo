@@ -20,7 +20,7 @@ router.get('/cms', async (req, res) => {
         id: row.id,
         name: row.name,
         size: row.size,
-        isSoldOut: row.is_sold_out ? 'true' : 'false', 
+        isSoldOut: !!row.is_sold_out, 
         shopeeLink: row.shopee_link,
         whatsapp: row.whatsapp,
         plus: parseJson(row.plus) || [],
@@ -37,73 +37,104 @@ router.get('/cms', async (req, res) => {
 });
 
 router.post('/cms/save', requireAuth, async (req, res) => {
-  const { storeSettings, products } = req.body;
+  const { storeSettings } = req.body;
   const connection = await db.getConnection();
 
   try {
-    await connection.beginTransaction();
-
     if (storeSettings) {
       await connection.query('UPDATE store_settings SET data = ? WHERE id = 1', [JSON.stringify(storeSettings)]);
     }
-
-    if (Array.isArray(products)) {
-      const [existingRows] = await connection.query('SELECT id FROM products');
-      const existingIds = existingRows.map(r => r.id);
-      const incomingIds = [];
-
-      for (let i = 0; i < products.length; i++) {
-        const prod = products[i];
-        const id = (prod.id && String(prod.id).trim() !== '') ? prod.id : crypto.randomUUID();
-        incomingIds.push(id);
-        
-        const isSoldOut = prod.isSoldOut === 'true' || prod.isSoldOut === true;
-        
-        const query = `
-          INSERT INTO products (id, name, size, is_sold_out, shopee_link, whatsapp, plus, minus, images, order_index)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-          ON DUPLICATE KEY UPDATE
-            name = VALUES(name),
-            size = VALUES(size),
-            is_sold_out = VALUES(is_sold_out),
-            shopee_link = VALUES(shopee_link),
-            whatsapp = VALUES(whatsapp),
-            plus = VALUES(plus),
-            minus = VALUES(minus),
-            images = VALUES(images),
-            order_index = VALUES(order_index)
-        `;
-        
-        const params = [
-          id,
-          prod.name || '',
-          prod.size || '',
-          isSoldOut,
-          prod.shopeeLink || '',
-          prod.whatsapp || '',
-          JSON.stringify(prod.plus || []),
-          JSON.stringify(prod.minus || []),
-          JSON.stringify(prod.images || []),
-          i
-        ];
-
-        await connection.query(query, params);
-      }
-
-      const idsToDelete = existingIds.filter(id => !incomingIds.includes(id));
-      if (idsToDelete.length > 0) {
-        await connection.query('DELETE FROM products WHERE id IN (?)', [idsToDelete]);
-      }
-    }
-
-    await connection.commit();
     res.sendStatus(200);
   } catch (error) {
-    await connection.rollback();
     console.error(error);
     res.sendStatus(500);
   } finally {
     connection.release();
+  }
+});
+
+// Create new product
+router.post('/products', requireAuth, async (req, res) => {
+  const prod = req.body;
+  const id = (prod.id && String(prod.id).trim() !== '') ? prod.id : crypto.randomUUID();
+  const isSoldOut = prod.isSoldOut === 'true' || prod.isSoldOut === true;
+  
+  const query = `
+    INSERT INTO products (id, name, size, is_sold_out, shopee_link, whatsapp, plus, minus, images)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `;
+  
+  const params = [
+    id,
+    prod.name || '',
+    prod.size || '',
+    isSoldOut,
+    prod.shopeeLink || '',
+    prod.whatsapp || '',
+    JSON.stringify(prod.plus || []),
+    JSON.stringify(prod.minus || []),
+    JSON.stringify(prod.images || [])
+  ];
+
+  try {
+    await db.query(query, params);
+    res.sendStatus(201);
+  } catch (error) {
+    console.error(error);
+    res.sendStatus(500);
+  }
+});
+
+// Update product
+router.put('/products/:id', requireAuth, async (req, res) => {
+  const id = req.params.id;
+  const prod = req.body;
+  const isSoldOut = prod.isSoldOut === 'true' || prod.isSoldOut === true;
+
+  const query = `
+    UPDATE products SET
+      name = ?,
+      size = ?,
+      is_sold_out = ?,
+      shopee_link = ?,
+      whatsapp = ?,
+      plus = ?,
+      minus = ?,
+      images = ?
+    WHERE id = ?
+  `;
+  
+  const params = [
+    prod.name || '',
+    prod.size || '',
+    isSoldOut,
+    prod.shopeeLink || '',
+    prod.whatsapp || '',
+    JSON.stringify(prod.plus || []),
+    JSON.stringify(prod.minus || []),
+    JSON.stringify(prod.images || []),
+    id
+  ];
+
+  try {
+    await db.query(query, params);
+    res.sendStatus(200);
+  } catch (error) {
+    console.error(error);
+    res.sendStatus(500);
+  }
+});
+
+// Delete product
+router.delete('/products/:id', requireAuth, async (req, res) => {
+  const id = req.params.id;
+
+  try {
+    await db.query('DELETE FROM products WHERE id = ?', [id]);
+    res.sendStatus(200);
+  } catch (error) {
+    console.error(error);
+    res.sendStatus(500);
   }
 });
 

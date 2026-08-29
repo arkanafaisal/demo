@@ -19,7 +19,7 @@ interface DashboardProps {
 
 export function Dashboard({ onLogout }: DashboardProps) {
   const { t, i18n } = useTranslation();
-  const { products, setProducts, addProduct, updateProduct } = useProductStore();
+  const { products, setProducts, addProduct, updateProduct, deleteProduct } = useProductStore();
   const [wishlistSnapshot, setWishlistSnapshot] = useState<string[]>([]);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -34,6 +34,8 @@ export function Dashboard({ onLogout }: DashboardProps) {
   const showWishlistOnly = useUIStore((state) => state.showWishlistOnly);
   const selectedTags = useUIStore((state) => state.selectedTags);
   const searchQuery = useUIStore((state) => state.searchQuery);
+
+  // No longer using bulk syncToServer. Each action handles its own API call.
 
   useEffect(() => {
     const root = window.document.documentElement;
@@ -138,12 +140,17 @@ export function Dashboard({ onLogout }: DashboardProps) {
           title={heroContent.heroTitle}
           subtitle={heroContent.heroSubtitle}
           isAdminMode={true}
-          onSave={(newTitle, newSubtitle) => {
+          onSave={async (newTitle, newSubtitle) => {
             updateHeroContent(currentLang, {
               heroTitle: newTitle,
               heroSubtitle: newSubtitle
             });
-            toast.success(t('api.success.saveCms'));
+            const res = await api('cms/save', { 
+              method: 'POST', 
+              data: { storeSettings: useCmsStore.getState().content } 
+            });
+            if (res.success) toast.success(t('api.success.saveCms'));
+            else toast.error(t(res.message));
           }}
         />
 
@@ -191,10 +198,21 @@ export function Dashboard({ onLogout }: DashboardProps) {
         onClose={() => setEditingProduct(null)}
         product={editingProduct}
         mode="edit"
-        onSave={(updatedProduct) => {
+        onSave={async (updatedProduct) => {
           updateProduct(updatedProduct);
           setEditingProduct(null);
-          toast.success(t('api.success.saveProduct'));
+          const res = await api(`products/${updatedProduct.id}`, {
+            method: 'PUT',
+            data: updatedProduct
+          });
+          if (res.success) toast.success(t('api.success.saveProduct'));
+          else toast.error(t(res.message));
+        }}
+        onDelete={async (id) => {
+          deleteProduct(id);
+          const res = await api(`products/${id}`, { method: 'DELETE' });
+          if (res.success) toast.success(t('api.success.saveProduct'));
+          else toast.error(t(res.message));
         }}
       />
 
@@ -202,10 +220,15 @@ export function Dashboard({ onLogout }: DashboardProps) {
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         mode="add"
-        onSave={(newProduct) => {
+        onSave={async (newProduct) => {
           addProduct(newProduct);
           setIsAddModalOpen(false);
-          toast.success(t('api.success.addProduct'));
+          const res = await api('products', {
+            method: 'POST',
+            data: newProduct
+          });
+          if (res.success) toast.success(t('api.success.addProduct'));
+          else toast.error(t(res.message));
         }}
       />
     </div>

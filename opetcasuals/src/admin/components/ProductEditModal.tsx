@@ -10,9 +10,10 @@ interface ProductEditModalProps {
   product?: Product | null;
   mode?: 'add' | 'edit';
   onSave: (updatedProduct: Product) => void;
+  onDelete?: (id: string) => void;
 }
 
-export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSave }: ProductEditModalProps) {
+export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSave, onDelete }: ProductEditModalProps) {
 
   const [name, setName] = useState('');
   const [size, setSize] = useState('');
@@ -195,7 +196,7 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
       </div>
 
       {/* Footer */}
-      <div className="p-4 sm:p-6 border-t border-border/50 bg-background sticky bottom-0 z-10">
+      <div className="p-4 sm:p-6 border-t border-border/50 bg-background flex flex-col gap-3">
         <button
           onClick={handleSave}
           disabled={mode === 'add' && !name.trim()}
@@ -204,6 +205,20 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
           <Save className="w-5 h-5" />
           {mode === 'add' ? 'Tambahkan Produk' : 'Simpan Perubahan'}
         </button>
+        
+        {mode === 'edit' && product && onDelete && (
+          <button
+            onClick={() => {
+              if (window.confirm('Apakah Anda yakin ingin menghapus produk ini?')) {
+                onDelete(product.id);
+                onClose();
+              }
+            }}
+            className="cursor-pointer w-full py-3 sm:py-4 px-4 bg-destructive/10 text-destructive font-bold rounded-xl hover:bg-destructive/20 active:scale-95 transition-all flex items-center justify-center gap-2"
+          >
+            Hapus Produk
+          </button>
+        )}
       </div>
     </ResponsiveModal>
   );
