@@ -1,87 +1,123 @@
 import { useState } from 'react';
+import { api } from '../utils/api';
+import { Loader2, ArrowRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface LoginProps {
-  onLoginSuccess: (token: string, expiresAt: number) => void;
-  onCancel?: () => void;
+  onLoginSuccess: () => void;
 }
 
-export function Login({ onLoginSuccess, onCancel }: LoginProps) {
+export function Login({ onLoginSuccess }: LoginProps) {
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!username.trim() || !password.trim()) return;
+
     setError('');
     setIsLoading(true);
 
     try {
-      const API_URL = import.meta.env['VITE_API_URL'] || '';
-      const res = await fetch(`${API_URL}/api/login`, {
+      const response = await api('login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password })
+        data: { username, password }
       });
 
-      const data = await res.json();
-
-      if (res.ok && data.success) {
-        onLoginSuccess(data.token, data.expiresAt);
+      if (response.success) {
+        onLoginSuccess();
       } else {
-        setError(data.error || 'Login failed');
+        setError(response.message);
       }
-    } catch (err) {
-      setError('Failed to connect to server. Is backend running?');
+    } catch (err: any) {
+      setError(err.message || 'Koneksi ke server gagal.');
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/60 backdrop-blur-sm px-4 py-8">
-      <div className="w-full max-w-sm sm:max-w-md p-6 sm:p-8 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl relative">
-        {onCancel && (
-          <button 
-            onClick={onCancel}
-            className="absolute top-4 right-4 text-slate-400 hover:text-white"
-          >
-            ✕
-          </button>
-        )}
-        <h1 className="text-2xl sm:text-3xl font-bold text-center mb-6 sm:mb-8 bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent">
-          Authentication Required
-        </h1>
-        
-        {error && (
-          <div className="mb-4 sm:mb-6 p-3 rounded-lg bg-red-500/20 text-red-400 border border-red-500/30 text-xs sm:text-sm text-center">
-            {error}
+    <div className="min-h-[100svh] w-full bg-muted/20 text-foreground font-sans flex items-center justify-center p-4 selection:bg-primary/30">
+      <motion.div
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="w-full max-w-sm"
+      >
+        <div className="bg-background border border-border rounded-xl p-8 shadow-sm">
+          <div className="flex flex-col items-center mb-8 text-center">
+            <h1 className="text-2xl font-extrabold tracking-tight">Opet Casuals CMS</h1>
+            <p className="text-muted-foreground text-sm mt-1">Sistem manajemen konten terpadu</p>
           </div>
-        )}
 
-        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
-          <div>
-            <label className="block text-sm font-medium text-slate-400 mb-1.5 sm:mb-2">
-              Password
-            </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2.5 sm:px-4 sm:py-3 rounded-lg sm:rounded-xl bg-slate-950 border border-slate-700 text-white text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
-              placeholder="Enter admin password"
-              required
-            />
-          </div>
-          
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full py-2.5 sm:py-3 px-4 rounded-lg sm:rounded-xl text-sm sm:text-base font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:ring-indigo-500/30 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isLoading ? 'Authenticating...' : 'Login'}
-          </button>
-        </form>
-      </div>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-1.5">
+              <label className="text-sm font-semibold tracking-tight ml-1">
+                Username
+              </label>
+              <input
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                disabled={isLoading}
+                autoFocus
+                className="w-full bg-background border border-border rounded-lg px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all disabled:opacity-50"
+                placeholder="Masukkan username..."
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-sm font-semibold tracking-tight ml-1">
+                Password
+              </label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={isLoading}
+                className="w-full bg-background border border-border rounded-lg px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all disabled:opacity-50"
+                placeholder="Masukkan password..."
+              />
+            </div>
+
+            <AnimatePresence>
+              {error && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0, marginTop: 0 }}
+                  animate={{ opacity: 1, height: 'auto', marginTop: 12 }}
+                  exit={{ opacity: 0, height: 0, marginTop: 0 }}
+                  className="overflow-hidden"
+                >
+                  <p className="text-destructive text-sm font-medium px-1 flex items-start gap-1.5">
+                    <span className="shrink-0">•</span> {error}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <button
+              type="submit"
+              disabled={isLoading || !username.trim() || !password.trim()}
+              className="w-full mt-6 bg-primary text-primary-foreground font-semibold rounded-lg py-2.5 px-4 flex items-center justify-center transition-all hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed group"
+            >
+              {isLoading ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : (
+                <>
+                  <span>Masuk ke Dashboard</span>
+                  <ArrowRight className="w-4 h-4 ml-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                </>
+              )}
+            </button>
+          </form>
+        </div>
+        
+        <p className="text-center text-muted-foreground text-xs mt-6">
+          &copy; {new Date().getFullYear()} Opet Casuals. All rights reserved.
+        </p>
+      </motion.div>
     </div>
   );
 }

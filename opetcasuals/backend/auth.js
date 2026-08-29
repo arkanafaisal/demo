@@ -26,6 +26,13 @@ router.post('/logout', (req, res) => {
   });
 });
 
+router.get('/verify', (req, res) => {
+  if (req.session && req.session.isAuthenticated) {
+    return res.sendStatus(200);
+  }
+  return res.sendStatus(401);
+});
+
 export const requireAuth = (req, res, next) => {
   if (req.session && req.session.isAuthenticated) {
     return next();
