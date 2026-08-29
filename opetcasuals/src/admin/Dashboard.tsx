@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { AdminHeader } from './AdminHeader';
 import { AdminSidebar } from './AdminSidebar';
 import { AdminMain } from './AdminMain';
-import { triggerAuth, getSessionToken } from './utils/authTrigger';
+import { triggerAuth } from './utils/authTrigger';
 import { CMS_SCHEMA, generateEmptyDataForSchema } from './schema/cmsSchema';
 
 const DEFAULT_ADMIN_DATA = CMS_SCHEMA.reduce((acc, section) => {
@@ -63,7 +63,7 @@ export function Dashboard({ onLogout }: DashboardProps) {
     const fetchData = async () => {
       try {
         const API_URL = import.meta.env['VITE_API_URL'] || '';
-        const res = await fetch(`${API_URL}/api/content`);
+        const res = await fetch(`${API_URL}/api/cms`, { credentials: 'include' });
         if (!res.ok) {
           if (res.status === 404) {
             const draft = localStorage.getItem('cms_draft');
@@ -131,7 +131,7 @@ export function Dashboard({ onLogout }: DashboardProps) {
             setModalDialog(null);
             const API_URL = import.meta.env['VITE_API_URL'] || '';
             try {
-              const res = await fetch(`${API_URL}/api/content`);
+              const res = await fetch(`${API_URL}/api/cms`, { credentials: 'include' });
               if (!res.ok) throw new Error('Fetch failed');
               const json = await res.json();
               
@@ -189,13 +189,13 @@ export function Dashboard({ onLogout }: DashboardProps) {
     try {
       const API_URL = import.meta.env['VITE_API_URL'] || '';
       
-      const saveSection = async (section: string, payload: any) => {
-        const res = await fetch(`${API_URL}/api/content/${section}`, {
+      const saveAll = async (payload: any) => {
+        const res = await fetch(`${API_URL}/api/cms/save`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${getSessionToken()}`
           },
+          credentials: 'include',
           body: JSON.stringify(payload)
         });
         if (res.status === 401 || res.status === 403) {
@@ -203,15 +203,12 @@ export function Dashboard({ onLogout }: DashboardProps) {
         }
         if (!res.ok) {
           const errJson = await res.json().catch(() => ({}));
-          throw new Error(errJson.error || `Failed to save ${section}`);
+          throw new Error(errJson.error || `Failed to save CMS data`);
         }
       };
 
-      await saveSection(activeSection, data[activeSection]);
-      setBackendData((prev: any) => ({
-        ...prev,
-        [activeSection]: data[activeSection]
-      }));
+      await saveAll(data);
+      setBackendData(data);
       
       showToast('Berhasil disimpan', 'success');
       setModalDialog({

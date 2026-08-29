@@ -4,17 +4,17 @@ const router = express.Router();
 
 router.post('/login', (req, res) => {
   const { username, password } = req.body;
-  
+
   const adminUsername = process.env.ADMIN_USERNAME;
   const adminPassword = process.env.ADMIN_PASSWORD;
-  
+
   if (username === adminUsername && password === adminPassword) {
     req.session.isAuthenticated = true;
     req.session.user = { username, role: 'admin' };
-    
+
     return res.sendStatus(200);
   }
-  
+
   return res.sendStatus(401);
 });
 

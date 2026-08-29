@@ -4,6 +4,12 @@ import session from 'express-session';
 import dotenv from 'dotenv';
 import db from './db.js';
 import authRoutes from './auth.js';
+import cmsRoutes from './cms.js';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 dotenv.config();
 
@@ -28,9 +34,26 @@ app.use(session({
   }
 }));
 
-// Routes
+// API Routes
 app.use('/api', authRoutes);
+app.use('/api', cmsRoutes);
 
-app.listen(port, () => {
-  console.log(`Backend server running on http://localhost:${port}`);
+// Serve static frontend files
+app.use(express.static(path.join(__dirname, '../dist')));
+
+// SPA Fallback: always serve index.html for unknown GET requests
+app.use((req, res, next) => {
+  if (req.method === 'GET') {
+    res.sendFile(path.join(__dirname, '../dist/index.html'));
+  } else {
+    next();
+  }
+});
+
+// Init DB Migrations then Start Server
+import { runMigrations } from './migrate.js';
+runMigrations().then(() => {
+  app.listen(port, () => {
+    console.log(`Backend server running on http://localhost:${port}`);
+  });
 });
