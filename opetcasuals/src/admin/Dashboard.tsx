@@ -2,7 +2,7 @@ import { TopNav } from '../components/TopNav';
 import { HeroSection } from '../components/HeroSection';
 import { ProductEditModal } from './components/ProductEditModal';
 import { ProductCard } from '../components/ProductCard';
-import { generateMockProducts, type Product } from '../store/mockData';
+import { type Product, useProductStore } from '../store/productStore';
 import { useState, useEffect } from 'react';
 import { Toaster } from 'sonner';
 import { useTranslation } from 'react-i18next';
@@ -19,7 +19,7 @@ interface DashboardProps {
 
 export function Dashboard({ onLogout }: DashboardProps) {
   const { t, i18n } = useTranslation();
-  const [products, setProducts] = useState<Product[]>([]);
+  const { products, addProduct, updateProduct } = useProductStore();
   const [wishlistSnapshot, setWishlistSnapshot] = useState<string[]>([]);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -39,12 +39,6 @@ export function Dashboard({ onLogout }: DashboardProps) {
     root.classList.remove('light', 'dark');
     root.classList.add(theme);
   }, [theme]);
-
-  useEffect(() => {
-    const rawProducts = generateMockProducts(15);
-    const sortedProducts = rawProducts.sort((a, b) => Number(a.isSoldOut) - Number(b.isSoldOut));
-    setProducts(sortedProducts);
-  }, []);
 
   useEffect(() => {
     if (showWishlistOnly) {
@@ -172,8 +166,7 @@ export function Dashboard({ onLogout }: DashboardProps) {
         product={editingProduct}
         mode="edit"
         onSave={(updatedProduct) => {
-          // Temporarily just update local state since no API is wired yet
-          setProducts(products.map(p => p.id === updatedProduct.id ? updatedProduct : p));
+          updateProduct(updatedProduct);
           setEditingProduct(null);
         }}
       />
@@ -183,7 +176,7 @@ export function Dashboard({ onLogout }: DashboardProps) {
         onClose={() => setIsAddModalOpen(false)}
         mode="add"
         onSave={(newProduct) => {
-          setProducts([newProduct, ...products]);
+          addProduct(newProduct);
           setIsAddModalOpen(false);
         }}
       />

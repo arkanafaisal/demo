@@ -1,5 +1,5 @@
 import { ResponsiveModal } from './ResponsiveModal';
-import type { Product } from '../store/mockData';
+import type { Product } from '../store/productStore';
 import { ProductDetailInfo } from './ProductDetailInfo';
 
 interface ProductDetailModalProps {

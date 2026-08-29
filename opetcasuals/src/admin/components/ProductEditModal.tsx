@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Save } from 'lucide-react';
-import type { Product } from '../../store/mockData';
+import type { Product } from '../../store/productStore';
 import { TagInput } from '../../components/TagInput';
 import { ResponsiveModal } from '../../components/ResponsiveModal';
 
@@ -18,6 +18,9 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
   const [size, setSize] = useState('');
   const [plus, setPlus] = useState<string[]>([]);
   const [minus, setMinus] = useState<string[]>([]);
+  const [isSoldOut, setIsSoldOut] = useState(false);
+  const [shopeeLink, setShopeeLink] = useState('');
+  const [whatsapp, setWhatsapp] = useState('');
 
   useEffect(() => {
     if (mode === 'edit' && product) {
@@ -25,11 +28,17 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
       setSize(product.size || '');
       setPlus(product.plus || []);
       setMinus(product.minus || []);
+      setIsSoldOut(product.isSoldOut || false);
+      setShopeeLink(product.shopeeLink || '');
+      setWhatsapp(product.whatsapp || '');
     } else if (mode === 'add' && isOpen) {
       setName('');
       setSize('');
       setPlus([]);
       setMinus([]);
+      setIsSoldOut(false);
+      setShopeeLink('');
+      setWhatsapp('');
     }
   }, [product, mode, isOpen]);
 
@@ -43,9 +52,11 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
         size,
         plus: plus.length > 0 ? plus : undefined,
         minus: minus.length > 0 ? minus : undefined,
+        isSoldOut,
+        shopeeLink: shopeeLink.trim() ? shopeeLink.trim() : undefined,
+        whatsapp: whatsapp.trim() ? whatsapp.trim() : undefined,
         images: [],
         isWishlisted: false,
-        isSoldOut: false,
         isBroken: false
       });
     } else if (product) {
@@ -55,6 +66,9 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
         size,
         plus: plus.length > 0 ? plus : undefined,
         minus: minus.length > 0 ? minus : undefined,
+        isSoldOut,
+        shopeeLink: shopeeLink.trim() ? shopeeLink.trim() : undefined,
+        whatsapp: whatsapp.trim() ? whatsapp.trim() : undefined,
       });
     }
     onClose();
@@ -94,6 +108,40 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
             value={size}
             onChange={(e) => setSize(e.target.value)}
             placeholder="Contoh: 42 EU"
+            className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/50 outline-none transition-all"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <label className="text-sm font-semibold ml-1">Status Ketersediaan</label>
+          <select
+            value={isSoldOut ? 'true' : 'false'}
+            onChange={(e) => setIsSoldOut(e.target.value === 'true')}
+            className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/50 outline-none transition-all cursor-pointer appearance-none"
+          >
+            <option value="false">Tersedia (Ready Stock)</option>
+            <option value="true">Terjual (Sold Out)</option>
+          </select>
+        </div>
+
+        <div className="space-y-2">
+          <label className="text-sm font-semibold ml-1">Tautan Shopee (Opsional)</label>
+          <input
+            type="url"
+            value={shopeeLink}
+            onChange={(e) => setShopeeLink(e.target.value)}
+            placeholder="Contoh: https://shopee.co.id/..."
+            className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/50 outline-none transition-all"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <label className="text-sm font-semibold ml-1">Nomor WhatsApp Admin (Opsional)</label>
+          <input
+            type="text"
+            value={whatsapp}
+            onChange={(e) => setWhatsapp(e.target.value)}
+            placeholder="Contoh: 6281234567890 (Gunakan 62)"
             className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/50 outline-none transition-all"
           />
         </div>

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { ImageOff, Heart, Pencil } from 'lucide-react';
-import type { Product } from '../store/mockData';
+import { Heart, ImageOff, Pencil } from 'lucide-react';
+import type { Product } from '../store/productStore';
 import { useState, useEffect, useRef } from 'react';
 import { cn } from '../lib/utils';
 import { useTranslation } from 'react-i18next';

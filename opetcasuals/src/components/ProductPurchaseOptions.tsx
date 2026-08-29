@@ -1,7 +1,7 @@
 import { MessageCircle, ShoppingBag } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { siteConfig } from '../i18n/config';
-import type { Product } from '../store/mockData';
+import type { Product } from '../store/productStore';
 
 interface ProductPurchaseOptionsProps {
   product: Product;

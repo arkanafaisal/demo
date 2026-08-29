@@ -1,7 +1,7 @@
 import { TopNav } from './components/TopNav';
 import { HeroSection } from './components/HeroSection';
 import { ProductCard } from './components/ProductCard';
-import { generateMockProducts, type Product } from './store/mockData';
+import { type Product, useProductStore } from './store/productStore';
 import { useState, useEffect } from 'react';
 import { Toaster } from 'sonner';
 import { useTranslation } from 'react-i18next';
@@ -13,7 +13,7 @@ import { useCmsStore } from './store/cmsStore';
 
 export default function App() {
   const { t, i18n } = useTranslation();
-  const [products, setProducts] = useState<Product[]>([]);
+  const { products } = useProductStore();
   const [wishlistSnapshot, setWishlistSnapshot] = useState<string[]>([]);
   
   // Hero section state (from CMS store, reactive to language)
@@ -32,12 +32,6 @@ export default function App() {
     root.classList.remove('light', 'dark');
     root.classList.add(theme);
   }, [theme]);
-
-  useEffect(() => {
-    const rawProducts = generateMockProducts(15);
-    const sortedProducts = rawProducts.sort((a, b) => Number(a.isSoldOut) - Number(b.isSoldOut));
-    setProducts(sortedProducts);
-  }, []);
 
   useEffect(() => {
     if (showWishlistOnly) {
