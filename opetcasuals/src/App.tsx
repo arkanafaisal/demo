@@ -105,7 +105,16 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-muted/20 text-foreground font-sans pb-10 selection:bg-primary/30">
-      <Toaster theme="system" position="top-center" />
+      <Toaster 
+        theme="system" 
+        position="top-center" 
+        toastOptions={{
+          classNames: {
+            success: 'bg-primary text-primary-foreground border-primary',
+            error: 'bg-destructive text-destructive-foreground border-destructive'
+          }
+        }}
+      />
       
       <TopNav uniqueTags={uniqueTags} filteredCount={displayProducts.length} />
 

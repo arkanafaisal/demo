@@ -46,6 +46,33 @@ const resources = {
         title: "Pengaturan",
         darkTheme: "Tema Gelap",
         language: "Bahasa",
+      },
+      api: {
+        error: {
+          rateLimit: "Terlalu banyak permintaan, harap tunggu sebentar.",
+          notFound: "Data atau halaman yang dicari tidak ditemukan.",
+          loginPassword: "Password salah.",
+          loginServer: "Gagal login, sedang ada gangguan pada sistem.",
+          authSession: "Sesi Anda habis, silakan login kembali.",
+          saveCmsServer: "Gagal menyimpan pengaturan, sedang ada gangguan.",
+          fetchCmsServer: "Gagal memuat data dari server.",
+          uploadFormat: "Format gambar tidak valid atau ukurannya terlalu besar.",
+          uploadServer: "Gagal mengupload gambar.",
+          authError: "Sesi tidak valid, silakan login kembali.",
+          serverError: "Sistem sedang gangguan, mohon coba beberapa saat lagi.",
+          badRequest: "Permintaan gagal, ada data yang tidak sesuai.",
+          unknown: "Terjadi kesalahan yang tidak terduga.",
+          network: "Koneksi terputus, mohon periksa jaringan internet Anda."
+        },
+        success: {
+          login: "Berhasil login.",
+          saveCms: "Berhasil menyimpan pengaturan.",
+          fetchCms: "Berhasil memuat data.",
+          upload: "Berhasil mengupload gambar.",
+          generic: "Permintaan berhasil diproses.",
+          saveProduct: "Data produk berhasil disimpan!",
+          addProduct: "Produk baru berhasil ditambahkan!"
+        }
       }
     }
   },
@@ -85,6 +112,33 @@ const resources = {
         title: "Settings",
         darkTheme: "Dark Theme",
         language: "Language",
+      },
+      api: {
+        error: {
+          rateLimit: "Too many requests, please wait a moment.",
+          notFound: "The requested data or page could not be found.",
+          loginPassword: "Incorrect password.",
+          loginServer: "Login failed, system is experiencing issues.",
+          authSession: "Your session has expired, please login again.",
+          saveCmsServer: "Failed to save settings due to system issues.",
+          fetchCmsServer: "Failed to load data from server.",
+          uploadFormat: "Invalid image format or size too large.",
+          uploadServer: "Failed to upload image.",
+          authError: "Invalid session, please login again.",
+          serverError: "System is experiencing issues, please try again later.",
+          badRequest: "Request failed, some data is invalid.",
+          unknown: "An unexpected error occurred.",
+          network: "Connection lost, please check your internet connection."
+        },
+        success: {
+          login: "Login successful.",
+          saveCms: "Settings saved successfully.",
+          fetchCms: "Data loaded successfully.",
+          upload: "Image uploaded successfully.",
+          generic: "Request processed successfully.",
+          saveProduct: "Product data saved successfully!",
+          addProduct: "New product added successfully!"
+        }
       }
     }
   }

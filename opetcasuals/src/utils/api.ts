@@ -9,42 +9,41 @@ export type ApiResponse<T> =
   | { success: false; error: string; message: string; status: number };
 
 const getStatusMessage = (status: number, endpoint: string, method: string): string => {
-  const cleanEndpoint = endpoint.split('?')[0].replace(/^\/|\/$/g, ''); // hapus slash awalan/akhiran
+  const cleanEndpoint = endpoint.split('?')[0].replace(/^\/|\/$/g, '');
   
-  if (status === 429) return 'Terlalu banyak permintaan, harap tunggu sebentar (Rate Limit).';
-  if (status === 404) return `Data atau URL tidak ditemukan pada endpoint: ${cleanEndpoint}.`;
+  if (status === 429) return 'api.error.rateLimit';
+  if (status === 404) return 'api.error.notFound';
 
   if (cleanEndpoint === 'login') {
-    if (status === 401) return 'Password salah.';
-    if (status === 200) return 'Berhasil login.';
-    if (status >= 500) return 'Gagal login, terjadi kesalahan pada server.';
+    if (status === 401) return 'api.error.loginPassword';
+    if (status === 200) return 'api.success.login';
+    if (status >= 500) return 'api.error.loginServer';
   }
 
   if (cleanEndpoint === 'cms/save') {
-    if (status === 200) return 'Berhasil menyimpan pengaturan CMS.';
-    if (status === 401 || status === 403) return 'Sesi Anda habis, silakan login kembali.';
-    if (status >= 500) return 'Gagal menyimpan pengaturan CMS, server error.';
+    if (status === 200) return 'api.success.saveCms';
+    if (status === 401 || status === 403) return 'api.error.authSession';
+    if (status >= 500) return 'api.error.saveCmsServer';
   }
 
   if (cleanEndpoint === 'cms' && method === 'GET') {
-    if (status === 200) return 'Berhasil mengambil data CMS.';
-    if (status >= 500) return 'Gagal memuat data CMS dari server.';
+    if (status === 200) return 'api.success.fetchCms';
+    if (status >= 500) return 'api.error.fetchCmsServer';
   }
 
   if (cleanEndpoint === 'upload') {
-    if (status === 200) return 'Berhasil mengupload gambar.';
-    if (status === 401 || status === 403) return 'Sesi Anda habis, silakan login kembali.';
-    if (status === 400) return 'Format gambar tidak valid atau ukurannya terlalu besar.';
-    if (status >= 500) return 'Gagal mengupload gambar ke server.';
+    if (status === 200) return 'api.success.upload';
+    if (status === 401 || status === 403) return 'api.error.authSession';
+    if (status === 400) return 'api.error.uploadFormat';
+    if (status >= 500) return 'api.error.uploadServer';
   }
 
-  // Generic fallbacks
-  if (status === 401 || status === 403) return 'AUTH_ERROR'; // Digunakan oleh triggerAuth
-  if (status >= 500) return 'Terjadi kesalahan pada server (HTTP 500).';
-  if (status >= 400) return 'Permintaan tidak valid (HTTP 400).';
-  if (status >= 200 && status < 300) return 'Sukses memproses permintaan.';
+  if (status === 401 || status === 403) return 'api.error.authError';
+  if (status >= 500) return 'api.error.serverError';
+  if (status >= 400) return 'api.error.badRequest';
+  if (status >= 200 && status < 300) return 'api.success.generic';
   
-  return 'Terjadi kesalahan tidak dikenal.';
+  return 'api.error.unknown';
 };
 
 export const api = async <T = any>(endpoint: string, options: ApiOptions = {}): Promise<ApiResponse<T>> => {
@@ -105,7 +104,7 @@ export const api = async <T = any>(endpoint: string, options: ApiOptions = {}): 
     return {
       success: false,
       error: err.message,
-      message: 'Koneksi sistem terputus atau jaringan bermasalah.',
+      message: 'api.error.network',
       status: 500
     };
   }

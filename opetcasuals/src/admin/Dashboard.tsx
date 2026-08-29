@@ -120,7 +120,16 @@ export function Dashboard({ onLogout }: DashboardProps) {
 
   return (
     <div className="min-h-screen bg-muted/20 text-foreground font-sans pb-10 selection:bg-primary/30 relative">
-      <Toaster theme="system" position="top-center" />
+      <Toaster 
+        theme="system" 
+        position="top-center"
+        toastOptions={{
+          classNames: {
+            success: 'bg-primary text-primary-foreground border-primary',
+            error: 'bg-destructive text-destructive-foreground border-destructive'
+          }
+        }}
+      />
 
       <TopNav uniqueTags={uniqueTags} filteredCount={displayProducts.length} isAdminMode={true} onLogout={handleLogout} />
 
@@ -134,7 +143,7 @@ export function Dashboard({ onLogout }: DashboardProps) {
               heroTitle: newTitle,
               heroSubtitle: newSubtitle
             });
-            toast.success('Teks Hero Section berhasil diperbarui!');
+            toast.success(t('api.success.saveCms'));
           }}
         />
 
@@ -185,7 +194,7 @@ export function Dashboard({ onLogout }: DashboardProps) {
         onSave={(updatedProduct) => {
           updateProduct(updatedProduct);
           setEditingProduct(null);
-          toast.success('Perubahan produk berhasil disimpan!');
+          toast.success(t('api.success.saveProduct'));
         }}
       />
 
@@ -196,7 +205,7 @@ export function Dashboard({ onLogout }: DashboardProps) {
         onSave={(newProduct) => {
           addProduct(newProduct);
           setIsAddModalOpen(false);
-          toast.success('Produk baru berhasil ditambahkan!');
+          toast.success(t('api.success.addProduct'));
         }}
       />
     </div>
