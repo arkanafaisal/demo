@@ -9,12 +9,18 @@ import { useThemeStore } from './store/themeStore';
 import { useWishlistStore } from './store/wishlistStore';
 import { useUIStore } from './store/uiStore';
 import { Heart } from 'lucide-react';
+import { useCmsStore } from './store/cmsStore';
 
 export default function App() {
+  const { t, i18n } = useTranslation();
   const [products, setProducts] = useState<Product[]>([]);
   const [wishlistSnapshot, setWishlistSnapshot] = useState<string[]>([]);
   
-  const { t } = useTranslation();
+  // Hero section state (from CMS store, reactive to language)
+  const currentLang = (i18n.language === 'id' || i18n.language === 'en') ? i18n.language : 'id';
+  const { content } = useCmsStore();
+  const heroContent = content[currentLang];
+  
   const theme = useThemeStore((state) => state.theme);
   const wishlistedIds = useWishlistStore((state) => state.wishlistedIds);
   const showWishlistOnly = useUIStore((state) => state.showWishlistOnly);
@@ -96,8 +102,8 @@ export default function App() {
 
       <main className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-2 sm:px-4 py-4 md:py-8 flex flex-col gap-6 md:gap-10">
         <HeroSection 
-          title={t('home.heroTitle')}
-          subtitle={t('home.heroSubtitle')}
+          title={heroContent.heroTitle}
+          subtitle={heroContent.heroSubtitle}
         />
 
         {/* Product Grid */}

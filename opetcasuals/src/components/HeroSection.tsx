@@ -68,10 +68,10 @@ export function HeroSection({ title, subtitle, isAdminMode, onSave }: HeroSectio
           {/* Hover Outline & Pencil for Admin Mode */}
           {isAdminMode && (
             <>
-              <div className="absolute -inset-4 bg-primary/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center border border-primary/20 border-dashed z-0 pointer-events-none" />
+              <div className="absolute -inset-2 md:-inset-4 bg-primary/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center border border-primary/20 border-dashed z-0 pointer-events-none" />
               <button 
                 onClick={handleEditClick}
-                className="absolute top-0 right-0 sm:-top-3 sm:-right-8 z-10 p-2.5 bg-primary text-primary-foreground rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all hover:scale-110 active:scale-95 cursor-pointer"
+                className="absolute top-0 right-0 sm:top-[-4px] sm:right-[-4px] z-10 p-2 sm:p-2.5 bg-primary text-primary-foreground rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all hover:scale-110 active:scale-95 cursor-pointer"
                 title="Edit Teks Utama"
               >
                 <Pencil className="w-4 h-4" />

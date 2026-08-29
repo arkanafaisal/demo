@@ -1,5 +1,6 @@
 import { TopNav } from '../components/TopNav';
 import { HeroSection } from '../components/HeroSection';
+import { ProductEditModal } from './components/ProductEditModal';
 import { ProductCard } from '../components/ProductCard';
 import { generateMockProducts, type Product } from '../store/mockData';
 import { useState, useEffect } from 'react';
@@ -8,21 +9,25 @@ import { useTranslation } from 'react-i18next';
 import { useThemeStore } from '../store/themeStore';
 import { useWishlistStore } from '../store/wishlistStore';
 import { useUIStore } from '../store/uiStore';
-import { Heart } from 'lucide-react';
+import { Heart, Plus } from 'lucide-react';
 import { api } from '../utils/api';
+import { useCmsStore } from '../store/cmsStore';
 
 interface DashboardProps {
   onLogout: () => void;
 }
 
 export function Dashboard({ onLogout }: DashboardProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [products, setProducts] = useState<Product[]>([]);
   const [wishlistSnapshot, setWishlistSnapshot] = useState<string[]>([]);
-  
-  // Hero section state
-  const [heroTitle, setHeroTitle] = useState(t('home.heroTitle') as string);
-  const [heroSubtitle, setHeroSubtitle] = useState(t('home.heroSubtitle') as string);
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+
+  // Hero section state (from CMS store, reactive to language)
+  const currentLang = (i18n.language === 'id' || i18n.language === 'en') ? i18n.language : 'id';
+  const { content, updateHeroContent } = useCmsStore();
+  const heroContent = content[currentLang];
   const theme = useThemeStore((state) => state.theme);
   const wishlistedIds = useWishlistStore((state) => state.wishlistedIds);
   const showWishlistOnly = useUIStore((state) => state.showWishlistOnly);
@@ -60,7 +65,7 @@ export function Dashboard({ onLogout }: DashboardProps) {
       const hasAnyTag = selectedTags.some(tag => p.plus?.includes(tag));
       if (!hasAnyTag) return false;
     }
-    
+
     // 3. Filter by Search Query
     if (searchQuery.trim() !== '') {
       const q = searchQuery.toLowerCase();
@@ -69,19 +74,19 @@ export function Dashboard({ onLogout }: DashboardProps) {
       const matchSize = p.size?.toLowerCase().includes(q);
       const matchPlus = p.plus?.some(tag => tag.toLowerCase().includes(q));
       const matchMinus = p.minus?.some(tag => tag.toLowerCase().includes(q));
-      
+
       if (!matchName && !matchSize && !matchPlus && !matchMinus) {
         return false;
       }
     }
-    
+
     return true;
   });
 
   if (showWishlistOnly && searchQuery.trim() === '' && selectedTags.length === 0) {
     const validIds = products.map(p => p.id);
     const brokenIds = wishlistSnapshot.filter(id => !validIds.includes(id));
-    
+
     if (brokenIds.length > 0) {
       const brokenProducts: Product[] = brokenIds.map(id => ({
         id,
@@ -91,7 +96,7 @@ export function Dashboard({ onLogout }: DashboardProps) {
         isSoldOut: false,
         isBroken: true
       }));
-      
+
       displayProducts = [...displayProducts, ...brokenProducts];
     }
   }
@@ -99,26 +104,39 @@ export function Dashboard({ onLogout }: DashboardProps) {
   const handleLogout = async () => {
     try {
       await api('logout', { method: 'POST' });
-    } catch (e) {}
+    } catch (e) { }
     onLogout();
   };
 
   return (
     <div className="min-h-screen bg-muted/20 text-foreground font-sans pb-10 selection:bg-primary/30 relative">
       <Toaster theme="system" position="top-center" />
-      
+
       <TopNav uniqueTags={uniqueTags} filteredCount={displayProducts.length} isAdminMode={true} onLogout={handleLogout} />
 
       <main className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-2 sm:px-4 py-4 md:py-8 flex flex-col gap-6 md:gap-10">
-        <HeroSection 
-          title={heroTitle}
-          subtitle={heroSubtitle}
+        <HeroSection
+          title={heroContent.heroTitle}
+          subtitle={heroContent.heroSubtitle}
           isAdminMode={true}
           onSave={(newTitle, newSubtitle) => {
-            setHeroTitle(newTitle);
-            setHeroSubtitle(newSubtitle);
+            updateHeroContent(currentLang, {
+              heroTitle: newTitle,
+              heroSubtitle: newSubtitle
+            });
           }}
         />
+
+        {/* Add Product Button */}
+        <div className="flex justify-center sm:justify-end">
+          <button
+            onClick={() => setIsAddModalOpen(true)}
+            className="cursor-pointer flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all w-full sm:w-auto justify-center"
+          >
+            <Plus className="w-5 h-5" />
+            Tambah Produk
+          </button>
+        </div>
 
         {/* Product Grid */}
         {displayProducts.length === 0 ? (
@@ -138,11 +156,37 @@ export function Dashboard({ onLogout }: DashboardProps) {
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3 md:gap-4 lg:gap-6">
             {displayProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                onEdit={(p) => setEditingProduct(p)}
+              />
             ))}
           </div>
         )}
       </main>
+
+      <ProductEditModal
+        isOpen={!!editingProduct}
+        onClose={() => setEditingProduct(null)}
+        product={editingProduct}
+        mode="edit"
+        onSave={(updatedProduct) => {
+          // Temporarily just update local state since no API is wired yet
+          setProducts(products.map(p => p.id === updatedProduct.id ? updatedProduct : p));
+          setEditingProduct(null);
+        }}
+      />
+
+      <ProductEditModal
+        isOpen={isAddModalOpen}
+        onClose={() => setIsAddModalOpen(false)}
+        mode="add"
+        onSave={(newProduct) => {
+          setProducts([newProduct, ...products]);
+          setIsAddModalOpen(false);
+        }}
+      />
     </div>
   );
 }
