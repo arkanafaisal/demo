@@ -110,8 +110,8 @@ export default function App() {
         position="top-center" 
         toastOptions={{
           classNames: {
-            success: 'bg-primary text-primary-foreground border-primary',
-            error: 'bg-destructive text-destructive-foreground border-destructive'
+            success: '!bg-primary !text-primary-foreground !border-primary',
+            error: '!bg-destructive !text-destructive-foreground !border-destructive'
           }
         }}
       />

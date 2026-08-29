@@ -106,7 +106,7 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
   return (
     <ResponsiveModal isOpen={isOpen} onClose={onClose} className="sm:max-w-lg max-h-[90vh]">
       {/* Header */}
-      <div className="flex items-center justify-between p-4 sm:p-6 border-b border-border/50 bg-background sticky top-0 z-10">
+      <div className="flex items-center justify-between p-4 sm:p-6 border-b border-border/50 bg-background sticky top-0 z-30">
         <div>
           <h2 className="text-xl sm:text-2xl font-black tracking-tight">
             {mode === 'add' ? t('admin.productEdit.addTitle') : t('admin.productEdit.editTitle')}
@@ -143,20 +143,22 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
 
         <div className="space-y-2">
           <label className="text-sm font-semibold ml-1">{t('admin.productEdit.statusLabel')}</label>
-          <div className="flex bg-background border border-border rounded-xl p-1 relative">
+          <div className="flex bg-background border border-border rounded-xl p-1 relative z-0">
             <div
-              className="absolute inset-y-1 w-[calc(50%-0.25rem)] bg-primary/10 rounded-lg transition-transform duration-300 ease-in-out"
+              className="absolute inset-y-1 w-[calc(50%-0.25rem)] bg-primary/10 rounded-lg transition-transform duration-300 ease-in-out -z-10"
               style={{ transform: isSoldOut ? 'translateX(100%)' : 'translateX(0)' }}
             />
             <button
+              type="button"
               onClick={() => setIsSoldOut(false)}
-              className={`flex-1 py-2 text-sm font-bold z-10 transition-colors ${!isSoldOut ? 'text-primary' : 'text-muted-foreground'}`}
+              className={`flex-1 py-2 text-sm font-bold transition-colors ${!isSoldOut ? 'text-primary' : 'text-muted-foreground'}`}
             >
               {t('admin.productEdit.statusAvailable')}
             </button>
             <button
+              type="button"
               onClick={() => setIsSoldOut(true)}
-              className={`flex-1 py-2 text-sm font-bold z-10 transition-colors ${isSoldOut ? 'text-primary' : 'text-muted-foreground'}`}
+              className={`flex-1 py-2 text-sm font-bold transition-colors ${isSoldOut ? 'text-primary' : 'text-muted-foreground'}`}
             >
               {t('admin.productEdit.statusSoldOut')}
             </button>
