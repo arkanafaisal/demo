@@ -24,7 +24,7 @@ export function TopNav({ uniqueTags = [], filteredCount = 0, isAdminMode, onLogo
         <div className="max-w-md md:max-w-3xl lg:max-w-6xl w-full mx-auto px-4 h-16 flex items-center justify-between relative z-10">
           <div className="flex items-center gap-3 font-black text-xl tracking-tight">
             {isAdminMode ? (
-              <span className="text-primary font-extrabold uppercase">Admin Mode</span>
+              <span className="text-primary font-extrabold uppercase">{t('nav.adminMode')}</span>
             ) : (
               <>
                 <Logo className="w-10 h-10" />

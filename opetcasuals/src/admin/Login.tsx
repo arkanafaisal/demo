@@ -1,38 +1,39 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { api } from '../utils/api';
 import { Loader2, ArrowRight } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { toast, Toaster } from 'sonner';
 
 interface LoginProps {
   onLoginSuccess: () => void;
 }
 
 export function Login({ onLoginSuccess }: LoginProps) {
+  const { t } = useTranslation();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!username.trim() || !password.trim()) return;
 
-    setError('');
     setIsLoading(true);
 
     try {
       const response = await api('login', {
         method: 'POST',
-        data: { username, password }
+        data: { username: username.trim(), password: password.trim() }
       });
 
       if (response.success) {
         onLoginSuccess();
       } else {
-        setError(response.message);
+        toast.error(t(response.message));
       }
     } catch (err: any) {
-      setError(err.message || 'Koneksi ke server gagal.');
+      toast.error(t('api.error.network'));
     } finally {
       setIsLoading(false);
     }
@@ -40,6 +41,16 @@ export function Login({ onLoginSuccess }: LoginProps) {
 
   return (
     <div className="min-h-[100svh] w-full bg-muted/20 text-foreground font-sans flex items-center justify-center p-4 selection:bg-primary/30">
+      <Toaster 
+        theme="system" 
+        position="top-center"
+        toastOptions={{
+          classNames: {
+            success: 'bg-primary text-primary-foreground border-primary',
+            error: 'bg-destructive text-destructive-foreground border-destructive'
+          }
+        }}
+      />
       <motion.div
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
@@ -48,8 +59,8 @@ export function Login({ onLoginSuccess }: LoginProps) {
       >
         <div className="bg-background border border-border rounded-xl p-8 shadow-sm">
           <div className="flex flex-col items-center mb-8 text-center">
-            <h1 className="text-2xl font-extrabold tracking-tight">Opet Casuals CMS</h1>
-            <p className="text-muted-foreground text-sm mt-1">Sistem manajemen konten terpadu</p>
+            <h1 className="text-2xl font-extrabold tracking-tight">{t('admin.login.title')}</h1>
+            <p className="text-muted-foreground text-sm mt-1">{t('admin.login.subtitle')}</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -82,21 +93,6 @@ export function Login({ onLoginSuccess }: LoginProps) {
               />
             </div>
 
-            <AnimatePresence>
-              {error && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0, marginTop: 0 }}
-                  animate={{ opacity: 1, height: 'auto', marginTop: 12 }}
-                  exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                  className="overflow-hidden"
-                >
-                  <p className="text-destructive text-sm font-medium px-1 flex items-start gap-1.5">
-                    <span className="shrink-0">•</span> {error}
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
             <button
               type="submit"
               disabled={isLoading || !username.trim() || !password.trim()}
@@ -106,7 +102,7 @@ export function Login({ onLoginSuccess }: LoginProps) {
                 <Loader2 className="w-5 h-5 animate-spin" />
               ) : (
                 <>
-                  <span>Masuk ke Dashboard</span>
+                  <span>{t('admin.login.submit')}</span>
                   <ArrowRight className="w-4 h-4 ml-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                 </>
               )}

@@ -129,8 +129,8 @@ export default function App() {
           <div className="py-20 text-center flex flex-col items-center opacity-50">
             {searchQuery ? (
               <>
-                <p className="font-bold text-lg">Pencarian tidak ditemukan</p>
-                <p className="text-sm mt-2">Coba kata kunci lain atau hapus filter</p>
+                <p className="font-bold text-lg">{t('home.searchEmpty')}</p>
+                <p className="text-sm mt-2">{t('home.searchEmptyHelp')}</p>
               </>
             ) : (
               <>

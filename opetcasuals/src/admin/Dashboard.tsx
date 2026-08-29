@@ -161,7 +161,7 @@ export function Dashboard({ onLogout }: DashboardProps) {
             className="cursor-pointer flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all w-full sm:w-auto justify-center"
           >
             <Plus className="w-5 h-5" />
-            Tambah Produk
+            {t('admin.dashboard.addProduct')}
           </button>
         </div>
 
@@ -170,8 +170,8 @@ export function Dashboard({ onLogout }: DashboardProps) {
           <div className="py-20 text-center flex flex-col items-center opacity-50">
             {searchQuery ? (
               <>
-                <p className="font-bold text-lg">Pencarian tidak ditemukan</p>
-                <p className="text-sm mt-2">Coba kata kunci lain atau hapus filter</p>
+                <p className="font-bold text-lg">{t('home.searchEmpty')}</p>
+                <p className="text-sm mt-2">{t('home.searchEmptyHelp')}</p>
               </>
             ) : (
               <>

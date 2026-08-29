@@ -112,7 +112,7 @@ export function ProductDetailInfo({ product, activeImageIndex, handleScroll, onC
               >
                 <X className="w-4 h-4" />
               </button>
-              <h3 className="text-xl font-bold mb-4 text-center">Purchase Options</h3>
+              <h3 className="text-xl font-bold mb-4 text-center">{t('modal.purchaseOptionsTitle')}</h3>
               <ProductPurchaseOptions product={product} onClose={() => { setIsTabletModalOpen(false); onClose && onClose(); }} />
             </motion.div>
           )}

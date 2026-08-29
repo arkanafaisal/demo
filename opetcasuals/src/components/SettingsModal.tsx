@@ -72,7 +72,7 @@ export function SettingsModal({ isOpen, onClose, isAdminMode, onLogout }: Settin
                   className="mt-2 flex items-center justify-center gap-2 w-full p-4 bg-destructive text-destructive-foreground rounded-2xl font-bold shadow-sm active:scale-95 transition-transform cursor-pointer"
                 >
                   <LogOut className="w-5 h-5" />
-                  <span>Logout CMS</span>
+                  <span>{t('settings.logout')}</span>
                 </button>
               )}
             </div>

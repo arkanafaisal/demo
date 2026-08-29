@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Save } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { Product } from '../../store/productStore';
 import { TagInput } from '../../components/TagInput';
 import { ResponsiveModal } from '../../components/ResponsiveModal';
@@ -14,6 +15,7 @@ interface ProductEditModalProps {
 }
 
 export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSave, onDelete }: ProductEditModalProps) {
+  const { t } = useTranslation();
 
   const [name, setName] = useState('');
   const [size, setSize] = useState('');
@@ -107,10 +109,10 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
       <div className="flex items-center justify-between p-4 sm:p-6 border-b border-border/50 bg-background sticky top-0 z-10">
         <div>
           <h2 className="text-xl sm:text-2xl font-black tracking-tight">
-            {mode === 'add' ? 'Tambah Produk Baru' : 'Edit Produk'}
+            {mode === 'add' ? t('admin.productEdit.addTitle') : t('admin.productEdit.editTitle')}
           </h2>
           <p className="text-sm text-muted-foreground mt-0.5">
-            {mode === 'add' ? 'Masukkan detail produk yang ingin ditambahkan' : 'Ubah informasi teks produk ini'}
+            {mode === 'add' ? t('admin.productEdit.addSubtitle') : t('admin.productEdit.editSubtitle')}
           </p>
         </div>
       </div>
@@ -118,79 +120,90 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
       {/* Body */}
       <div className="p-4 sm:p-6 flex flex-col gap-5">
         <div className="space-y-2">
-          <label className="text-sm font-semibold ml-1">Nama Produk</label>
+          <label className="text-sm font-semibold ml-1">{t('admin.productEdit.nameLabel')}</label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Contoh: Nike Air Force 1"
+            placeholder={t('admin.productEdit.namePlaceholder')}
             className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/50 outline-none transition-all"
           />
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-semibold ml-1">Ukuran (Size)</label>
+          <label className="text-sm font-semibold ml-1">{t('admin.productEdit.sizeLabel')}</label>
           <input
             type="text"
             value={size}
             onChange={(e) => setSize(e.target.value)}
-            placeholder="Contoh: 42 EU"
+            placeholder={t('admin.productEdit.sizePlaceholder')}
             className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/50 outline-none transition-all"
           />
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-semibold ml-1">Status Ketersediaan</label>
-          <select
-            value={isSoldOut ? 'true' : 'false'}
-            onChange={(e) => setIsSoldOut(e.target.value === 'true')}
-            className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/50 outline-none transition-all cursor-pointer appearance-none"
-          >
-            <option value="false">Tersedia (Ready Stock)</option>
-            <option value="true">Terjual (Sold Out)</option>
-          </select>
+          <label className="text-sm font-semibold ml-1">{t('admin.productEdit.statusLabel')}</label>
+          <div className="flex bg-background border border-border rounded-xl p-1 relative">
+            <div
+              className="absolute inset-y-1 w-[calc(50%-0.25rem)] bg-primary/10 rounded-lg transition-transform duration-300 ease-in-out"
+              style={{ transform: isSoldOut ? 'translateX(100%)' : 'translateX(0)' }}
+            />
+            <button
+              onClick={() => setIsSoldOut(false)}
+              className={`flex-1 py-2 text-sm font-bold z-10 transition-colors ${!isSoldOut ? 'text-primary' : 'text-muted-foreground'}`}
+            >
+              {t('admin.productEdit.statusAvailable')}
+            </button>
+            <button
+              onClick={() => setIsSoldOut(true)}
+              className={`flex-1 py-2 text-sm font-bold z-10 transition-colors ${isSoldOut ? 'text-primary' : 'text-muted-foreground'}`}
+            >
+              {t('admin.productEdit.statusSoldOut')}
+            </button>
+          </div>
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-semibold ml-1">Tautan Shopee (Opsional)</label>
+          <label className="text-sm font-semibold ml-1">{t('admin.productEdit.shopeeLabel')}</label>
           <input
             type="url"
             value={shopeeLink}
             onChange={(e) => setShopeeLink(e.target.value)}
-            placeholder="Contoh: https://shopee.co.id/..."
+            placeholder={t('admin.productEdit.shopeePlaceholder')}
             className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/50 outline-none transition-all"
           />
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-semibold ml-1">Nomor WhatsApp Admin (Opsional)</label>
+          <label className="text-sm font-semibold ml-1">{t('admin.productEdit.waLabel')}</label>
+          <p className="text-xs text-muted-foreground ml-1 mb-2">{t('admin.productEdit.waHelp')}</p>
           <input
             type="text"
             value={whatsapp}
             onChange={(e) => setWhatsapp(e.target.value)}
-            placeholder="Contoh: 6281234567890 (Gunakan 62)"
+            placeholder={t('admin.productEdit.waPlaceholder')}
             className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/50 outline-none transition-all"
           />
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-semibold ml-1 text-primary">Kelebihan (Plus)</label>
-          <p className="text-xs text-muted-foreground ml-1 mb-2">Ketik koma (,) untuk memisahkan tag.</p>
+          <label className="text-sm font-semibold ml-1 text-primary">{t('admin.productEdit.plusLabel')}</label>
+          <p className="text-xs text-muted-foreground ml-1 mb-2">{t('admin.productEdit.tagHelp')}</p>
           <TagInput
             value={plus}
             onChange={setPlus}
-            placeholder="Ketik lalu tekan koma..."
+            placeholder={t('admin.productEdit.tagPlaceholder')}
           />
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-semibold ml-1 text-destructive">Kekurangan (Minus)</label>
-          <p className="text-xs text-muted-foreground ml-1 mb-2">Ketik koma (,) untuk memisahkan tag.</p>
+          <label className="text-sm font-semibold ml-1 text-destructive">{t('admin.productEdit.minusLabel')}</label>
+          <p className="text-xs text-muted-foreground ml-1 mb-2">{t('admin.productEdit.tagHelp')}</p>
           <TagInput
             value={minus}
             onChange={setMinus}
             variant="destructive"
-            placeholder="Ketik lalu tekan koma..."
+            placeholder={t('admin.productEdit.tagPlaceholder')}
           />
         </div>
       </div>
@@ -203,20 +216,20 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
           className="cursor-pointer w-full py-3 sm:py-4 px-4 bg-primary text-primary-foreground font-bold rounded-xl shadow-lg hover:shadow-xl active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Save className="w-5 h-5" />
-          {mode === 'add' ? 'Tambahkan Produk' : 'Simpan Perubahan'}
+          {mode === 'add' ? t('admin.productEdit.addButton') : t('admin.productEdit.saveButton')}
         </button>
         
         {mode === 'edit' && product && onDelete && (
           <button
             onClick={() => {
-              if (window.confirm('Apakah Anda yakin ingin menghapus produk ini?')) {
+              if (window.confirm(t('admin.productEdit.deleteConfirm'))) {
                 onDelete(product.id);
                 onClose();
               }
             }}
             className="cursor-pointer w-full py-3 sm:py-4 px-4 bg-destructive/10 text-destructive font-bold rounded-xl hover:bg-destructive/20 active:scale-95 transition-all flex items-center justify-center gap-2"
           >
-            Hapus Produk
+            {t('admin.productEdit.deleteButton')}
           </button>
         )}
       </div>
