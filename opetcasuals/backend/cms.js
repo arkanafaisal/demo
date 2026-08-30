@@ -6,8 +6,20 @@ import { Settings } from './models/Settings.js';
 
 const router = express.Router();
 
+// Simple In-Memory Cache
+let cmsCache = null;
+
+// Reset cache completely every 30 minutes to prevent stale data / cache lock
+setInterval(() => {
+  cmsCache = null;
+}, 1000 * 60 * 30);
+
 router.get('/cms', async (req, res) => {
   try {
+    if (cmsCache) {
+      return res.json(cmsCache);
+    }
+
     const settingsDoc = await Settings.findOne({});
     const storeSettings = settingsDoc ? settingsDoc.data : {};
 
@@ -25,7 +37,8 @@ router.get('/cms', async (req, res) => {
       images: row.images || []
     }));
 
-    res.json({ storeSettings, products });
+    cmsCache = { storeSettings, products };
+    res.json(cmsCache);
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: 'Failed to fetch CMS data' });
@@ -43,6 +56,7 @@ router.post('/cms/save', requireAuth, async (req, res) => {
         { upsert: true, new: true, setDefaultsOnInsert: true }
       );
     }
+    cmsCache = null; // Invalidate cache
     res.sendStatus(200);
   } catch (error) {
     console.error(error);
@@ -68,6 +82,7 @@ router.post('/products', requireAuth, async (req, res) => {
       minus: prod.minus || [],
       images: prod.images || []
     });
+    cmsCache = null; // Invalidate cache
     res.sendStatus(201);
   } catch (error) {
     console.error(error);
@@ -96,6 +111,7 @@ router.put('/products/:id', requireAuth, async (req, res) => {
       },
       { runValidators: true }
     );
+    cmsCache = null; // Invalidate cache
     res.sendStatus(200);
   } catch (error) {
     console.error(error);
@@ -109,6 +125,7 @@ router.delete('/products/:id', requireAuth, async (req, res) => {
 
   try {
     await Product.findOneAndDelete({ id: id });
+    cmsCache = null; // Invalidate cache
     res.sendStatus(200);
   } catch (error) {
     console.error(error);
