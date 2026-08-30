@@ -1,17 +1,18 @@
-import mysql from 'mysql2/promise';
+import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 
 dotenv.config();
 
-const pool = mysql.createPool({
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
-  multipleStatements: true
-});
+const connectDB = async () => {
+  try {
+    const conn = await mongoose.connect(process.env.MONGO_URI, {
+      dbName: process.env.DB_NAME || 'opetcasuals_db',
+    });
+    console.log(`[MongoDB] Berhasil terhubung ke Atlas: ${conn.connection.host}`);
+  } catch (error) {
+    console.error(`[MongoDB] Gagal terhubung:`, error.message);
+    process.exit(1);
+  }
+};
 
-export default pool;
+export default connectDB;

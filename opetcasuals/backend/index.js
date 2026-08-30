@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import session from 'express-session';
 import dotenv from 'dotenv';
-import db from './db.js';
+import connectDB from './db.js';
 import authRoutes from './auth.js';
 import cmsRoutes from './cms.js';
 import uploadRoutes from './upload.js';
@@ -55,9 +55,8 @@ app.use((req, res, next) => {
   }
 });
 
-// Init DB Migrations then Start Server
-import { runMigrations } from './migrate.js';
-runMigrations().then(() => {
+// Connect to MongoDB then start server
+connectDB().then(() => {
   app.listen(port, () => {
     console.log(`Backend server running on http://localhost:${port}`);
   });
