@@ -23,6 +23,9 @@ app.use(cors({
 }));
 app.use(express.json());
 
+// Enable trust proxy so secure cookies work behind reverse proxies/tunnels
+app.set('trust proxy', 1);
+
 // Session Middleware
 app.use(session({
   secret: process.env.SESSION_SECRET,
