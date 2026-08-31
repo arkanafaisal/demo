@@ -12,6 +12,7 @@ export interface Product {
   shopeeLink?: string;
   whatsapp?: string;
   isBroken?: boolean;
+  createdAt?: string;
 }
 
 // Data statis yang merepresentasikan struktur JSON asli dari backend CMS

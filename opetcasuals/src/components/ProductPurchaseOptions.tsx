@@ -36,9 +36,6 @@ export function ProductPurchaseOptions({ product, onClose }: ProductPurchaseOpti
 
   return (
     <div className="flex flex-col gap-3 shrink-0 w-full">
-      <p className="text-center md:text-left text-sm font-semibold text-muted-foreground mb-1 md:mb-2">
-        {heroContent.purchaseOptionsText}
-      </p>
       <a 
         href={waHref}
         target="_blank"

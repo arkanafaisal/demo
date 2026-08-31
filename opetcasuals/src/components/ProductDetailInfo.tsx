@@ -15,7 +15,6 @@ interface ProductDetailInfoProps {
 
 export function ProductDetailInfo({ product, activeImageIndex, handleScroll, onClose }: ProductDetailInfoProps) {
   const { t } = useTranslation();
-  const [isTabletModalOpen, setIsTabletModalOpen] = useState(false);
 
   return (
     <div className="flex flex-col md:flex-row items-center md:items-stretch gap-5 sm:gap-6 md:gap-10 flex-1 w-full">
@@ -81,42 +80,11 @@ export function ProductDetailInfo({ product, activeImageIndex, handleScroll, onC
           ))}
         </div>
         
-        {/* Inline Purchase Options (Mobile & PC) */}
-        <div className="w-full mt-2 sm:mt-4 flex flex-col md:hidden lg:flex">
-          <div className="w-full h-px bg-border/50 shrink-0 lg:hidden mt-2 mb-4" />
+        {/* Inline Purchase Options (All viewports) */}
+        <div className="w-full mt-auto flex flex-col pt-2 sm:pt-4">
+          <div className="w-full h-px bg-border/50 shrink-0 md:hidden mb-4" />
           <ProductPurchaseOptions product={product} onClose={() => onClose && onClose()} />
         </div>
-
-        {/* Tablet Modal Trigger (Visible only on Tablet) */}
-        <button 
-          onClick={() => setIsTabletModalOpen(true)}
-          className="hidden md:flex lg:hidden items-center justify-center w-full max-w-[200px] bg-foreground text-background hover:bg-foreground/90 py-3 mt-6 rounded-2xl font-bold text-sm transition-transform active:scale-95 shadow-md cursor-pointer"
-          title="Tampilkan pilihan pembelian"
-        >
-          {t('modal.purchaseOptionsBtn', 'Purchase Options')}
-        </button>
-
-        {/* Localized Layered Modal for Tablet */}
-        <AnimatePresence>
-          {isTabletModalOpen && (
-            <motion.div 
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              className="absolute bottom-0 left-0 right-0 z-20 bg-background/95 backdrop-blur-md border border-border shadow-2xl rounded-2xl p-6 flex-col justify-center hidden md:flex lg:hidden"
-            >
-              <button 
-                onClick={() => setIsTabletModalOpen(false)}
-                className="absolute right-4 top-4 p-2 bg-muted rounded-full hover:bg-muted/80 transition-colors cursor-pointer"
-                title="Tutup pilihan pembelian"
-              >
-                <X className="w-4 h-4" />
-              </button>
-              <h3 className="text-xl font-bold mb-4 text-center">{t('modal.purchaseOptionsTitle')}</h3>
-              <ProductPurchaseOptions product={product} onClose={() => { setIsTabletModalOpen(false); onClose && onClose(); }} />
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
     </div>
   );

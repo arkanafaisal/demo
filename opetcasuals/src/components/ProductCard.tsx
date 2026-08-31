@@ -120,7 +120,7 @@ export function ProductCard({ product, onEdit }: ProductCardProps) {
           {onEdit && (
             <button
               onClick={(e) => { e.stopPropagation(); onEdit(product); }}
-              className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 p-2 sm:p-2.5 rounded-full bg-primary/90 text-primary-foreground shadow-lg transition-all hover:scale-110 active:scale-95 cursor-pointer opacity-0 group-hover:opacity-100"
+              className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 p-2 sm:p-2.5 rounded-full bg-primary/90 text-primary-foreground shadow-lg transition-all hover:scale-110 active:scale-95 cursor-pointer"
               title="Edit Produk"
             >
               <Pencil className="w-4 h-4 sm:w-5 sm:h-5" />

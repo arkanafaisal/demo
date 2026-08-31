@@ -11,6 +11,7 @@ import { useUIStore } from './store/uiStore';
 import { Heart } from 'lucide-react';
 import { useCmsStore } from './store/cmsStore';
 import { api } from './utils/api';
+import { MOCK_PRODUCTS } from './utils/mockData';
 
 export default function App() {
   const { t, i18n } = useTranslation();
@@ -38,7 +39,19 @@ export default function App() {
       const res = await api('cms');
       if (res.success && res.data) {
         if (Array.isArray(res.data.products)) {
-          setProducts(res.data.products);
+          let fetchedProducts = res.data.products;
+          
+          // Inject mock data in development mode
+          if (import.meta.env.MODE === 'development') {
+            // Check if mocks are already included to prevent duplication
+            const mockIds = MOCK_PRODUCTS.map(p => p.id);
+            fetchedProducts = [
+              ...fetchedProducts.filter((p: Product) => !mockIds.includes(p.id)),
+              ...MOCK_PRODUCTS
+            ];
+          }
+          
+          setProducts(fetchedProducts);
         }
         if (res.data.storeSettings && Object.keys(res.data.storeSettings).length > 0) {
           setContent(res.data.storeSettings);
@@ -85,6 +98,16 @@ export default function App() {
     return true;
   });
 
+  // Sort products: Available first, Sold last. Then by createdAt descending.
+  displayProducts.sort((a, b) => {
+    if (a.isSoldOut !== b.isSoldOut) {
+      return a.isSoldOut ? 1 : -1;
+    }
+    const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+    const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+    return timeB - timeA;
+  });
+
   if (showWishlistOnly && searchQuery.trim() === '' && selectedTags.length === 0) {
     const validIds = products.map(p => p.id);
     const brokenIds = wishlistSnapshot.filter(id => !validIds.includes(id));
@@ -118,13 +141,18 @@ export default function App() {
       
       <TopNav uniqueTags={uniqueTags} filteredCount={displayProducts.length} />
 
-      <main className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-2 sm:px-4 py-4 md:py-8 flex flex-col gap-6 md:gap-10">
+      <main className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-2 sm:px-4 py-4 md:py-8 flex flex-col gap-10 md:gap-16">
+        
         <HeroSection 
           title={heroContent.heroTitle}
           subtitle={heroContent.heroSubtitle}
+          totalProducts={products.length}
+          totalSold={products.filter(p => p.isSoldOut).length}
+          totalAvailable={products.filter(p => !p.isSoldOut).length}
         />
 
         {/* Product Grid */}
+        <div id="products" className="scroll-mt-24">
         {displayProducts.length === 0 ? (
           <div className="py-20 text-center flex flex-col items-center opacity-50">
             {searchQuery ? (
@@ -146,6 +174,7 @@ export default function App() {
             ))}
           </div>
         )}
+        </div>
       </main>
     </div>
   );
