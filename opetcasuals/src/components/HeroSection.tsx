@@ -46,8 +46,7 @@ export function HeroSection({ title, subtitle, isAdminMode, onSave, totalProduct
   const { t, i18n } = useTranslation();
 
   const content = useCmsStore((state) => state.content);
-  const waMessage = "Halo admin Opet Casuals, saya ingin bertanya tentang...";
-  const waHref = `https://wa.me/${content.whatsapp}?text=${encodeURIComponent(waMessage)}`;
+  const waHref = `https://wa.me/${content.whatsapp}`;
 
   const socialButtons = (
     <>
