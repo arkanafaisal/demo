@@ -108,6 +108,16 @@ export function Dashboard({ onLogout }: DashboardProps) {
     return true;
   });
 
+  // Sort products: Available first, Sold last. Then by createdAt descending.
+  displayProducts.sort((a, b) => {
+    if (a.isSoldOut !== b.isSoldOut) {
+      return a.isSoldOut ? 1 : -1;
+    }
+    const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+    const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+    return timeB - timeA;
+  });
+
   if (showWishlistOnly && searchQuery.trim() === '' && selectedTags.length === 0) {
     const validIds = products.map(p => p.id);
     const brokenIds = wishlistSnapshot.filter(id => !validIds.includes(id));
