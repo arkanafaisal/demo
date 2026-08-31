@@ -41,27 +41,25 @@ export function TopNav({ uniqueTags = [], filteredCount = 0, isAdminMode, onLogo
 
           <div className="flex items-center gap-1">
             {/* Desktop Search Input */}
-            {!isAdminMode && (
-              <div className="hidden lg:flex relative mr-4 w-64 lg:order-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={t('nav.searchPlaceholder') || "Cari nama sepatu..."}
-                  className="w-full pl-9 pr-8 py-2 bg-muted/30 border border-border rounded-full text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-background transition-all"
-                />
-                {searchQuery && (
-                  <button 
-                    onClick={() => setSearchQuery('')}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center transition-all hover:opacity-70 active:scale-90 cursor-pointer"
-                    title="Hapus pencarian"
-                  >
-                    <X className="h-4 w-4 text-destructive" strokeWidth={3} />
-                  </button>
-                )}
-              </div>
-            )}
+            <div className="hidden lg:flex relative mr-4 w-64 lg:order-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={t('nav.searchPlaceholder') || "Cari nama sepatu..."}
+                className="w-full pl-9 pr-8 py-2 bg-muted/30 border border-border rounded-full text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-background transition-all"
+              />
+              {searchQuery && (
+                <button 
+                  onClick={() => setSearchQuery('')}
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center transition-all hover:opacity-70 active:scale-90 cursor-pointer"
+                  title="Hapus pencarian"
+                >
+                  <X className="h-4 w-4 text-destructive" strokeWidth={3} />
+                </button>
+              )}
+            </div>
 
             <button
               onClick={() => setIsSettingsOpen(true)}
