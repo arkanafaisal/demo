@@ -48,10 +48,23 @@ export function Dashboard({ onLogout }: DashboardProps) {
       const res = await api('cms');
       if (res.success && res.data) {
         if (Array.isArray(res.data.products)) {
-          setProducts(res.data.products);
-        }
-        if (res.data.storeSettings && Object.keys(res.data.storeSettings).length > 0) {
-          setContent(res.data.storeSettings);
+          let fetchedProducts = res.data.products;
+          
+          if (import.meta.env.MODE === 'development') {
+            // Check if mocks are already included to prevent duplication
+            const { MOCK_PRODUCTS } = await import('../utils/mockData');
+            const mockIds = MOCK_PRODUCTS.map(p => p.id);
+            fetchedProducts = [
+              ...fetchedProducts.filter((p: Product) => !mockIds.includes(p.id)),
+              ...MOCK_PRODUCTS
+            ];
+          } else {
+            if (res.data.storeSettings && Object.keys(res.data.storeSettings).length > 0) {
+              setContent(res.data.storeSettings);
+            }
+          }
+          
+          setProducts(fetchedProducts);
         }
       }
     }
@@ -139,15 +152,15 @@ export function Dashboard({ onLogout }: DashboardProps) {
         <HeroSection
           title={heroContent.heroTitle}
           subtitle={heroContent.heroSubtitle}
+          totalProducts={products.length}
+          totalSold={products.filter(p => p.isSoldOut).length}
+          totalAvailable={products.filter(p => !p.isSoldOut).length}
           isAdminMode={true}
-          onSave={async (newTitle, newSubtitle) => {
-            updateHeroContent(currentLang, {
-              heroTitle: newTitle,
-              heroSubtitle: newSubtitle
-            });
+          onSave={async (newContent: any) => {
+            setContent(newContent);
             const res = await api('cms/save', { 
               method: 'POST', 
-              data: { storeSettings: useCmsStore.getState().content } 
+              data: { storeSettings: newContent } 
             });
             if (res.success) toast.success(t('api.success.saveCms'));
             else toast.error(t(res.message));

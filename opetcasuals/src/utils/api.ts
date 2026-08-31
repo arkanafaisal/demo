@@ -51,6 +51,23 @@ export const api = async <T = any>(endpoint: string, options: ApiOptions = {}): 
   const url = `${BASE_URL}/${endpoint}`;
   const method = (customConfig.method || 'GET').toUpperCase();
   
+  // Intercept mutating requests in development mode
+  if (import.meta.env.MODE === 'development' && method !== 'GET' && endpoint !== 'login') {
+    console.warn(`[DEV MODE] Intercepted ${method} request to ${endpoint}`);
+    await new Promise(resolve => setTimeout(resolve, 500));
+    
+    if (endpoint === 'upload') {
+      return { 
+        success: true, 
+        data: { url: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=600&auto=format&fit=crop' }, 
+        message: 'api.success.upload', 
+        status: 200 
+      } as any;
+    }
+    
+    return { success: true, data: null, message: 'api.success.generic', status: 200 } as any;
+  }
+  
   const config: RequestInit = {
     ...customConfig,
     headers: { ...headers },

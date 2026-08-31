@@ -4,6 +4,7 @@ import { Pencil, Save, X, MapPin, ShoppingBag, MessageCircle } from 'lucide-reac
 import { useCmsStore } from '../store/cmsStore';
 import { SOLO_SVG_PATH } from '../utils/soloPath';
 import { useTranslation } from 'react-i18next';
+import { StoreSettingsEditModal } from './StoreSettingsEditModal';
 
 function AnimatedNumber({ value }: { value: number }) {
   const [display, setDisplay] = useState(0);
@@ -34,7 +35,7 @@ interface HeroSectionProps {
   title: string;
   subtitle: string;
   isAdminMode?: boolean;
-  onSave?: (title: string, subtitle: string) => void;
+  onSave?: (newContent: any) => void;
   totalProducts?: number;
   totalSold?: number;
   totalAvailable?: number;
@@ -42,9 +43,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ title, subtitle, isAdminMode, onSave, totalProducts = 0, totalSold = 0, totalAvailable = 0 }: HeroSectionProps) {
   const [isEditing, setIsEditing] = useState(false);
-  const [tempTitle, setTempTitle] = useState('');
-  const [tempSubtitle, setTempSubtitle] = useState('');
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const content = useCmsStore((state) => state.content);
   const waMessage = "Halo admin Opet Casuals, saya ingin bertanya tentang...";
@@ -53,7 +52,7 @@ export function HeroSection({ title, subtitle, isAdminMode, onSave, totalProduct
   const socialButtons = (
     <>
       <a 
-        href="https://instagram.com" 
+        href={content.instagramUrl || "https://instagram.com"} 
         target="_blank" 
         rel="noopener noreferrer"
         className="flex items-center justify-center bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] text-white w-10 h-10 rounded-full font-semibold transition-transform hover:scale-110 active:scale-95 shadow-sm"
@@ -67,7 +66,7 @@ export function HeroSection({ title, subtitle, isAdminMode, onSave, totalProduct
       </a>
       
       <a 
-        href="https://shopee.co.id" 
+        href={content.shopeeUrl || "https://shopee.co.id"} 
         target="_blank" 
         rel="noopener noreferrer"
         className="flex items-center justify-center bg-[#ee4d2d] hover:bg-[#d44126] text-white w-10 h-10 rounded-full font-semibold transition-transform hover:scale-110 active:scale-95 shadow-sm"
@@ -89,74 +88,38 @@ export function HeroSection({ title, subtitle, isAdminMode, onSave, totalProduct
   );
 
   const handleEditClick = () => {
-    setTempTitle(title);
-    setTempSubtitle(subtitle);
     setIsEditing(true);
   };
 
-  const handleSave = () => {
+  const handleSave = (newContent: any) => {
     if (onSave) {
-      onSave(tempTitle, tempSubtitle);
+      onSave(newContent);
     }
     setIsEditing(false);
   };
 
   return (
-    <div className="flex flex-col lg:flex-row gap-12 lg:gap-8 items-center lg:items-start justify-between w-full">
-      {/* Left side: Hero Text + Stats */}
-      <motion.div 
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className={`w-full lg:w-3/5 ${isAdminMode ? 'relative group inline-block mx-auto' : ''}`}
-      >
-        {isEditing && isAdminMode ? (
-          <div className="relative z-10 w-full flex flex-col items-center md:items-start gap-6 text-center md:text-left">
-            <div className="w-full">
-              <input
-                type="text"
-                value={tempTitle}
-                onChange={(e) => setTempTitle(e.target.value)}
-                className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight bg-transparent outline-none w-full p-0 m-0 border-b border-dashed border-primary/50 focus:border-primary/100 placeholder:text-muted-foreground/30 text-center md:text-left"
-                autoFocus
-              />
-              <textarea
-                value={tempSubtitle}
-                onChange={(e) => setTempSubtitle(e.target.value)}
-                rows={3}
-                className="text-muted-foreground mt-2 md:mt-4 md:text-xl lg:text-2xl w-full bg-transparent outline-none p-0 border-b border-dashed border-primary/50 focus:border-primary/100 resize-none placeholder:text-muted-foreground/30 text-center md:text-left"
-              />
-            </div>
-            <div className="flex justify-center md:justify-start gap-3 mt-6">
-              <button 
-                onClick={() => setIsEditing(false)}
-                className="px-4 py-2 rounded-xl font-semibold border border-border hover:bg-muted transition-colors flex items-center gap-2 text-sm"
-              >
-                <X className="w-4 h-4" /> Batal
-              </button>
-              <button 
-                onClick={handleSave}
-                className="px-4 py-2 rounded-xl font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors flex items-center gap-2 shadow-md text-sm"
-              >
-                <Save className="w-4 h-4" /> Simpan
-              </button>
-            </div>
-          </div>
-        ) : (
+    <>
+      <div className={`flex flex-col lg:flex-row gap-12 lg:gap-8 items-center lg:items-start justify-between w-full ${isAdminMode ? 'relative group' : ''}`}>
+        {/* Hover Outline & Pencil for Admin Mode */}
+        {isAdminMode && (
           <>
-            {/* Hover Outline & Pencil for Admin Mode */}
-            {isAdminMode && (
-              <>
-                <div className="absolute -inset-2 md:-inset-4 bg-primary/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center border border-primary/20 border-dashed z-0 pointer-events-none" />
-                <button 
-                  onClick={handleEditClick}
-                  className="absolute top-0 right-0 sm:top-[-4px] sm:right-[-4px] z-10 p-2 sm:p-2.5 bg-primary text-primary-foreground rounded-full shadow-lg transition-all hover:scale-110 active:scale-95 cursor-pointer"
-                  title="Edit Teks Utama"
-                >
-                  <Pencil className="w-4 h-4" />
-                </button>
-              </>
-            )}
-            
+            <div className="absolute -inset-2 md:-inset-4 bg-primary/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center border border-primary/20 border-dashed z-0 pointer-events-none" />
+            <button 
+              onClick={handleEditClick}
+              className="absolute top-0 right-0 sm:top-[-4px] sm:right-[-4px] z-50 p-2 sm:p-2.5 bg-primary text-primary-foreground rounded-full shadow-lg transition-all hover:scale-110 active:scale-95 cursor-pointer"
+              title="Edit Pengaturan Toko"
+            >
+              <Pencil className="w-4 h-4" />
+            </button>
+          </>
+        )}
+        {/* Left side: Hero Text + Stats */}
+        <motion.div 
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="w-full lg:w-3/5"
+        >
             {/* Actual Text */}
             <div className="relative z-10 pointer-events-none flex flex-col items-start gap-6 md:gap-8 w-full text-left">
               <div className="w-full flex flex-col md:flex-row lg:flex-col items-start md:items-center lg:items-start justify-between gap-8 md:gap-6 lg:gap-8">
@@ -185,9 +148,7 @@ export function HeroSection({ title, subtitle, isAdminMode, onSave, totalProduct
                 </div>
               </div>
             </div>
-          </>
-        )}
-      </motion.div>
+        </motion.div>
 
       {/* Right side: Cara Pembelian + Map */}
       <div id="order-info" className="w-full lg:w-2/5 shrink-0 scroll-mt-24 flex flex-col md:flex-row lg:flex-col items-center justify-center gap-6 md:gap-10 lg:gap-6">
@@ -219,7 +180,7 @@ export function HeroSection({ title, subtitle, isAdminMode, onSave, totalProduct
           <div>
             <h3 className="text-xl font-extrabold tracking-tight mb-2">{t('home.howToOrderTitle')}</h3>
             <p className="text-muted-foreground text-sm md:text-base lg:text-sm leading-relaxed">
-              {t('home.howToOrderDesc')}
+              {content[i18n.language as 'id' | 'en']?.paymentInfo || t('home.howToOrderDesc')}
             </p>
           </div>
 
@@ -230,6 +191,13 @@ export function HeroSection({ title, subtitle, isAdminMode, onSave, totalProduct
         </div>
       </div>
       
-    </div>
+      </div>
+
+      <StoreSettingsEditModal 
+        isOpen={isEditing && !!isAdminMode}
+        onClose={() => setIsEditing(false)}
+        onSave={handleSave}
+      />
+    </>
   );
 }

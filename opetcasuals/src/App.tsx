@@ -17,11 +17,11 @@ export default function App() {
   const { t, i18n } = useTranslation();
   const { products, setProducts } = useProductStore();
   const [wishlistSnapshot, setWishlistSnapshot] = useState<string[]>([]);
-  
+
   const setContent = useCmsStore((state) => state.setContent);
   const currentLang = (i18n.language === 'id' || i18n.language === 'en') ? i18n.language : 'id';
   const heroContent = useCmsStore((state) => state.content[currentLang]);
-  
+
   const theme = useThemeStore((state) => state.theme);
   const wishlistedIds = useWishlistStore((state) => state.wishlistedIds);
   const showWishlistOnly = useUIStore((state) => state.showWishlistOnly);
@@ -40,7 +40,7 @@ export default function App() {
       if (res.success && res.data) {
         if (Array.isArray(res.data.products)) {
           let fetchedProducts = res.data.products;
-          
+
           // Inject mock data in development mode
           if (import.meta.env.MODE === 'development') {
             // Check if mocks are already included to prevent duplication
@@ -49,12 +49,13 @@ export default function App() {
               ...fetchedProducts.filter((p: Product) => !mockIds.includes(p.id)),
               ...MOCK_PRODUCTS
             ];
+          } else {
+            if (res.data.storeSettings && Object.keys(res.data.storeSettings).length > 0) {
+              setContent(res.data.storeSettings);
+            }
           }
-          
+
           setProducts(fetchedProducts);
-        }
-        if (res.data.storeSettings && Object.keys(res.data.storeSettings).length > 0) {
-          setContent(res.data.storeSettings);
         }
       }
     }
@@ -80,7 +81,7 @@ export default function App() {
       const hasAnyTag = selectedTags.some(tag => p.plus?.includes(tag));
       if (!hasAnyTag) return false;
     }
-    
+
     // 2. Filter by Search Query
     if (searchQuery.trim() !== '') {
       const q = searchQuery.toLowerCase();
@@ -89,12 +90,12 @@ export default function App() {
       const matchSize = p.size?.toLowerCase().includes(q);
       const matchPlus = p.plus?.some(tag => tag.toLowerCase().includes(q));
       const matchMinus = p.minus?.some(tag => tag.toLowerCase().includes(q));
-      
+
       if (!matchName && !matchSize && !matchPlus && !matchMinus) {
         return false;
       }
     }
-    
+
     return true;
   });
 
@@ -111,7 +112,7 @@ export default function App() {
   if (showWishlistOnly && searchQuery.trim() === '' && selectedTags.length === 0) {
     const validIds = products.map(p => p.id);
     const brokenIds = wishlistSnapshot.filter(id => !validIds.includes(id));
-    
+
     if (brokenIds.length > 0) {
       const brokenProducts: Product[] = brokenIds.map(id => ({
         id,
@@ -121,16 +122,16 @@ export default function App() {
         isSoldOut: false,
         isBroken: true
       }));
-      
+
       displayProducts = [...displayProducts, ...brokenProducts];
     }
   }
 
   return (
     <div className="min-h-screen bg-muted/20 text-foreground font-sans pb-10 selection:bg-primary/30">
-      <Toaster 
-        theme="system" 
-        position="top-center" 
+      <Toaster
+        theme="system"
+        position="top-center"
         toastOptions={{
           classNames: {
             success: '!bg-primary !text-primary-foreground !border-primary',
@@ -138,12 +139,12 @@ export default function App() {
           }
         }}
       />
-      
+
       <TopNav uniqueTags={uniqueTags} filteredCount={displayProducts.length} />
 
       <main className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-2 sm:px-4 py-4 md:py-8 flex flex-col gap-10 md:gap-16">
-        
-        <HeroSection 
+
+        <HeroSection
           title={heroContent.heroTitle}
           subtitle={heroContent.heroSubtitle}
           totalProducts={products.length}
@@ -153,27 +154,27 @@ export default function App() {
 
         {/* Product Grid */}
         <div id="products" className="scroll-mt-24">
-        {displayProducts.length === 0 ? (
-          <div className="py-20 text-center flex flex-col items-center opacity-50">
-            {searchQuery ? (
-              <>
-                <p className="font-bold text-lg">{t('home.searchEmpty')}</p>
-                <p className="text-sm mt-2">{t('home.searchEmptyHelp')}</p>
-              </>
-            ) : (
-              <>
-                <Heart className="w-16 h-16 mb-4 text-muted-foreground" />
-                <p className="font-bold text-lg">{t('home.emptyFav')}</p>
-              </>
-            )}
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3 md:gap-4 lg:gap-6">
-            {displayProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        )}
+          {displayProducts.length === 0 ? (
+            <div className="py-20 text-center flex flex-col items-center opacity-50">
+              {searchQuery ? (
+                <>
+                  <p className="font-bold text-lg">{t('home.searchEmpty')}</p>
+                  <p className="text-sm mt-2">{t('home.searchEmptyHelp')}</p>
+                </>
+              ) : (
+                <>
+                  <Heart className="w-16 h-16 mb-4 text-muted-foreground" />
+                  <p className="font-bold text-lg">{t('home.emptyFav')}</p>
+                </>
+              )}
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3 md:gap-4 lg:gap-6">
+              {displayProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
         </div>
       </main>
     </div>
