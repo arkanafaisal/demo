@@ -46,7 +46,7 @@ app.use('/api', cmsRoutes);
 app.use('/api', uploadRoutes);
 
 // Intercept product routes to serve dynamic Open Graph meta tags for WhatsApp previews
-app.get('/p/:id', async (req, res, next) => {
+app.get('/product/:id', async (req, res, next) => {
   try {
     const product = await Product.findOne({ id: req.params.id });
     if (!product) {
@@ -64,7 +64,7 @@ app.get('/p/:id', async (req, res, next) => {
       <meta property="og:title" content="${product.name} | Opet Casuals" />
       <meta property="og:description" content="Ukuran: ${product.size || '-'} | Status: ${product.isSoldOut ? 'Terjual' : 'Tersedia'}" />
       ${product.images[0] ? `<meta property="og:image" content="${product.images[0]}" />` : ''}
-      <meta property="og:url" content="${req.protocol}://${req.get('host')}/p/${product.id}" />
+      <meta property="og:url" content="${req.protocol}://${req.get('host')}/product/${product.id}" />
       <meta property="og:type" content="product" />
       <meta name="twitter:card" content="summary_large_image" />
     `;

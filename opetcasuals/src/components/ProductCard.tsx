@@ -14,7 +14,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product, onEdit }: ProductCardProps) {
   const [isDrawerOpen, setIsDrawerOpen] = useState(() => {
-    return window.location.pathname === `/p/${product.id}`;
+    return window.location.pathname === `/product/${product.id}`;
   });
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [imageErrors, setImageErrors] = useState<Record<number, boolean>>({});
@@ -257,7 +257,7 @@ export function ProductCard({ product, onEdit }: ProductCardProps) {
         isOpen={isDrawerOpen}
         onClose={() => {
           setIsDrawerOpen(false);
-          if (window.location.pathname.startsWith('/p/')) {
+          if (window.location.pathname.startsWith('/product/')) {
             window.history.replaceState({}, '', '/');
           }
         }}
