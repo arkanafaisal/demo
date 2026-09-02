@@ -32,12 +32,10 @@ export function TopNav({ uniqueTags = [], filteredCount = 0, isAdminMode, onLogo
             )}
           </div>
 
-          {!isAdminMode && (
-            <div className="hidden md:flex items-center gap-10 text-base font-medium text-foreground/80 absolute left-1/2 -translate-x-1/2">
-              <a href="#products" className="hover:text-primary hover:scale-105 transition-all">{t('nav.collection')}</a>
-              <a href="#order-info" className="hover:text-primary hover:scale-105 transition-all">{t('nav.howToOrder')}</a>
-            </div>
-          )}
+          <div className="hidden md:flex items-center gap-10 text-base font-medium text-foreground/80 absolute left-1/2 -translate-x-1/2">
+            <a href="#products" className="hover:text-primary hover:scale-105 transition-all">{t('nav.collection')}</a>
+            <a href="#order-info" className="hover:text-primary hover:scale-105 transition-all">{t('nav.howToOrder')}</a>
+          </div>
 
           <div className="flex items-center gap-1">
             {/* Desktop Search Input */}

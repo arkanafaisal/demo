@@ -199,7 +199,8 @@ export function Dashboard({ onLogout }: DashboardProps) {
         </div>
 
         {/* Product Grid */}
-        {displayProducts.length === 0 ? (
+        <div id="products" className="scroll-mt-24">
+          {displayProducts.length === 0 ? (
           <div className="py-20 text-center flex flex-col items-center opacity-50">
             {searchQuery ? (
               <>
@@ -224,6 +225,7 @@ export function Dashboard({ onLogout }: DashboardProps) {
             ))}
           </div>
         )}
+        </div>
       </main>
 
       <ProductEditModal
