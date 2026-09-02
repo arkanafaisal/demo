@@ -10,7 +10,7 @@ export const MOCK_PRODUCTS: Product[] = [
     isWishlisted: false,
     plus: ['Original Box', 'Mulus 95%'],
     minus: ['Kotor pemakaian wajar'],
-    shopeeLink: 'https://shopee.co.id/',
+    shopeeLink: '',
     createdAt: '2023-08-10T10:00:00Z'
   },
   {
@@ -22,7 +22,7 @@ export const MOCK_PRODUCTS: Product[] = [
     isWishlisted: false,
     plus: ['No Box', 'Warna masih pekat'],
     minus: ['Heel drag tipis'],
-    shopeeLink: 'https://shopee.co.id/',
+    shopeeLink: '',
     createdAt: '2023-08-11T11:00:00Z'
   },
   {
@@ -34,7 +34,7 @@ export const MOCK_PRODUCTS: Product[] = [
     isWishlisted: false,
     plus: ['Original Box', 'Like New 99%'],
     minus: [],
-    shopeeLink: 'https://shopee.co.id/',
+    shopeeLink: '',
     createdAt: '2023-08-12T12:00:00Z'
   },
   {
@@ -46,7 +46,7 @@ export const MOCK_PRODUCTS: Product[] = [
     isWishlisted: false,
     plus: ['Replace Box', 'Kulit aman tidak crack'],
     minus: ['Lem bagian sole sedikit terbuka'],
-    shopeeLink: 'https://shopee.co.id/',
+    shopeeLink: '',
     createdAt: '2023-08-13T13:00:00Z'
   },
   {
@@ -58,7 +58,7 @@ export const MOCK_PRODUCTS: Product[] = [
     isWishlisted: false,
     plus: ['Original Box', 'Insole masih empuk'],
     minus: ['Tali sepatu sedikit kotor'],
-    shopeeLink: 'https://shopee.co.id/',
+    shopeeLink: '',
     createdAt: '2023-08-14T14:00:00Z'
   },
   {
@@ -70,7 +70,7 @@ export const MOCK_PRODUCTS: Product[] = [
     isWishlisted: false,
     plus: ['Original Box', 'Cond 90%'],
     minus: ['Crease di toebox'],
-    shopeeLink: 'https://shopee.co.id/',
+    shopeeLink: '',
     createdAt: '2023-08-15T15:00:00Z'
   },
   {
@@ -82,7 +82,7 @@ export const MOCK_PRODUCTS: Product[] = [
     isWishlisted: false,
     plus: ['Replace Box'],
     minus: ['Mesh ada noda setitik'],
-    shopeeLink: 'https://shopee.co.id/',
+    shopeeLink: '',
     createdAt: '2023-08-16T16:00:00Z'
   },
   {
@@ -94,7 +94,7 @@ export const MOCK_PRODUCTS: Product[] = [
     isWishlisted: false,
     plus: ['Lengkap semua'],
     minus: ['Crease wajar'],
-    shopeeLink: 'https://shopee.co.id/',
+    shopeeLink: '',
     createdAt: '2023-08-17T17:00:00Z'
   }
 ];

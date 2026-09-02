@@ -49,10 +49,11 @@ export default function App() {
               ...fetchedProducts.filter((p: Product) => !mockIds.includes(p.id)),
               ...MOCK_PRODUCTS
             ];
-          } else {
-            if (res.data.storeSettings && Object.keys(res.data.storeSettings).length > 0) {
-              setContent(res.data.storeSettings);
-            }
+          }
+          
+          // Always load store settings from MongoDB API, even in DEV mode
+          if (res.data.storeSettings && Object.keys(res.data.storeSettings).length > 0) {
+            setContent(res.data.storeSettings);
           }
 
           setProducts(fetchedProducts);

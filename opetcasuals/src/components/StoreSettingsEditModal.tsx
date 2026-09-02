@@ -26,10 +26,10 @@ export function StoreSettingsEditModal({ isOpen, onClose, onSave }: StoreSetting
   // Sync state when opened
   useEffect(() => {
     if (isOpen) {
-      setIdSlogan(globalContent.id?.heroSubtitle || '');
-      setEnSlogan(globalContent.en?.heroSubtitle || '');
-      setIdPaymentInfo(globalContent.id?.paymentInfo || '');
-      setEnPaymentInfo(globalContent.en?.paymentInfo || '');
+      setIdSlogan(globalContent.id?.heroSubtitle || 'Sepatu hype original harga pelajar, sikat sebelum diambil orang!');
+      setEnSlogan(globalContent.en?.heroSubtitle || 'Original hype sneakers at student prices, grab them before they\'re gone!');
+      setIdPaymentInfo(globalContent.id?.paymentInfo || 'Kami melayani pembayaran melalui transfer bank langsung, pemesanan aman via Shopee, atau Cash On Delivery (COD) khusus untuk area Surakarta/Solo. Silakan hubungi admin untuk detail lebih lanjut.');
+      setEnPaymentInfo(globalContent.en?.paymentInfo || 'We accept direct bank transfers, secure orders via Shopee, or Cash On Delivery (COD) specifically for the Surakarta/Solo area. Please contact our admin for more details.');
 
       setInstagramUrl(globalContent.instagramUrl || '');
       setShopeeUrl(globalContent.shopeeUrl || '');

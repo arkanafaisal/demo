@@ -9,9 +9,10 @@ import { useTranslation } from 'react-i18next';
 import { useThemeStore } from '../store/themeStore';
 import { useWishlistStore } from '../store/wishlistStore';
 import { useUIStore } from '../store/uiStore';
-import { Heart, Plus } from 'lucide-react';
+import { Heart, Plus, FileSpreadsheet } from 'lucide-react';
 import { api } from '../utils/api';
 import { useCmsStore } from '../store/cmsStore';
+import { exportProductsToCSV } from '../utils/exportToCSV';
 
 interface DashboardProps {
   onLogout: () => void;
@@ -177,8 +178,17 @@ export function Dashboard({ onLogout }: DashboardProps) {
           }}
         />
 
-        {/* Add Product Button */}
-        <div className="flex justify-center sm:justify-end">
+        {/* Action Buttons */}
+        <div className="flex flex-col sm:flex-row justify-center sm:justify-end gap-3 sm:gap-4">
+          <button
+            onClick={() => exportProductsToCSV(products)}
+            className="cursor-pointer flex items-center gap-2 bg-green-600 text-white px-6 py-3 rounded-full font-bold shadow-lg hover:bg-green-700 hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all w-full sm:w-auto justify-center"
+            title="Export ke CSV"
+          >
+            <FileSpreadsheet className="w-5 h-5" />
+            Export Data
+          </button>
+          
           <button
             onClick={() => setIsAddModalOpen(true)}
             className="cursor-pointer flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all w-full sm:w-auto justify-center"
