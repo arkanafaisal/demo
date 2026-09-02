@@ -25,7 +25,6 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
   const [minus, setMinus] = useState<string[]>([]);
   const [isSoldOut, setIsSoldOut] = useState(false);
   const [shopeeLink, setShopeeLink] = useState('');
-  const [whatsapp, setWhatsapp] = useState('');
   const [images, setImages] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -38,7 +37,6 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
       setMinus(product.minus || []);
       setIsSoldOut(product.isSoldOut || false);
       setShopeeLink(product.shopeeLink || '');
-      setWhatsapp(product.whatsapp || '');
       setImages(product.images || []);
     } else if (mode === 'add' && isOpen) {
       const savedDraft = localStorage.getItem('opetcasuals_add_draft');
@@ -51,7 +49,6 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
           setMinus(parsed.minus || []);
           setIsSoldOut(parsed.isSoldOut || false);
           setShopeeLink(parsed.shopeeLink || '');
-          setWhatsapp(parsed.whatsapp || '');
           setImages(parsed.images || []);
           return;
         } catch (e) {
@@ -65,7 +62,6 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
       setMinus([]);
       setIsSoldOut(false);
       setShopeeLink('');
-      setWhatsapp('');
       setImages([]);
     }
   }, [product, mode, isOpen]);
@@ -73,10 +69,10 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
   // Save draft continuously when adding
   useEffect(() => {
     if (mode === 'add' && isOpen) {
-      const draft = { name, size, plus, minus, isSoldOut, shopeeLink, whatsapp, images };
+      const draft = { name, size, plus, minus, isSoldOut, shopeeLink, images };
       localStorage.setItem('opetcasuals_add_draft', JSON.stringify(draft));
     }
-  }, [name, size, plus, minus, isSoldOut, shopeeLink, whatsapp, images, mode, isOpen]);
+  }, [name, size, plus, minus, isSoldOut, shopeeLink, images, mode, isOpen]);
 
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -128,7 +124,6 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
         minus: minus.length > 0 ? minus : undefined,
         isSoldOut,
         shopeeLink: shopeeLink.trim() ? shopeeLink.trim() : undefined,
-        whatsapp: whatsapp.trim() ? whatsapp.trim() : undefined,
         images,
         isWishlisted: false,
         isBroken: false
@@ -143,7 +138,6 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
         minus: minus.length > 0 ? minus : undefined,
         isSoldOut,
         shopeeLink: shopeeLink.trim() ? shopeeLink.trim() : undefined,
-        whatsapp: whatsapp.trim() ? whatsapp.trim() : undefined,
         images,
       });
     }
@@ -264,18 +258,6 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
             value={shopeeLink}
             onChange={(e) => setShopeeLink(e.target.value)}
             placeholder={t('admin.productEdit.shopeePlaceholder')}
-            className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/50 outline-none transition-all"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <label className="text-sm font-semibold ml-1">{t('admin.productEdit.waLabel')}</label>
-          <p className="text-xs text-muted-foreground ml-1 mb-2">{t('admin.productEdit.waHelp')}</p>
-          <input
-            type="text"
-            value={whatsapp}
-            onChange={(e) => setWhatsapp(e.target.value)}
-            placeholder={t('admin.productEdit.waPlaceholder')}
             className="w-full bg-background border border-border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/50 outline-none transition-all"
           />
         </div>

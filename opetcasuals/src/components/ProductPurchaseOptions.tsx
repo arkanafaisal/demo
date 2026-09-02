@@ -20,7 +20,7 @@ export function ProductPurchaseOptions({ product, onClose }: ProductPurchaseOpti
     .replace('{{productName}}', product.name)
     .replace('{{productSize}}', product.size ? `(${t('productCard.sizePrefix')} ${product.size}) ` : '');
 
-  const waHref = `https://wa.me/${product.whatsapp || useCmsStore.getState().content.whatsapp}?text=${encodeURIComponent(waMessage)}`;
+  const waHref = `https://wa.me/${useCmsStore.getState().content.whatsapp}?text=${encodeURIComponent(waMessage)}`;
 
   if (product.isSoldOut) {
     return (
