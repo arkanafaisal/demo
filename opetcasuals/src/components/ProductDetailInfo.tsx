@@ -2,10 +2,6 @@ import { cn } from '../lib/utils';
 import { useTranslation } from 'react-i18next';
 import type { Product } from '../store/productStore';
 import { ProductPurchaseOptions } from './ProductPurchaseOptions';
-import { useState } from 'react';
-import { X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-
 interface ProductDetailInfoProps {
   product: Product;
   activeImageIndex: number;

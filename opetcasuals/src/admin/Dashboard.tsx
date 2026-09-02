@@ -28,7 +28,6 @@ export function Dashboard({ onLogout }: DashboardProps) {
   // Hero section state (from CMS store, reactive to language)
   const currentLang = (i18n.language === 'id' || i18n.language === 'en') ? i18n.language : 'id';
   const heroContent = useCmsStore((state) => state.content[currentLang]);
-  const updateHeroContent = useCmsStore((state) => state.updateHeroContent);
   const setContent = useCmsStore((state) => state.setContent);
   const theme = useThemeStore((state) => state.theme);
   const wishlistedIds = useWishlistStore((state) => state.wishlistedIds);
@@ -161,7 +160,6 @@ export function Dashboard({ onLogout }: DashboardProps) {
 
       <main className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-2 sm:px-4 py-4 md:py-8 flex flex-col gap-6 md:gap-10">
         <HeroSection
-          title={heroContent.heroTitle}
           subtitle={heroContent.heroSubtitle}
           totalProducts={products.length}
           totalSold={products.filter(p => p.isSoldOut).length}

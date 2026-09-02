@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
-import { Pencil, Save, X, MapPin, ShoppingBag, MessageCircle } from 'lucide-react';
+import { Pencil, MapPin, ShoppingBag, MessageCircle } from 'lucide-react';
 import { useCmsStore } from '../store/cmsStore';
 import { SOLO_SVG_PATH } from '../utils/soloPath';
 import { useTranslation } from 'react-i18next';
@@ -32,7 +32,6 @@ function AnimatedNumber({ value }: { value: number }) {
 }
 
 interface HeroSectionProps {
-  title: string;
   subtitle: string;
   isAdminMode?: boolean;
   onSave?: (newContent: any) => void;
@@ -41,7 +40,7 @@ interface HeroSectionProps {
   totalAvailable?: number;
 }
 
-export function HeroSection({ title, subtitle, isAdminMode, onSave, totalProducts = 0, totalSold = 0, totalAvailable = 0 }: HeroSectionProps) {
+export function HeroSection({ subtitle, isAdminMode, onSave, totalProducts = 0, totalSold = 0, totalAvailable = 0 }: HeroSectionProps) {
   const [isEditing, setIsEditing] = useState(false);
   const { t, i18n } = useTranslation();
 

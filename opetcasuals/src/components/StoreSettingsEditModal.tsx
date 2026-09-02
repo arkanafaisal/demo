@@ -1,5 +1,4 @@
-import { Save, ShoppingBag, MessageCircle, Globe } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { Save, ShoppingBag, MessageCircle } from 'lucide-react';
 import { useCmsStore } from '../store/cmsStore';
 import { useState, useEffect } from 'react';
 import { ResponsiveModal } from './ResponsiveModal';
@@ -11,7 +10,6 @@ interface StoreSettingsEditModalProps {
 }
 
 export function StoreSettingsEditModal({ isOpen, onClose, onSave }: StoreSettingsEditModalProps) {
-  const { t } = useTranslation();
   const globalContent = useCmsStore((state) => state.content);
 
   const [idSlogan, setIdSlogan] = useState('');

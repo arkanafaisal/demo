@@ -146,7 +146,6 @@ export default function App() {
       <main className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-2 sm:px-4 py-4 md:py-8 flex flex-col gap-10 md:gap-16">
 
         <HeroSection
-          title={heroContent.heroTitle}
           subtitle={heroContent.heroSubtitle}
           totalProducts={products.length}
           totalSold={products.filter(p => p.isSoldOut).length}
