@@ -8,6 +8,8 @@ import cmsRoutes from './cms.js';
 import uploadRoutes from './upload.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import fs from 'fs';
+import { Product } from './models/Product.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -42,6 +44,39 @@ app.use(session({
 app.use('/api', authRoutes);
 app.use('/api', cmsRoutes);
 app.use('/api', uploadRoutes);
+
+// Intercept product routes to serve dynamic Open Graph meta tags for WhatsApp previews
+app.get('/p/:id', async (req, res, next) => {
+  try {
+    const product = await Product.findOne({ id: req.params.id });
+    if (!product) {
+      return next(); // Fallback to standard index.html if not found
+    }
+    
+    // Read the static index.html
+    const indexPath = path.join(__dirname, '../dist/index.html');
+    if (!fs.existsSync(indexPath)) return next();
+    
+    let html = fs.readFileSync(indexPath, 'utf8');
+    
+    // Construct OG tags
+    const ogTags = `
+      <meta property="og:title" content="${product.name} | Opet Casuals" />
+      <meta property="og:description" content="Ukuran: ${product.size || '-'} | Status: ${product.isSoldOut ? 'Terjual' : 'Tersedia'}" />
+      ${product.images[0] ? `<meta property="og:image" content="${product.images[0]}" />` : ''}
+      <meta property="og:url" content="${req.protocol}://${req.get('host')}/p/${product.id}" />
+      <meta property="og:type" content="product" />
+      <meta name="twitter:card" content="summary_large_image" />
+    `;
+    
+    // Inject just before </head>
+    html = html.replace('</head>', ogTags + '</head>');
+    res.send(html);
+  } catch (error) {
+    console.error('Error generating preview for product:', error);
+    next();
+  }
+});
 
 // Serve static frontend files
 app.use(express.static(path.join(__dirname, '../dist')));

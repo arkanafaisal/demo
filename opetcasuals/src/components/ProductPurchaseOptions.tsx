@@ -19,6 +19,9 @@ export function ProductPurchaseOptions({ product, onClose }: ProductPurchaseOpti
     .replace('{{brandName}}', siteConfig.brand.name)
     .replace('{{productName}}', product.name)
     .replace('{{productSize}}', product.size ? `(${t('productCard.sizePrefix')} ${product.size}) ` : '');
+    
+  const productUrl = `${window.location.origin}/p/${product.id}`;
+  waMessage = `${waMessage}\n\nLink: ${productUrl}`;
 
   const waHref = `https://wa.me/${useCmsStore.getState().content.whatsapp}?text=${encodeURIComponent(waMessage)}`;
 

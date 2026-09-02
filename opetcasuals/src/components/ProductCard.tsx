@@ -13,7 +13,9 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, onEdit }: ProductCardProps) {
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(() => {
+    return window.location.pathname === `/p/${product.id}`;
+  });
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [imageErrors, setImageErrors] = useState<Record<number, boolean>>({});
   const { t } = useTranslation();
@@ -253,7 +255,12 @@ export function ProductCard({ product, onEdit }: ProductCardProps) {
       {/* Drawer Product Detail & Purchase Options */}
       <ProductDetailModal
         isOpen={isDrawerOpen}
-        onClose={() => setIsDrawerOpen(false)}
+        onClose={() => {
+          setIsDrawerOpen(false);
+          if (window.location.pathname.startsWith('/p/')) {
+            window.history.replaceState({}, '', '/');
+          }
+        }}
         product={product}
         activeImageIndex={activeImageIndex}
         handleScroll={handleScroll}
