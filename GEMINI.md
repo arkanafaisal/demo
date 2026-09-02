@@ -32,3 +32,4 @@ This file contains a growing ruleset that improves over time. At session start, 
 8. [ARCH] Never create massive or overly long component files; always split them into smaller UI components following Atomic Design principles.
 9. [PROCESS] Always verify UI/rendering changes using the Playwright MCP tool (browser_screenshot) before replying to the user because visual bugs (like misaligned layouts or non-scrolling elements) can easily slip through without visual testing.
 10. [CODE] Never set fallback values (like 'localhost' or 'root') for sensitive environment variables such as database credentials because it is not best practice and obscures missing configurations.
+11. [PROCESS] Never add unprompted features or fallbacks (e.g., fallback images) without the user's explicit request.
