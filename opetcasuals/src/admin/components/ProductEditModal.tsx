@@ -117,7 +117,7 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
 
     if (mode === 'add') {
       onSave({
-        id: `prod-${Date.now()}`,
+        id: '', // Will be assigned by backend
         name,
         size,
         plus: plus.length > 0 ? plus : undefined,

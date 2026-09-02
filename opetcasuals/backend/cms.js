@@ -64,14 +64,15 @@ router.post('/cms/save', requireAuth, async (req, res) => {
   }
 });
 
-// Create new product
+// Add product
 router.post('/products', requireAuth, async (req, res) => {
   const prod = req.body;
-  const id = (prod.id && String(prod.id).trim() !== '') ? prod.id : crypto.randomUUID();
+  // SECURITY: Always generate a highly secure UUID on the backend to prevent collisions and spoofing
+  const id = crypto.randomUUID();
   const isSoldOut = prod.isSoldOut === 'true' || prod.isSoldOut === true;
   
   try {
-    await Product.create({
+    const newProduct = await Product.create({
       id,
       name: prod.name || '',
       size: prod.size || '',
@@ -83,10 +84,10 @@ router.post('/products', requireAuth, async (req, res) => {
       images: prod.images || []
     });
     cmsCache = null; // Invalidate cache
-    res.sendStatus(201);
+    res.status(201).json({ success: true, data: newProduct });
   } catch (error) {
     console.error(error);
-    res.sendStatus(500);
+    res.status(500).json({ success: false, message: 'Server error saat menyimpan produk' });
   }
 });
 

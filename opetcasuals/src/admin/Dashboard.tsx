@@ -254,14 +254,18 @@ export function Dashboard({ onLogout }: DashboardProps) {
         onClose={() => setIsAddModalOpen(false)}
         mode="add"
         onSave={async (newProduct) => {
-          addProduct(newProduct);
-          setIsAddModalOpen(false);
+          const loadingId = toast.loading(t('common.saving') || 'Menyimpan...');
           const res = await api('products', {
             method: 'POST',
             data: newProduct
           });
-          if (res.success) toast.success(t('api.success.addProduct'));
-          else toast.error(t(res.message));
+          toast.dismiss(loadingId);
+          if (res.success && res.data) {
+            addProduct(res.data);
+            toast.success(t('api.success.addProduct'));
+          } else {
+            toast.error(t(res.message) || 'Gagal menyimpan');
+          }
         }}
       />
     </div>
