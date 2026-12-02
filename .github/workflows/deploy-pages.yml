@@ -52,6 +52,32 @@ jobs:
           # mkdir -p _site/project-b
           # cp -r project-b/dist/* _site/project-b/
 
+          # Generate root 404.html dynamically from built project directories
+          PROJECTS_JSON=$(find _site -mindepth 1 -maxdepth 1 -type d -printf '"%f",' | sed 's/,$//')
+          cat <<EOF > _site/404.html
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8" />
+            <meta name="robots" content="noindex" />
+            <title>404 - Not Found</title>
+            <script>
+              (function () {
+                var projects = [${PROJECTS_JSON}];
+                var seg = window.location.pathname.split('/').filter(Boolean)[0];
+                if (seg && projects.indexOf(seg) !== -1) {
+                  window.location.replace('/' + seg + '/');
+                }
+              })();
+            </script>
+          </head>
+          <body style="font-family: system-ui, sans-serif; text-align: center; padding: 4rem 1rem;">
+            <h1>404</h1>
+            <p>Halaman demo tidak ditemukan.</p>
+          </body>
+          </html>
+          EOF
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
