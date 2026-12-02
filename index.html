@@ -20,28 +20,24 @@
     </article>
   </template>
 
+  <script src="/projects.js"></script>
   <script>
     (function () {
-      // __PROJECTS_START__
-      var projects = [
-        { slug: 'opetcasuals', name: 'opetcasuals' }
-      ];
-      // __PROJECTS_END__
-
+      var projects = window.DEMO_PROJECTS || [];
       var grid = document.getElementById('grid');
       var template = document.getElementById('card-template');
 
-      projects.forEach(function (p) {
-        var href = '/' + p.slug + '/';
+      projects.forEach(function (slug) {
+        var href = '/' + slug + '/';
         var clone = template.content.cloneNode(true);
         var iframe = clone.querySelector('iframe');
         var link = clone.querySelector('a');
         var title = clone.querySelector('span');
 
         iframe.src = href;
-        iframe.title = p.name;
+        iframe.title = slug;
         link.href = href;
-        title.textContent = p.name;
+        title.textContent = slug;
 
         grid.appendChild(clone);
       });

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>404 — Not Found</title>
+  <script src="/projects.js"></script>
+  <script>
+    (function () {
+      var projects = window.DEMO_PROJECTS || [];
+      var seg = window.location.pathname.split('/').filter(Boolean)[0];
+      if (seg && projects.indexOf(seg) !== -1) {
+        window.location.replace('/' + seg + '/');
+      }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-dvh flex items-center justify-center bg-zinc-100 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased p-4">
+  <div class="text-center space-y-2">
+    <h1 class="text-4xl font-bold tracking-tight">404</h1>
+    <p class="text-sm text-zinc-600 dark:text-zinc-400">Halaman demo tidak ditemukan.</p>
+    <a href="/" class="inline-block mt-2 text-sm font-medium underline underline-offset-4 hover:opacity-80">Kembali ke beranda</a>
+  </div>
+</body>
+</html>
+

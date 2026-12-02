@@ -44,6 +44,7 @@ jobs:
         run: |
           mkdir -p _site/opetcasuals
           cp index.html _site/index.html
+          cp 404.html _site/404.html
           cp -r opetcasuals/dist/* _site/opetcasuals/
           echo "demo.arkana.studio" > _site/CNAME
 
@@ -53,51 +54,14 @@ jobs:
 
           # Scan only valid built project directories (must contain non-empty index.html)
           PROJECTS_JSON=""
-          PROJECT_OBJS=""
           for dir in _site/*/; do
             [ -s "${dir}index.html" ] || continue
             slug=$(basename "$dir")
             PROJECTS_JSON="${PROJECTS_JSON}\"${slug}\","
-            PROJECT_OBJS="${PROJECT_OBJS}{ slug: '${slug}', name: '${slug}' },"
           done
           PROJECTS_JSON="${PROJECTS_JSON%,}"
-          PROJECT_OBJS="${PROJECT_OBJS%,}"
 
-          # Inject valid projects into _site/index.html
-          PROJECT_OBJS="$PROJECT_OBJS" node -e '
-            const fs = require("fs");
-            const html = fs.readFileSync("_site/index.html", "utf8");
-            const updated = html.replace(
-              /\/\/ __PROJECTS_START__[\s\S]*?\/\/ __PROJECTS_END__/,
-              `// __PROJECTS_START__\n      var projects = [${process.env.PROJECT_OBJS}];\n      // __PROJECTS_END__`
-            );
-            fs.writeFileSync("_site/index.html", updated);
-          '
-
-          # Generate root 404.html dynamically from valid project directories
-          cat <<EOF > _site/404.html
-          <!doctype html>
-          <html lang="en">
-          <head>
-            <meta charset="utf-8" />
-            <meta name="robots" content="noindex" />
-            <title>404 - Not Found</title>
-            <script>
-              (function () {
-                var projects = [${PROJECTS_JSON}];
-                var seg = window.location.pathname.split('/').filter(Boolean)[0];
-                if (seg && projects.indexOf(seg) !== -1) {
-                  window.location.replace('/' + seg + '/');
-                }
-              })();
-            </script>
-          </head>
-          <body style="font-family: system-ui, sans-serif; text-align: center; padding: 4rem 1rem;">
-            <h1>404</h1>
-            <p>Halaman demo tidak ditemukan.</p>
-          </body>
-          </html>
-          EOF
+          echo "window.DEMO_PROJECTS = [${PROJECTS_JSON}];" > _site/projects.js
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
