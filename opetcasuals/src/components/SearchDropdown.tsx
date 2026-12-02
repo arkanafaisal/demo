@@ -1,4 +1,4 @@
-import { Heart, Search, X } from 'lucide-react';
+import { Heart, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useUIStore } from '../store/uiStore';
 import { useWishlistStore } from '../store/wishlistStore';

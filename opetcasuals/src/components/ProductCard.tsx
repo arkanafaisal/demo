@@ -34,7 +34,7 @@ export function ProductCard({ product }: ProductCardProps) {
     
     let animationFrameId: number;
     let isPaused = false;
-    let pauseTimeout: NodeJS.Timeout;
+    let pauseTimeout: ReturnType<typeof setTimeout>;
     let currentScroll = el.scrollLeft;
 
     const scroll = () => {
