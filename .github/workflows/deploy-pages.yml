@@ -45,6 +45,7 @@ jobs:
       - name: Assemble _site directory
         run: |
           mkdir -p _site/opetcasuals
+          cp index.html _site/index.html
           cp -r opetcasuals/dist/* _site/opetcasuals/
           echo "demo.arkana.studio" > _site/CNAME
 
