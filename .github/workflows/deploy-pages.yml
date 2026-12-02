@@ -1,8 +1,6 @@
 name: Deploy Demos to GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -53,8 +51,30 @@ jobs:
           # mkdir -p _site/project-b
           # cp -r project-b/dist/* _site/project-b/
 
-          # Generate root 404.html dynamically from built project directories
-          PROJECTS_JSON=$(find _site -mindepth 1 -maxdepth 1 -type d -printf '"%f",' | sed 's/,$//')
+          # Scan only valid built project directories (must contain non-empty index.html)
+          PROJECTS_JSON=""
+          PROJECT_OBJS=""
+          for dir in _site/*/; do
+            [ -s "${dir}index.html" ] || continue
+            slug=$(basename "$dir")
+            PROJECTS_JSON="${PROJECTS_JSON}\"${slug}\","
+            PROJECT_OBJS="${PROJECT_OBJS}{ slug: '${slug}', name: '${slug}' },"
+          done
+          PROJECTS_JSON="${PROJECTS_JSON%,}"
+          PROJECT_OBJS="${PROJECT_OBJS%,}"
+
+          # Inject valid projects into _site/index.html
+          PROJECT_OBJS="$PROJECT_OBJS" node -e '
+            const fs = require("fs");
+            const html = fs.readFileSync("_site/index.html", "utf8");
+            const updated = html.replace(
+              /\/\/ __PROJECTS_START__[\s\S]*?\/\/ __PROJECTS_END__/,
+              `// __PROJECTS_START__\n      var projects = [${process.env.PROJECT_OBJS}];\n      // __PROJECTS_END__`
+            );
+            fs.writeFileSync("_site/index.html", updated);
+          '
+
+          # Generate root 404.html dynamically from valid project directories
           cat <<EOF > _site/404.html
           <!doctype html>
           <html lang="en">
