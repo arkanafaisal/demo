@@ -1,4 +1,4 @@
-import { Heart, X } from 'lucide-react';
+import { Heart, Search, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useUIStore } from '../store/uiStore';
 import { useWishlistStore } from '../store/wishlistStore';
@@ -34,8 +34,8 @@ export function SearchDropdown({ uniqueTags = [], filteredCount = 0 }: { uniqueT
           <div className="w-full max-w-md md:max-w-3xl lg:max-w-6xl mx-auto md:px-4 md:flex md:justify-end">
             <div className="w-full md:w-[360px] px-4 py-5 md:py-4 md:mt-2 flex flex-col gap-5 md:bg-background/95 md:backdrop-blur-xl md:border md:border-border/50 md:rounded-2xl md:shadow-2xl">
               
-              {/* Search Input (Mobile Only) */}
-            <div className="relative lg:hidden">
+              {/* Search Input */}
+            <div className="relative">
               <input
                 ref={inputRef}
                 type="text"

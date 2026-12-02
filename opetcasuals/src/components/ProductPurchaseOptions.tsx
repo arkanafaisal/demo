@@ -1,8 +1,7 @@
 import { MessageCircle, ShoppingBag } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { siteConfig } from '../i18n/config';
-import type { Product } from '../store/productStore';
-import { useCmsStore } from '../store/cmsStore';
+import type { Product } from '../store/mockData';
 
 interface ProductPurchaseOptionsProps {
   product: Product;
@@ -10,20 +9,15 @@ interface ProductPurchaseOptionsProps {
 }
 
 export function ProductPurchaseOptions({ product, onClose }: ProductPurchaseOptionsProps) {
-  const { t, i18n } = useTranslation();
-  const currentLang = (i18n.language === 'id' || i18n.language === 'en') ? i18n.language : 'id';
-  const heroContent = useCmsStore((state) => state.content[currentLang]);
+  const { t } = useTranslation();
 
-  let waMessage = heroContent.waMessageText || "Halo {{brandName}}, saya mau tanya tentang {{productName}} {{productSize}}. Apakah masih ada?";
-  waMessage = waMessage
-    .replace('{{brandName}}', siteConfig.brand.name)
-    .replace('{{productName}}', product.name)
-    .replace('{{productSize}}', product.size ? `(${t('productCard.sizePrefix')} ${product.size}) ` : '');
-    
-  const productUrl = `${window.location.origin}/product/${product.id}`;
-  waMessage = `${waMessage}\n\nLink: ${productUrl}`;
+  const waMessage = t('modal.waMessageTemplate', {
+    brandName: siteConfig.brand.name,
+    productName: product.name,
+    productSize: product.size ? `(${t('productCard.sizePrefix')} ${product.size}) ` : '',
+  });
 
-  const waHref = `https://wa.me/${useCmsStore.getState().content.whatsapp}?text=${encodeURIComponent(waMessage)}`;
+  const waHref = `https://wa.me/${product.whatsapp || siteConfig.brand.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
 
   if (product.isSoldOut) {
     return (
@@ -39,6 +33,9 @@ export function ProductPurchaseOptions({ product, onClose }: ProductPurchaseOpti
 
   return (
     <div className="flex flex-col gap-3 shrink-0 w-full">
+      <p className="text-center md:text-left text-sm font-semibold text-muted-foreground mb-1 md:mb-2">
+        {t('modal.subtitle')}
+      </p>
       <a 
         href={waHref}
         target="_blank"
