@@ -27,41 +27,43 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Build opetcasuals
-        working-directory: opetcasuals
+      - name: Build and assemble _site from projects.js
         run: |
-          npm ci
-          npm run build
-
-      # Tambahkan build project demo lain di bawah ini jika sudah ada:
-      # - name: Build project-b
-      #   working-directory: project-b
-      #   run: |
-      #     npm ci
-      #     npm run build
-
-      - name: Assemble _site directory
-        run: |
-          mkdir -p _site/opetcasuals
+          mkdir -p _site
           cp index.html _site/index.html
           cp 404.html _site/404.html
-          cp -r opetcasuals/dist/* _site/opetcasuals/
           echo "demo.arkana.studio" > _site/CNAME
 
-          # Contoh untuk project lain:
-          # mkdir -p _site/project-b
-          # cp -r project-b/dist/* _site/project-b/
+          SLUGS=$(node -e '
+            const fs = require("fs");
+            const vm = require("vm");
+            const ctx = { window: {} };
+            vm.runInNewContext(fs.readFileSync("projects.js", "utf8"), ctx);
+            const list = Array.isArray(ctx.window.DEMO_PROJECTS) ? ctx.window.DEMO_PROJECTS : [];
+            console.log(list.join(" "));
+          ')
 
-          # Scan only valid built project directories (must contain non-empty index.html)
-          PROJECTS_JSON=""
-          for dir in _site/*/; do
-            [ -s "${dir}index.html" ] || continue
-            slug=$(basename "$dir")
-            PROJECTS_JSON="${PROJECTS_JSON}\"${slug}\","
+          VALID_JSON=""
+          for slug in $SLUGS; do
+            if [ ! -f "$slug/package.json" ]; then
+              echo "Skipping $slug (no package.json)"
+              continue
+            fi
+
+            echo "Building $slug..."
+            (cd "$slug" && npm ci && npm run build -- --base="/${slug}/")
+
+            if [ -s "$slug/dist/index.html" ]; then
+              mkdir -p "_site/$slug"
+              cp -r "$slug/dist/"* "_site/$slug/"
+              VALID_JSON="${VALID_JSON}\"${slug}\","
+            else
+              echo "Skipping $slug (empty or missing dist/index.html)"
+            fi
           done
-          PROJECTS_JSON="${PROJECTS_JSON%,}"
 
-          echo "window.DEMO_PROJECTS = [${PROJECTS_JSON}];" > _site/projects.js
+          VALID_JSON="${VALID_JSON%,}"
+          echo "window.DEMO_PROJECTS = [${VALID_JSON}];" > _site/projects.js
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -78,4 +80,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
