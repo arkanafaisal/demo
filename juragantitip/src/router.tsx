@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from "react-router"
+import { createHashRouter, Navigate } from "react-router"
 import { MainLayout } from "@/components/layout/main-layout"
 import { SidebarProvider } from '@/hooks/use-sidebar.tsx'
 
@@ -18,7 +18,7 @@ const FinancePage = lazy(() => import("@/pages/finance.tsx"))
 const JourneyPage = lazy(() => import("./pages/journey"))
 const SettingsPage = lazy(() => import("@/pages/settings"))
 
-export const router = createBrowserRouter([
+export const router = createHashRouter([
   {
     path: "/journey",
     element: (
