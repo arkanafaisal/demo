@@ -94,6 +94,7 @@ const resources = {
           deleteButton: "Hapus Produk",
           deleteConfirm: "Apakah Anda yakin ingin menghapus produk ini?",
           addImage: "Tambah Gambar",
+          imagesLabel: "Foto Produk",
           uploading: "Mengunggah...",
         }
       },
@@ -212,6 +213,7 @@ const resources = {
           deleteButton: "Delete Product",
           deleteConfirm: "Are you sure you want to delete this product?",
           addImage: "Add Image",
+          imagesLabel: "Product Photos",
           uploading: "Uploading...",
         }
       },

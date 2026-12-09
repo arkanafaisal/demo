@@ -55,13 +55,13 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
           // ignore parse error
         }
       }
-      // Fallback to empty if no draft or error
-      setName('');
-      setSize('');
-      setPlus([]);
-      setMinus([]);
+      // Auto-fill realistic demo defaults (except images) when no draft exists
+      setName('Nike Air Max 90 Essential');
+      setSize('42');
+      setPlus(['Original Box', 'Mulus 95%']);
+      setMinus(['Pemakaian wajar']);
       setIsSoldOut(false);
-      setShopeeLink('');
+      setShopeeLink('https://shopee.co.id');
       setImages([]);
     }
   }, [product, mode, isOpen]);
@@ -162,7 +162,7 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
       <div className="p-4 sm:p-6 flex flex-col gap-5">
         {/* Images Horizontal Carousel */}
         <div className="space-y-2">
-          <label className="text-sm font-semibold ml-1">Foto Produk</label>
+          <label className="text-sm font-semibold ml-1">{t('admin.productEdit.imagesLabel')}</label>
           <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-2 pt-1 items-center">
             {images.map((img, idx) => (
               <div key={idx} className="group relative snap-center w-28 h-28 shrink-0 rounded-xl overflow-hidden border border-border shadow-sm">

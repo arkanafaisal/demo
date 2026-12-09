@@ -1,5 +1,6 @@
 import type { ApiResponse } from './api';
 import { MOCK_PRODUCTS } from './mockData';
+import type { Product } from '../store/productStore';
 
 interface ApiOptions extends RequestInit {
   data?: any;
@@ -7,6 +8,25 @@ interface ApiOptions extends RequestInit {
 
 const SESSION_KEY = 'opet_demo_admin_session';
 const SETTINGS_KEY = 'opet_demo_settings';
+const PRODUCTS_KEY = 'opet_demo_products';
+
+const readProducts = (): Product[] => {
+  try {
+    const raw = localStorage.getItem(PRODUCTS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch {
+    // Re-seed if stored JSON is invalid
+  }
+  localStorage.setItem(PRODUCTS_KEY, JSON.stringify(MOCK_PRODUCTS));
+  return [...MOCK_PRODUCTS];
+};
+
+const writeProducts = (products: Product[]) => {
+  localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
+};
 
 const readSettings = (): Record<string, any> => {
   try {
@@ -26,7 +46,7 @@ export const api = async <T = any>(endpoint: string, options: ApiOptions = {}): 
     return {
       success: true,
       data: {
-        products: MOCK_PRODUCTS,
+        products: readProducts(),
         storeSettings: readSettings(),
       } as T,
       message: 'api.success.fetchCms',
@@ -86,6 +106,23 @@ export const api = async <T = any>(endpoint: string, options: ApiOptions = {}): 
       success: true,
       data: updated as T,
       message: 'api.success.saveCms',
+      status: 200,
+    };
+  }
+
+  if (cleanEndpoint === 'products' && method === 'POST') {
+    const products = readProducts();
+    const id = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `prod-${Date.now()}`;
+    const created: Product = {
+      ...options.data,
+      id,
+      createdAt: new Date().toISOString(),
+    };
+    writeProducts([created, ...products]);
+    return {
+      success: true,
+      data: created as T,
+      message: 'api.success.addProduct',
       status: 200,
     };
   }
