@@ -127,6 +127,19 @@ export const api = async <T = any>(endpoint: string, options: ApiOptions = {}): 
     };
   }
 
+  if (cleanEndpoint.startsWith('products/') && method === 'PUT') {
+    const id = cleanEndpoint.slice('products/'.length);
+    const products = readProducts();
+    const updated = { ...options.data, id } as Product;
+    writeProducts(products.map((p) => (p.id === id ? { ...p, ...updated } : p)));
+    return {
+      success: true,
+      data: updated as T,
+      message: 'api.success.saveProduct',
+      status: 200,
+    };
+  }
+
   return {
     success: false,
     error: 'api.error.notFound',
