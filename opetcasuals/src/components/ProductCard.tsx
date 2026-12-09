@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { ImageOff, Heart } from 'lucide-react';
-import type { Product } from '../store/mockData';
+import { Heart, ImageOff, Pencil } from 'lucide-react';
+import type { Product } from '../store/productStore';
 import { useState, useEffect, useRef } from 'react';
 import { cn } from '../lib/utils';
 import { useTranslation } from 'react-i18next';
@@ -9,10 +9,13 @@ import { ProductDetailModal } from './ProductDetailModal';
 
 interface ProductCardProps {
   product: Product;
+  onEdit?: (product: Product) => void;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+export function ProductCard({ product, onEdit }: ProductCardProps) {
+  const [isDrawerOpen, setIsDrawerOpen] = useState(() => {
+    return window.location.pathname === `/product/${product.id}`;
+  });
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [imageErrors, setImageErrors] = useState<Record<number, boolean>>({});
   const { t } = useTranslation();
@@ -115,6 +118,17 @@ export function ProductCard({ product }: ProductCardProps) {
       >
         <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden">
           
+          {/* Edit Button (Admin Mode Only) */}
+          {onEdit && (
+            <button
+              onClick={(e) => { e.stopPropagation(); onEdit(product); }}
+              className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 p-2 sm:p-2.5 rounded-full bg-primary/90 text-primary-foreground shadow-lg transition-all hover:scale-110 active:scale-95 cursor-pointer"
+              title="Edit Produk"
+            >
+              <Pencil className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
+          )}
+
           {/* Heart Button */}
           <button 
             onClick={(e) => { e.stopPropagation(); toggleWishlist(product.id); }}
@@ -241,7 +255,12 @@ export function ProductCard({ product }: ProductCardProps) {
       {/* Drawer Product Detail & Purchase Options */}
       <ProductDetailModal
         isOpen={isDrawerOpen}
-        onClose={() => setIsDrawerOpen(false)}
+        onClose={() => {
+          setIsDrawerOpen(false);
+          if (window.location.pathname.startsWith('/product/')) {
+            window.history.replaceState({}, '', '/');
+          }
+        }}
         product={product}
         activeImageIndex={activeImageIndex}
         handleScroll={handleScroll}

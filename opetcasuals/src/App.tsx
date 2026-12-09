@@ -1,7 +1,7 @@
-import { motion } from 'framer-motion';
 import { TopNav } from './components/TopNav';
+import { HeroSection } from './components/HeroSection';
 import { ProductCard } from './components/ProductCard';
-import { generateMockProducts, type Product } from './store/mockData';
+import { type Product, useProductStore } from './store/productStore';
 import { useState, useEffect } from 'react';
 import { Toaster } from 'sonner';
 import { useTranslation } from 'react-i18next';
@@ -9,12 +9,19 @@ import { useThemeStore } from './store/themeStore';
 import { useWishlistStore } from './store/wishlistStore';
 import { useUIStore } from './store/uiStore';
 import { Heart } from 'lucide-react';
+import { useCmsStore } from './store/cmsStore';
+import { api } from './utils/api';
+import { MOCK_PRODUCTS } from './utils/mockData';
 
 export default function App() {
-  const [products, setProducts] = useState<Product[]>([]);
+  const { t, i18n } = useTranslation();
+  const { products, setProducts } = useProductStore();
   const [wishlistSnapshot, setWishlistSnapshot] = useState<string[]>([]);
-  
-  const { t } = useTranslation();
+
+  const setContent = useCmsStore((state) => state.setContent);
+  const currentLang = (i18n.language === 'id' || i18n.language === 'en') ? i18n.language : 'id';
+  const heroContent = useCmsStore((state) => state.content[currentLang]);
+
   const theme = useThemeStore((state) => state.theme);
   const wishlistedIds = useWishlistStore((state) => state.wishlistedIds);
   const showWishlistOnly = useUIStore((state) => state.showWishlistOnly);
@@ -28,10 +35,33 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    const rawProducts = generateMockProducts(15);
-    const sortedProducts = rawProducts.sort((a, b) => Number(a.isSoldOut) - Number(b.isSoldOut));
-    setProducts(sortedProducts);
-  }, []);
+    async function fetchData() {
+      const res = await api('cms');
+      if (res.success && res.data) {
+        if (Array.isArray(res.data.products)) {
+          let fetchedProducts = res.data.products;
+
+          // Inject mock data in development mode
+          if (import.meta.env.MODE === 'development') {
+            // Check if mocks are already included to prevent duplication
+            const mockIds = MOCK_PRODUCTS.map(p => p.id);
+            fetchedProducts = [
+              ...fetchedProducts.filter((p: Product) => !mockIds.includes(p.id)),
+              ...MOCK_PRODUCTS
+            ];
+          }
+          
+          // Always load store settings from MongoDB API, even in DEV mode
+          if (res.data.storeSettings && Object.keys(res.data.storeSettings).length > 0) {
+            setContent(res.data.storeSettings);
+          }
+
+          setProducts(fetchedProducts);
+        }
+      }
+    }
+    fetchData();
+  }, [setProducts, setContent]);
 
   useEffect(() => {
     if (showWishlistOnly) {
@@ -52,7 +82,7 @@ export default function App() {
       const hasAnyTag = selectedTags.some(tag => p.plus?.includes(tag));
       if (!hasAnyTag) return false;
     }
-    
+
     // 2. Filter by Search Query
     if (searchQuery.trim() !== '') {
       const q = searchQuery.toLowerCase();
@@ -61,19 +91,29 @@ export default function App() {
       const matchSize = p.size?.toLowerCase().includes(q);
       const matchPlus = p.plus?.some(tag => tag.toLowerCase().includes(q));
       const matchMinus = p.minus?.some(tag => tag.toLowerCase().includes(q));
-      
+
       if (!matchName && !matchSize && !matchPlus && !matchMinus) {
         return false;
       }
     }
-    
+
     return true;
+  });
+
+  // Sort products: Available first, Sold last. Then by createdAt descending.
+  displayProducts.sort((a, b) => {
+    if (a.isSoldOut !== b.isSoldOut) {
+      return a.isSoldOut ? 1 : -1;
+    }
+    const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+    const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+    return timeB - timeA;
   });
 
   if (showWishlistOnly && searchQuery.trim() === '' && selectedTags.length === 0) {
     const validIds = products.map(p => p.id);
     const brokenIds = wishlistSnapshot.filter(id => !validIds.includes(id));
-    
+
     if (brokenIds.length > 0) {
       const brokenProducts: Product[] = brokenIds.map(id => ({
         id,
@@ -83,49 +123,59 @@ export default function App() {
         isSoldOut: false,
         isBroken: true
       }));
-      
+
       displayProducts = [...displayProducts, ...brokenProducts];
     }
   }
 
   return (
     <div className="min-h-screen bg-muted/20 text-foreground font-sans pb-10 selection:bg-primary/30">
-      <Toaster theme="system" position="top-center" />
-      
+      <Toaster
+        theme="system"
+        position="top-center"
+        toastOptions={{
+          classNames: {
+            success: '!bg-primary !text-primary-foreground !border-primary',
+            error: '!bg-destructive !text-destructive-foreground !border-destructive'
+          }
+        }}
+      />
+
       <TopNav uniqueTags={uniqueTags} filteredCount={displayProducts.length} />
 
-      <main className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-2 sm:px-4 py-4 md:py-8 flex flex-col gap-6 md:gap-10">
-        <motion.div 
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="md:text-center md:py-4"
-        >
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight">{t('home.heroTitle')}</h1>
-          <p className="text-muted-foreground mt-1 md:text-lg md:mt-3 max-w-xl md:mx-auto">{t('home.heroSubtitle')}</p>
-        </motion.div>
+      <main className="max-w-md md:max-w-3xl lg:max-w-6xl mx-auto px-2 sm:px-4 py-4 md:py-8 flex flex-col gap-10 md:gap-16">
+
+        <HeroSection
+          subtitle={heroContent.heroSubtitle}
+          totalProducts={products.length}
+          totalSold={products.filter(p => p.isSoldOut).length}
+          totalAvailable={products.filter(p => !p.isSoldOut).length}
+        />
 
         {/* Product Grid */}
-        {displayProducts.length === 0 ? (
-          <div className="py-20 text-center flex flex-col items-center opacity-50">
-            {searchQuery ? (
-              <>
-                <p className="font-bold text-lg">Pencarian tidak ditemukan</p>
-                <p className="text-sm mt-2">Coba kata kunci lain atau hapus filter</p>
-              </>
-            ) : (
-              <>
-                <Heart className="w-16 h-16 mb-4 text-muted-foreground" />
-                <p className="font-bold text-lg">{t('home.emptyFav')}</p>
-              </>
-            )}
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3 md:gap-4 lg:gap-6">
-            {displayProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        )}
+        <div id="products" className="scroll-mt-24">
+          {displayProducts.length === 0 ? (
+            <div className="py-20 text-center flex flex-col items-center opacity-50">
+              {searchQuery ? (
+                <>
+                  <p className="font-bold text-lg">{t('home.searchEmpty')}</p>
+                  <p className="text-sm mt-2">{t('home.searchEmptyHelp')}</p>
+                </>
+              ) : (
+                <>
+                  <Heart className="w-16 h-16 mb-4 text-muted-foreground" />
+                  <p className="font-bold text-lg">{t('home.emptyFav')}</p>
+                </>
+              )}
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3 md:gap-4 lg:gap-6">
+              {displayProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
+        </div>
       </main>
     </div>
   );

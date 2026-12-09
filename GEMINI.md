@@ -32,3 +32,4 @@ This file contains a growing ruleset that improves over time. At session start, 
 8. [ARCH] Never create massive or overly long component files; always split them into smaller UI components following Atomic Design principles.
 9. [PROCESS] Always verify UI/rendering changes using the Playwright MCP tool (browser_screenshot) before replying to the user because visual bugs (like misaligned layouts or non-scrolling elements) can easily slip through without visual testing.
 10. [PROCESS] Never run build or Playwright browser verification unless explicitly requested by the user because it wastes the user's time (supersedes rule 9).
+11. [PROCESS] Never improvise or modify code beyond what the user explicitly requested; follow the exact scope of each prompt.
