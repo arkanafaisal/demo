@@ -254,15 +254,22 @@ const resources = {
   }
 };
 
+const LANGUAGE_KEY = 'opet-language';
+const savedLanguage = localStorage.getItem(LANGUAGE_KEY);
+
 i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: "id", // default language
+    lng: savedLanguage === 'en' || savedLanguage === 'id' ? savedLanguage : "en",
     fallbackLng: "en",
     interpolation: {
       escapeValue: false // react already safes from xss
     }
   });
+
+i18n.on('languageChanged', (lng) => {
+  localStorage.setItem(LANGUAGE_KEY, lng);
+});
 
 export default i18n;
