@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { Product } from '../../store/productStore';
 import { TagInput } from '../../components/TagInput';
 import { ResponsiveModal } from '../../components/ResponsiveModal';
+import { ConfirmModal } from '../../components/ConfirmModal';
 import { api } from '../../utils/mockApi';
 import { toast } from 'sonner';
 
@@ -27,6 +28,7 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
   const [shopeeLink, setShopeeLink] = useState('');
   const [images, setImages] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
+  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -297,18 +299,29 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
         
         {mode === 'edit' && product && onDelete && (
           <button
-            onClick={() => {
-              if (window.confirm(t('admin.productEdit.deleteConfirm'))) {
-                onDelete(product.id);
-                onClose();
-              }
-            }}
+            type="button"
+            onClick={() => setIsDeleteConfirmOpen(true)}
             className="cursor-pointer w-full py-3 sm:py-4 px-4 bg-destructive/10 text-destructive font-bold rounded-xl hover:bg-destructive/20 active:scale-95 transition-all flex items-center justify-center gap-2"
           >
             {t('admin.productEdit.deleteButton')}
           </button>
         )}
       </div>
+
+      {mode === 'edit' && product && onDelete && (
+        <ConfirmModal
+          isOpen={isDeleteConfirmOpen}
+          onClose={() => setIsDeleteConfirmOpen(false)}
+          onConfirm={() => {
+            onDelete(product.id);
+            onClose();
+          }}
+          title={t('admin.productEdit.deleteConfirmTitle')}
+          message={t('admin.productEdit.deleteConfirm')}
+          confirmLabel={t('admin.productEdit.deleteButton')}
+          cancelLabel={t('admin.productEdit.cancelButton')}
+        />
+      )}
     </ResponsiveModal>
   );
 }

@@ -140,6 +140,18 @@ export const api = async <T = any>(endpoint: string, options: ApiOptions = {}): 
     };
   }
 
+  if (cleanEndpoint.startsWith('products/') && method === 'DELETE') {
+    const id = cleanEndpoint.slice('products/'.length);
+    const products = readProducts();
+    writeProducts(products.filter((p) => p.id !== id));
+    return {
+      success: true,
+      data: null as T,
+      message: 'api.success.saveProduct',
+      status: 200,
+    };
+  }
+
   return {
     success: false,
     error: 'api.error.notFound',
