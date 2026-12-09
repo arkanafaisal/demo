@@ -3,6 +3,16 @@ import { useCmsStore } from '../store/cmsStore';
 import { useState, useEffect } from 'react';
 import { ResponsiveModal } from './ResponsiveModal';
 
+const DEFAULT_SEED = {
+  whatsapp: '6289510504341',
+  instagramUrl: 'https://instagram.com',
+  shopeeUrl: 'https://shopee.co.id',
+  idSlogan: 'Sepatu hype original harga pelajar, sikat sebelum diambil orang!',
+  enSlogan: "Original hype sneakers at student prices, grab them before they're gone!",
+  idPaymentInfo: 'Kami melayani pembayaran melalui transfer bank langsung, pemesanan aman via Shopee, atau Cash On Delivery (COD) khusus untuk area Surakarta/Solo. Silakan hubungi admin untuk detail lebih lanjut.',
+  enPaymentInfo: 'We accept direct bank transfers, secure orders via Shopee, or Cash On Delivery (COD) specifically for the Surakarta/Solo area. Please contact our admin for more details.',
+};
+
 interface StoreSettingsEditModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -24,32 +34,32 @@ export function StoreSettingsEditModal({ isOpen, onClose, onSave }: StoreSetting
   // Sync state when opened
   useEffect(() => {
     if (isOpen) {
-      setIdSlogan(globalContent.id?.heroSubtitle || 'Sepatu hype original harga pelajar, sikat sebelum diambil orang!');
-      setEnSlogan(globalContent.en?.heroSubtitle || 'Original hype sneakers at student prices, grab them before they\'re gone!');
-      setIdPaymentInfo(globalContent.id?.paymentInfo || 'Kami melayani pembayaran melalui transfer bank langsung, pemesanan aman via Shopee, atau Cash On Delivery (COD) khusus untuk area Surakarta/Solo. Silakan hubungi admin untuk detail lebih lanjut.');
-      setEnPaymentInfo(globalContent.en?.paymentInfo || 'We accept direct bank transfers, secure orders via Shopee, or Cash On Delivery (COD) specifically for the Surakarta/Solo area. Please contact our admin for more details.');
+      setIdSlogan(globalContent.id?.heroSubtitle || DEFAULT_SEED.idSlogan);
+      setEnSlogan(globalContent.en?.heroSubtitle || DEFAULT_SEED.enSlogan);
+      setIdPaymentInfo(globalContent.id?.paymentInfo || DEFAULT_SEED.idPaymentInfo);
+      setEnPaymentInfo(globalContent.en?.paymentInfo || DEFAULT_SEED.enPaymentInfo);
 
-      setInstagramUrl(globalContent.instagramUrl || '');
-      setShopeeUrl(globalContent.shopeeUrl || '');
-      setWhatsapp(globalContent.whatsapp || '');
+      setInstagramUrl(globalContent.instagramUrl || DEFAULT_SEED.instagramUrl);
+      setShopeeUrl(globalContent.shopeeUrl || DEFAULT_SEED.shopeeUrl);
+      setWhatsapp(globalContent.whatsapp || DEFAULT_SEED.whatsapp);
     }
   }, [isOpen, globalContent]);
 
   const handleSave = () => {
     const updatedContent = {
       ...globalContent,
-      instagramUrl,
-      shopeeUrl,
-      whatsapp,
+      instagramUrl: instagramUrl.trim() || DEFAULT_SEED.instagramUrl,
+      shopeeUrl: shopeeUrl.trim() || DEFAULT_SEED.shopeeUrl,
+      whatsapp: whatsapp.trim() || DEFAULT_SEED.whatsapp,
       id: {
         ...globalContent.id,
-        heroSubtitle: idSlogan,
-        paymentInfo: idPaymentInfo,
+        heroSubtitle: idSlogan.trim() || DEFAULT_SEED.idSlogan,
+        paymentInfo: idPaymentInfo.trim() || DEFAULT_SEED.idPaymentInfo,
       },
       en: {
         ...globalContent.en,
-        heroSubtitle: enSlogan,
-        paymentInfo: enPaymentInfo,
+        heroSubtitle: enSlogan.trim() || DEFAULT_SEED.enSlogan,
+        paymentInfo: enPaymentInfo.trim() || DEFAULT_SEED.enPaymentInfo,
       }
     };
     onSave(updatedContent);
@@ -79,7 +89,7 @@ export function StoreSettingsEditModal({ isOpen, onClose, onSave }: StoreSetting
             />
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-bold text-foreground">Slogan Utama (EN)</label>
+            <label className="text-xs font-bold text-foreground">Main Slogan (EN)</label>
             <textarea
               value={enSlogan}
               onChange={(e) => setEnSlogan(e.target.value)}
@@ -101,7 +111,7 @@ export function StoreSettingsEditModal({ isOpen, onClose, onSave }: StoreSetting
             />
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-bold text-foreground">Penjelasan Pembayaran (EN)</label>
+            <label className="text-xs font-bold text-foreground">Payment Information (EN)</label>
             <textarea
               value={enPaymentInfo}
               onChange={(e) => setEnPaymentInfo(e.target.value)}

@@ -6,6 +6,17 @@ interface ApiOptions extends RequestInit {
 }
 
 const SESSION_KEY = 'opet_demo_admin_session';
+const SETTINGS_KEY = 'opet_demo_settings';
+
+const readSettings = (): Record<string, any> => {
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch {
+    // Ignore storage parse errors
+  }
+  return {};
+};
 
 export const api = async <T = any>(endpoint: string, options: ApiOptions = {}): Promise<ApiResponse<T>> => {
   const cleanEndpoint = endpoint.split('?')[0].replace(/^\/|\/$/g, '');
@@ -16,7 +27,7 @@ export const api = async <T = any>(endpoint: string, options: ApiOptions = {}): 
       success: true,
       data: {
         products: MOCK_PRODUCTS,
-        storeSettings: {},
+        storeSettings: readSettings(),
       } as T,
       message: 'api.success.fetchCms',
       status: 200,
@@ -64,6 +75,17 @@ export const api = async <T = any>(endpoint: string, options: ApiOptions = {}): 
       success: true,
       data: null as T,
       message: 'api.success.generic',
+      status: 200,
+    };
+  }
+
+  if (cleanEndpoint === 'cms/save' && method === 'POST') {
+    const updated = { ...readSettings(), ...(options.data || {}) };
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(updated));
+    return {
+      success: true,
+      data: updated as T,
+      message: 'api.success.saveCms',
       status: 200,
     };
   }
