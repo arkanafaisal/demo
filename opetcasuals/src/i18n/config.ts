@@ -25,6 +25,8 @@ const resources = {
         sold: "Terjual",
         howToOrderTitle: "Pembayaran & COD",
         howToOrderDesc: "Kami melayani pembayaran melalui transfer bank langsung, pemesanan aman via Shopee, atau Cash On Delivery (COD) khusus untuk area Surakarta/Solo. Silakan hubungi admin untuk detail lebih lanjut.",
+        demoAdminToast: "Ingin coba kelola produk & tampilan?",
+        demoAdminAction: "Buka Admin",
       },
       nav: {
         home: "Beranda",
@@ -146,6 +148,8 @@ const resources = {
         sold: "Sold",
         howToOrderTitle: "Payment & COD",
         howToOrderDesc: "We accept direct bank transfers, secure orders via Shopee, or Cash On Delivery (COD) specifically for the Surakarta/Solo area. Please contact our admin for more details.",
+        demoAdminToast: "Want to try managing products & settings?",
+        demoAdminAction: "Open Admin",
       },
       nav: {
         home: "Home",

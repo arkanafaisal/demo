@@ -3,7 +3,7 @@ import { HeroSection } from './components/HeroSection';
 import { ProductCard } from './components/ProductCard';
 import { type Product, useProductStore } from './store/productStore';
 import { useState, useEffect } from 'react';
-import { Toaster } from 'sonner';
+import { Toaster, toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { useThemeStore } from './store/themeStore';
 import { useWishlistStore } from './store/wishlistStore';
@@ -62,6 +62,24 @@ export default function App() {
     }
     fetchData();
   }, [setProducts, setContent]);
+
+  useEffect(() => {
+    if (window.self !== window.top || window.location.hash.startsWith('#/admin')) return;
+    toast(t('home.demoAdminToast'), {
+      id: 'demo-admin-hint',
+      duration: 10000,
+      action: {
+        label: t('home.demoAdminAction'),
+        onClick: () => {
+          toast.dismiss('demo-admin-hint');
+          window.location.hash = '#/admin';
+        },
+      },
+    });
+    return () => {
+      toast.dismiss('demo-admin-hint');
+    };
+  }, []);
 
   useEffect(() => {
     if (showWishlistOnly) {
