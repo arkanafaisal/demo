@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Save, ImagePlus, Trash2, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Product } from '../../store/productStore';
@@ -6,6 +6,7 @@ import { TagInput } from '../../components/TagInput';
 import { ResponsiveModal } from '../../components/ResponsiveModal';
 import { ConfirmModal } from '../../components/ConfirmModal';
 import { api } from '../../utils/mockApi';
+import { MOCK_PRODUCTS } from '../../utils/mockData';
 import { toast } from 'sonner';
 
 interface ProductEditModalProps {
@@ -29,7 +30,6 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
   const [images, setImages] = useState<string[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (mode === 'edit' && product) {
@@ -64,7 +64,9 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
       setMinus(['Pemakaian wajar']);
       setIsSoldOut(false);
       setShopeeLink('https://shopee.co.id');
-      setImages([]);
+      const pool = MOCK_PRODUCTS.flatMap((p) => p.images).filter(Boolean);
+      const initialImage = pool[Math.floor(Math.random() * pool.length)];
+      setImages(initialImage ? [initialImage] : []);
     }
   }, [product, mode, isOpen]);
 
@@ -76,25 +78,11 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
     }
   }, [name, size, plus, minus, isSoldOut, shopeeLink, images, mode, isOpen]);
 
-  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    if (file.size > 10 * 1024 * 1024) {
-      toast.error(t('api.error.uploadTooLarge'));
-      if (fileInputRef.current) fileInputRef.current.value = '';
-      return;
-    }
-
-    const formData = new FormData();
-    formData.append('image', file);
-
+  const handleMockUpload = async () => {
+    if (isUploading) return;
     setIsUploading(true);
     try {
-      const res = await api('upload', {
-        method: 'POST',
-        data: formData
-      });
+      const res = await api('upload', { method: 'POST' });
 
       if (res.success && res.data?.url) {
         setImages(prev => [...prev, res.data.url]);
@@ -106,7 +94,6 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
       toast.error(t('api.error.network'));
     } finally {
       setIsUploading(false);
-      if (fileInputRef.current) fileInputRef.current.value = '';
     }
   };
 
@@ -182,7 +169,7 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
             ))}
             
             <div 
-              onClick={() => !isUploading && fileInputRef.current?.click()}
+              onClick={handleMockUpload}
               className={`snap-center w-28 h-28 shrink-0 rounded-xl border-2 border-dashed border-border flex flex-col items-center justify-center cursor-pointer transition-colors ${isUploading ? 'opacity-50 cursor-not-allowed' : 'hover:bg-muted/50 hover:border-primary/50'}`}
             >
               {isUploading ? (
@@ -198,13 +185,6 @@ export function ProductEditModal({ isOpen, onClose, product, mode = 'edit', onSa
               )}
             </div>
           </div>
-          <input
-            type="file"
-            ref={fileInputRef}
-            onChange={handleUpload}
-            accept="image/jpeg,image/png,image/webp"
-            className="hidden"
-          />
         </div>
 
         <div className="space-y-2">

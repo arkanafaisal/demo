@@ -9,6 +9,7 @@ interface ApiOptions extends RequestInit {
 const SESSION_KEY = 'opet_demo_admin_session';
 const SETTINGS_KEY = 'opet_demo_settings';
 const PRODUCTS_KEY = 'opet_demo_products';
+const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=600&auto=format&fit=crop';
 
 const readProducts = (): Product[] => {
   try {
@@ -106,6 +107,17 @@ export const api = async <T = any>(endpoint: string, options: ApiOptions = {}): 
       success: true,
       data: updated as T,
       message: 'api.success.saveCms',
+      status: 200,
+    };
+  }
+
+  if (cleanEndpoint === 'upload' && method === 'POST') {
+    const pool = MOCK_PRODUCTS.flatMap((p) => p.images).filter(Boolean);
+    const randomUrl = pool[Math.floor(Math.random() * pool.length)] || FALLBACK_IMAGE;
+    return {
+      success: true,
+      data: { url: randomUrl } as T,
+      message: 'api.success.upload',
       status: 200,
     };
   }
