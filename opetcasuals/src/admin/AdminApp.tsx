@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Login } from './Login';
 import { Dashboard } from './Dashboard';
-import { api } from '../utils/api';
+import { api } from '../utils/mockApi';
 import { Loader2 } from 'lucide-react';
 
 export function AdminApp() {

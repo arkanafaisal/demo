@@ -10,7 +10,7 @@ import { useThemeStore } from '../store/themeStore';
 import { useWishlistStore } from '../store/wishlistStore';
 import { useUIStore } from '../store/uiStore';
 import { Heart, Plus, FileSpreadsheet } from 'lucide-react';
-import { api } from '../utils/api';
+import { api } from '../utils/mockApi';
 import { useCmsStore } from '../store/cmsStore';
 import { exportProductsToCSV } from '../utils/exportToCSV';
 

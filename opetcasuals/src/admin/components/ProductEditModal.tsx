@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { Product } from '../../store/productStore';
 import { TagInput } from '../../components/TagInput';
 import { ResponsiveModal } from '../../components/ResponsiveModal';
-import { api } from '../../utils/api';
+import { api } from '../../utils/mockApi';
 import { toast } from 'sonner';
 
 interface ProductEditModalProps {
