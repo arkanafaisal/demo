@@ -10,7 +10,7 @@ import { useWishlistStore } from './store/wishlistStore';
 import { useUIStore } from './store/uiStore';
 import { Heart } from 'lucide-react';
 import { useCmsStore } from './store/cmsStore';
-import { api } from './utils/api';
+import { api } from './utils/mockApi';
 import { MOCK_PRODUCTS } from './utils/mockData';
 
 export default function App() {
