@@ -37,6 +37,12 @@ export function AdminApp() {
   }
 
   return (
-    <Dashboard onLogout={() => setAuthStatus('unauthenticated')} />
+    <Dashboard
+      onLogout={() => {
+        setAuthStatus('unauthenticated');
+        window.location.hash = '';
+        window.history.replaceState({}, '', import.meta.env.BASE_URL);
+      }}
+    />
   );
 }
