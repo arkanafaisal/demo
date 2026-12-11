@@ -1,0 +1,24 @@
+Judul PKM-KC:
+PhyVerse: Platform Web Simulasi Fisika Interaktif Berbasis Gamifikasi sebagai Solusi Laboratorium Virtual dan Media Pembelajaran Sains Adaptif
+
+Abstrak:
+Keterbatasan fasilitas laboratorium fisika dan mahalnya pengadaan alat praktikum di berbagai sekolah menengah di Indonesia menjadi kendala utama dalam memahami konsep-konsep fisika abstrak seperti medan elektromagnetik, termodinamika, dan mekanika gelombang. Di sisi lain, pembelajaran konvensional berbasis rumus sering kali menurunkan minat belajar siswa. Untuk menjawab persoalan tersebut, dikembangkan PhyVerse, sebuah platform laboratorium virtual berbasis web yang menyajikan simulasi interaktif hukum-hukum fisika dengan pendekatan gamifikasi quest-based learning. Melalui platform ini, pengguna dapat memanipulasi parameter fisis secara real-time (seperti massa, koefisien gesek, frekuensi, dan muatan) serta mengamati representasi vektor gaya dan lintasan visual dinamis tanpa perlu instalasi perangkat lunak berat. Dari aspek kewirausahaan, PhyVerse dirancang sebagai produk Software as a Service (SaaS) dengan model monetisasi freemium, lisensi institusional (B2B) untuk sekolah dan lembaga bimbingan belajar, serta penjualan paket lembar kerja praktikum digital (e-worksheet interaktif). Pengembangan produk mencakup pemodelan matematis algoritma fisika, perancangan antarmuka web yang responsif, validasi akurasi fisis oleh akademisi, dan uji kelayakan pengguna. Kehadiran PhyVerse diharapkan mampu menjadi komoditas bisnis digital yang berkelanjutan sekaligus memperluas aksesibilitas eksperimen sains interaktif di Indonesia, sejalan dengan tema Penguatan Pendidikan, Sains, dan Teknologi.
+
+
+
+
+canvas 2d yang menggambarkan DARI SUDUT PANDANG SAMPING, kejar kejaran antara helikopter dan mobil jeep (jenis / corak militer). keduanya bergerak tapi karena kita ini fisika, maka yang terlihat hanya posisi mobil yang bergerak gerak, kecepatan kameramen setara helikopter, ya boleh kalau helikopternya dibuat gerak gerak dengan offset kecil agar terlihat seperti keduanya bergerak. karena itu mobil dibawahnya yang bergerak gerak adalah tantangan dari game mode ini karena questnya adalah menentukan kecepatan helikopter dan user harus menekan tombol diwaktu yang tepat sehingga penjatuhan bomnya bisa mengenai tepat sasaran. ada sistem area ledakan bomb dan hitbox mobil yang menekankan berapa poin akhir dari questnya, mungkin nanti diberikan bebrapa tembakan, lalu health mobilnya sisa berapa persen atau habis (sempurna) yang menjadi penentu skor akhirnya. btw nilai awal kecepatan helikopter dan mobilnya sama persis ya, agar idlenya tidak tertinggal, dan posisinya tepat vertikalnya (ya mobil dibuat berubah ubah kecepatannya tapi itu hanya offset saja dari titik utamanya yaitu tengah tengah bidang kartesius), jadi kalau dari matematis, user harus mengubah kecepatan helikopter agar lebih depan dari mobil, karena waktu jatuh bomb itu ada jedanya, harus memperhitungkan waktu jatuh bomb dan posisi akhir bomb setelah jatuh agar tepat sasaran.
+
+setelah button fire ditekan, maka kamera diam, bukan mengikuti kecepatan helikopter lagi. 
+penyesuaian posisi helikopter boleh sebelum menembak, jadi statenya ketika game dimulai itu sudah mulai bergerak, bukan user disuruh menyusun strategi saat timestop. 
+karena posisi vertikal dan kecepatan sama, jadi saat user idle tidak melakukan apa apa pun tidak akan terjadi masalah, kecuali user membedakan kecepatan helikopter sehingga perbedaan jarak vertikal terlalu jauh, mungkin bisa ditambabhkan fail condition kalau seperti itu, ketika mobil keluar dari area tangkap kamera (canvas)
+jadi cara mudahnya user dibolehkan menghitung dulu berapa detik bom jatuh atau berapa jarak x yang ditempuh saat bom mencapai tanah / level mobil lalu baru adjust posisi helikopter agar posisi selisih jaraknya tepat.
+
+
+
+yaudah ganti
+kondisi simulasi belum berjalan sama sekali saat button fire belum dijalankan, jadi di canvasnya awalnya helikopter posisinya dipaling kiri kamera, sedangkan mobil ditengah tengah kamera / canvas (atau mungkin agak kekanan), 
+jadi karena sebelum start ditekan, masih timestop, merubah variabel percepatan tidak merubah posisi.
+sekarang variabel input user hanya percepatan saja, jadi perhitungan awal user adalah mengkalkulasi input percepatan yang tepat agar posisi helikopter setara dengan posisi mobil. jadi nanti diberikan konteks saat ini jam x, bom mulai dijatuhkan di jam y, kan ada variabel waktu disitu, kecepatan awal heli dan mobil sama
+setelah menghitung percepatan ya harusnya sudah, tinggal melihat visualisasi hasilnya saat button start simulasi dimulai. oiya kecepatan mobil sama persis ya dari awal sampai akhir
+setelah bom mulai dijatuhkan maka posisi kamera diam ya, sehingga terlihat dengan cantik bom jatuh membuat lintasan kurva parabola.
