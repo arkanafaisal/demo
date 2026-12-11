@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, Play, Shuffle } from 'lucide-react';
+import { ChevronDown, Play } from 'lucide-react';
 import type { MissionParams, SimPhase } from '../types/simulation';
 
 interface ControlPanelProps {
@@ -8,7 +8,6 @@ interface ControlPanelProps {
   onAccelChange: (value: number) => void;
   phase: SimPhase;
   onStart: () => void;
-  onNewMission: () => void;
 }
 
 export function ControlPanel({
@@ -17,7 +16,6 @@ export function ControlPanel({
   onAccelChange,
   phase,
   onStart,
-  onNewMission,
 }: ControlPanelProps) {
   const [showHint, setShowHint] = useState(false);
   const isRunning = phase === 'chasing' || phase === 'dropping';
@@ -26,20 +24,9 @@ export function ControlPanel({
     <aside className="bg-surface border border-border rounded-panel p-4 sm:p-5 flex flex-col gap-5 shadow-xs">
       {/* Mission Data */}
       <div>
-        <div className="flex items-center justify-between mb-2.5">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-            Data Misi
-          </h2>
-          <button
-            type="button"
-            onClick={onNewMission}
-            disabled={isRunning}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-hover cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <Shuffle className="w-3.5 h-3.5" />
-            <span>Acak Soal</span>
-          </button>
-        </div>
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted mb-2.5">
+          Data Misi
+        </h2>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2 text-xs">
           <div className="bg-surface-muted rounded-control px-3 py-2 flex justify-between items-center">
@@ -114,9 +101,12 @@ export function ControlPanel({
         </button>
 
         {showHint && (
-          <div className="mt-2.5 space-y-2 text-xs text-ink-muted bg-surface-muted rounded-control p-3 font-mono leading-relaxed">
-            <p>1. t_jatuh = √(2h / g)</p>
-            <p>2. a = Δx₀ / (t_lepas × (0.5·t_lepas + t_jatuh))</p>
+          <div className="mt-2.5 space-y-1.5 text-xs text-ink-muted bg-surface-muted rounded-control p-3 font-mono leading-relaxed">
+            <p>1. h = ½ · g · t₂²</p>
+            <p>2. Δx₀ = ½ · a · t₁² + a · t₁ · t₂</p>
+            <p className="font-sans text-[11px] pt-1 opacity-80">
+              t₁: waktu kejar (t lepas), t₂: waktu jatuh bom
+            </p>
           </div>
         )}
       </div>

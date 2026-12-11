@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Shuffle } from 'lucide-react';
 import { ControlPanel } from './components/ControlPanel';
 import { ResultCard } from './components/ResultCard';
 import { SimulationCanvas } from './components/SimulationCanvas';
@@ -14,6 +15,7 @@ export default function App() {
   const trailRef = useRef(snapshot.trail);
   const idleStartRef = useRef<number>(performance.now());
   const snapshotXRef = useRef(0);
+  const panelScrollRef = useRef<HTMLDivElement>(null);
 
   const stopLoop = () => {
     if (rafRef.current !== null) {
@@ -77,6 +79,8 @@ export default function App() {
     snapshotXRef.current = 0;
     setAccel(0);
     setMission(generateRandomMission());
+    panelScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -92,22 +96,29 @@ export default function App() {
             <SimulationCanvas snapshot={snapshot} mission={mission} />
           </div>
 
-          <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-visible flex flex-col gap-4 pb-2 lg:pb-0">
+          <div
+            ref={panelScrollRef}
+            className="flex-1 min-h-0 overflow-y-auto lg:overflow-visible flex flex-col gap-4 pb-2 lg:pb-0"
+          >
             <ControlPanel
               mission={mission}
               accel={accel}
               onAccelChange={setAccel}
               phase={snapshot.phase}
               onStart={handleStart}
-              onNewMission={handleNewMission}
             />
             {snapshot.result && (
-              <ResultCard
-                result={snapshot.result}
-                onRetry={handleReset}
-                onNewMission={handleNewMission}
-              />
+              <ResultCard result={snapshot.result} onRetry={handleReset} />
             )}
+            <button
+              type="button"
+              onClick={handleNewMission}
+              disabled={snapshot.phase === 'chasing' || snapshot.phase === 'dropping'}
+              className="w-full min-h-[44px] shrink-0 bg-surface border border-border hover:bg-surface-muted text-ink font-semibold text-sm rounded-panel px-4 flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-xs"
+            >
+              <Shuffle className="w-4 h-4" />
+              <span>Soal Baru</span>
+            </button>
           </div>
         </main>
       </div>
