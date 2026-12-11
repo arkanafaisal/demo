@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, Play, RotateCcw, Shuffle } from 'lucide-react';
+import { ChevronDown, Play, Shuffle } from 'lucide-react';
 import type { MissionParams, SimPhase } from '../types/simulation';
 
 interface ControlPanelProps {
@@ -8,7 +8,6 @@ interface ControlPanelProps {
   onAccelChange: (value: number) => void;
   phase: SimPhase;
   onStart: () => void;
-  onReset: () => void;
   onNewMission: () => void;
 }
 
@@ -18,7 +17,6 @@ export function ControlPanel({
   onAccelChange,
   phase,
   onStart,
-  onReset,
   onNewMission,
 }: ControlPanelProps) {
   const [showHint, setShowHint] = useState(false);
@@ -92,27 +90,15 @@ export function ControlPanel({
       </div>
 
       {/* Actions */}
-      <div className="flex gap-2.5">
-        <button
-          type="button"
-          onClick={onStart}
-          disabled={isRunning}
-          className="flex-1 min-h-[44px] bg-primary hover:bg-primary-hover text-primary-foreground font-semibold text-sm rounded-control px-4 flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          <Play className="w-4 h-4" />
-          <span>Start</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={onReset}
-          className="min-h-[44px] bg-surface-muted hover:bg-border/60 text-ink font-semibold text-sm rounded-control px-4 flex items-center justify-center gap-2 transition-colors cursor-pointer"
-          aria-label="Reset simulasi"
-        >
-          <RotateCcw className="w-4 h-4" />
-          <span>Reset</span>
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={onStart}
+        disabled={isRunning}
+        className="w-full min-h-[44px] bg-primary hover:bg-primary-hover text-primary-foreground font-semibold text-sm rounded-control px-4 flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        <Play className="w-4 h-4" />
+        <span>Start</span>
+      </button>
 
       {/* Collapsible Formula Helper */}
       <div className="border-t border-border pt-3">

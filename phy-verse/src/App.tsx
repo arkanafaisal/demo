@@ -99,10 +99,15 @@ export default function App() {
               onAccelChange={setAccel}
               phase={snapshot.phase}
               onStart={handleStart}
-              onReset={handleReset}
               onNewMission={handleNewMission}
             />
-            {snapshot.result && <ResultCard result={snapshot.result} />}
+            {snapshot.result && (
+              <ResultCard
+                result={snapshot.result}
+                onRetry={handleReset}
+                onNewMission={handleNewMission}
+              />
+            )}
           </div>
         </main>
       </div>

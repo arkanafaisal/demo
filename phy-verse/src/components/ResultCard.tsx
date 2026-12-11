@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react';
+import { RotateCcw, Shuffle } from 'lucide-react';
 import type { SimResult } from '../types/simulation';
 
 interface ResultCardProps {
   result: SimResult;
+  onRetry: () => void;
+  onNewMission: () => void;
 }
 
-export function ResultCard({ result }: ResultCardProps) {
+export function ResultCard({ result, onRetry, onNewMission }: ResultCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -36,13 +39,33 @@ export function ResultCard({ result }: ResultCardProps) {
         } mobil.`;
 
   return (
-    <div ref={cardRef} className={`rounded-panel border px-4 py-3.5 text-sm shadow-xs ${toneClass}`}>
-      <div className="flex items-center justify-between font-semibold">
-        <span>{title}</span>
-        <span className="font-mono tabular-nums">{result.damage}%</span>
+    <div ref={cardRef} className={`rounded-panel border p-4 text-sm shadow-xs space-y-3 ${toneClass}`}>
+      <div>
+        <div className="flex items-center justify-between font-semibold">
+          <span>{title}</span>
+          <span className="font-mono tabular-nums">{result.damage}%</span>
+        </div>
+        <p className="text-xs mt-1 opacity-90">{detail}</p>
       </div>
-      <p className="text-xs mt-1 opacity-90">{detail}</p>
+
+      <div className="flex gap-2">
+        <button
+          type="button"
+          onClick={onRetry}
+          className="flex-1 min-h-[40px] bg-surface text-ink border border-border hover:bg-surface-muted font-semibold text-xs rounded-control px-3 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+        >
+          <RotateCcw className="w-3.5 h-3.5" />
+          <span>Retry</span>
+        </button>
+        <button
+          type="button"
+          onClick={onNewMission}
+          className="flex-1 min-h-[40px] bg-surface text-ink border border-border hover:bg-surface-muted font-semibold text-xs rounded-control px-3 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+        >
+          <Shuffle className="w-3.5 h-3.5" />
+          <span>Soal Baru</span>
+        </button>
+      </div>
     </div>
   );
 }
-
