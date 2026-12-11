@@ -32,23 +32,40 @@ export function createInitialSnapshot(mission: MissionParams): SimSnapshot {
   };
 }
 
+export function evaluateIdle(idleSec: number, mission: MissionParams): SimSnapshot {
+  const xHeli = mission.v0 * idleSec;
+  return {
+    phase: 'idle',
+    t: 0,
+    xHeli,
+    vHeli: mission.v0,
+    xCar: xHeli + mission.dx0,
+    xBomb: xHeli,
+    yBomb: mission.height,
+    cameraX: xHeli - 12,
+    trail: [],
+    result: null,
+  };
+}
+
 export function evaluateSimulation(
   t: number,
   accel: number,
   mission: MissionParams,
-  prevTrail: Point[]
+  prevTrail: Point[],
+  originX = 0
 ): SimSnapshot {
   const { dx0, height, v0, tDrop, gravity } = mission;
   const tFall = getFallTime(height, gravity);
   const tImpact = tDrop + tFall;
   const clampedT = Math.min(t, tImpact);
 
-  const xCar = dx0 + v0 * clampedT;
-  const xHeli = v0 * clampedT + 0.5 * accel * clampedT * clampedT;
+  const xCar = originX + dx0 + v0 * clampedT;
+  const xHeli = originX + v0 * clampedT + 0.5 * accel * clampedT * clampedT;
   const vHeli = v0 + accel * clampedT;
 
   // Camera tracks heli during Phase 1, locks at drop moment during Phase 2
-  const xDrop = v0 * tDrop + 0.5 * accel * tDrop * tDrop;
+  const xDrop = originX + v0 * tDrop + 0.5 * accel * tDrop * tDrop;
   const lockedCameraX = xDrop - 12;
 
   if (clampedT <= tDrop) {

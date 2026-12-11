@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ControlPanel } from './components/ControlPanel';
 import { SimulationCanvas } from './components/SimulationCanvas';
-import { createInitialSnapshot, DEFAULT_MISSION, evaluateSimulation } from './lib/physics';
+import { createInitialSnapshot, DEFAULT_MISSION, evaluateIdle, evaluateSimulation } from './lib/physics';
 import type { SimSnapshot } from './types/simulation';
 
 export default function App() {
@@ -11,6 +11,8 @@ export default function App() {
 
   const rafRef = useRef<number | null>(null);
   const trailRef = useRef(snapshot.trail);
+  const idleStartRef = useRef<number>(performance.now());
+  const snapshotXRef = useRef(0);
 
   const stopLoop = () => {
     if (rafRef.current !== null) {
@@ -19,7 +21,25 @@ export default function App() {
     }
   };
 
-  useEffect(() => stopLoop, []);
+  const startIdleLoop = (baseX = 0) => {
+    stopLoop();
+    idleStartRef.current = performance.now() - (baseX / mission.v0) * 1000;
+
+    const tickIdle = (now: number) => {
+      const idleSec = (now - idleStartRef.current) / 1000;
+      const next = evaluateIdle(idleSec, mission);
+      snapshotXRef.current = next.xHeli;
+      setSnapshot(next);
+      rafRef.current = requestAnimationFrame(tickIdle);
+    };
+
+    rafRef.current = requestAnimationFrame(tickIdle);
+  };
+
+  useEffect(() => {
+    startIdleLoop(0);
+    return stopLoop;
+  }, []);
 
   const handleStart = () => {
     const accel = Number.parseFloat(accelInput);
@@ -27,12 +47,14 @@ export default function App() {
 
     stopLoop();
     trailRef.current = [];
+    const originX = snapshotXRef.current;
     const startTime = performance.now();
 
     const tick = (now: number) => {
       const elapsedSec = (now - startTime) / 1000;
-      const next = evaluateSimulation(elapsedSec, accel, mission, trailRef.current);
+      const next = evaluateSimulation(elapsedSec, accel, mission, trailRef.current, originX);
       trailRef.current = next.trail;
+      snapshotXRef.current = next.xHeli;
       setSnapshot(next);
 
       if (next.phase !== 'finished') {
@@ -46,9 +68,9 @@ export default function App() {
   };
 
   const handleReset = () => {
-    stopLoop();
     trailRef.current = [];
-    setSnapshot(createInitialSnapshot(mission));
+    snapshotXRef.current = 0;
+    startIdleLoop(0);
   };
 
   return (

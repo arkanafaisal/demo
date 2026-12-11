@@ -143,7 +143,8 @@ export function SimulationCanvas({ snapshot, mission }: SimulationCanvasProps) {
       // Draw Helicopter + velocity vector
       const heliX = toScreenX(snapshot.xHeli);
       const heliY = toScreenY(mission.height);
-      drawHelicopter(ctx, heliX, heliY, snapshot.t);
+      const rotorTime = snapshot.phase === 'idle' ? snapshot.xHeli / mission.v0 : snapshot.t;
+      drawHelicopter(ctx, heliX, heliY, rotorTime);
       drawVector(ctx, heliX + 22, heliY, Math.min(52, 12 + snapshot.vHeli * 0.9), '#0f766e', `v ${snapshot.vHeli.toFixed(1)}`);
     };
 
