@@ -14,16 +14,19 @@ export function generateRandomMission(): MissionParams {
   const gravity = 10;
   const tFall = [2, 3][Math.floor(Math.random() * 2)];
   const height = 0.5 * gravity * tFall * tFall;
-  const tDrop = [2, 3, 4][Math.floor(Math.random() * 3)];
+  const tDrop = [2, 3, 4, 5][Math.floor(Math.random() * 4)];
 
-  // Pick integer answer first, ensuring dx0 is an integer and fits the viewport
-  const validAccels = [1, 2, 3, 4, 5, 6].filter((a) => {
-    const isIntegerDx0 = (a * tDrop) % 2 === 0 || tDrop % 2 === 0;
-    const dx0 = a * tDrop * (0.5 * tDrop + tFall);
-    return isIntegerDx0 && dx0 >= 16 && dx0 <= 85;
-  });
+  // Pick 0.1-precision answer first, ensuring clean integer dx0 that fits the viewport
+  const validAccels: number[] = [];
+  for (let tenths = 10; tenths <= 65; tenths++) {
+    const a = tenths / 10;
+    const rawDx0 = a * tDrop * (0.5 * tDrop + tFall);
+    if (Math.abs(rawDx0 - Math.round(rawDx0)) < 1e-6 && rawDx0 >= 16 && rawDx0 <= 85) {
+      validAccels.push(a);
+    }
+  }
 
-  const targetAccel = validAccels[Math.floor(Math.random() * validAccels.length)] ?? 4;
+  const targetAccel = validAccels[Math.floor(Math.random() * validAccels.length)] ?? 2.4;
   const dx0 = Math.round(targetAccel * tDrop * (0.5 * tDrop + tFall));
   const v0 = [10, 12, 15][Math.floor(Math.random() * 3)];
 

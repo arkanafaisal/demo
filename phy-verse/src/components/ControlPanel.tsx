@@ -72,7 +72,7 @@ export function ControlPanel({
             Percepatan Helikopter (a)
           </label>
           <span className="text-sm font-mono font-bold tabular-nums text-primary">
-            {accel} m/s²
+            {accel.toFixed(1)} m/s²
           </span>
         </div>
 
@@ -81,10 +81,10 @@ export function ControlPanel({
           type="range"
           min="0"
           max="10"
-          step="1"
+          step="0.1"
           disabled={isRunning}
           value={accel}
-          onChange={(e) => onAccelChange(Number.parseInt(e.target.value, 10))}
+          onChange={(e) => onAccelChange(Math.round(Number.parseFloat(e.target.value) * 10) / 10)}
           className="w-full accent-primary cursor-pointer disabled:opacity-50"
         />
       </div>
