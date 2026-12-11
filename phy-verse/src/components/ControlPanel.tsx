@@ -102,8 +102,11 @@ export function ControlPanel({
 
         {showHint && (
           <div className="mt-2.5 space-y-1.5 text-xs text-ink-muted bg-surface-muted rounded-control p-3 font-mono leading-relaxed">
-            <p>1. h = ½ · g · t₂²</p>
-            <p>2. Δx₀ = ½ · a · t₁² + a · t₁ · t₂</p>
+            <p>1. h = 1/2gt₂²</p>
+            <p>2. x_mobil = Δx₀ + v₀(t₁ + t₂)</p>
+            <p>3. x_heli = v₀t₁ + 1/2at₁², v_heli = v₀ + at₁</p>
+            <p>4. x_bom = x_heli + v_heli t₂</p>
+            <p>5. x_bom = x_mobil</p>
             <p className="font-sans text-[11px] pt-1 opacity-80">
               t₁: waktu kejar (t lepas), t₂: waktu jatuh bom
             </p>
