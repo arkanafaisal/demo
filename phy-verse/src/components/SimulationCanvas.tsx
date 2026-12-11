@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { BLAST_RADIUS } from '../lib/physics';
+import { BLAST_RADIUS, CAR_WIDTH } from '../lib/physics';
 import type { MissionParams, SimSnapshot } from '../types/simulation';
 
 interface SimulationCanvasProps {
@@ -79,10 +79,10 @@ export function SimulationCanvas({ snapshot, mission }: SimulationCanvasProps) {
         }
       }
 
-      // Draw Jeep (target) at y = 0
+      // Draw Jeep (target) at y = 0 scaled to CAR_WIDTH
       const carX = toScreenX(snapshot.xCar);
       const carY = toScreenY(0);
-      drawJeep(ctx, carX, carY);
+      drawJeep(ctx, carX, carY, CAR_WIDTH * scaleX);
 
       // Draw Bomb parabolic trail & dots
       if (snapshot.trail.length > 0) {
@@ -125,7 +125,7 @@ export function SimulationCanvas({ snapshot, mission }: SimulationCanvasProps) {
       if (snapshot.phase === 'finished' && snapshot.result) {
         const bx = toScreenX(snapshot.xBomb);
         const by = toScreenY(0);
-        const blastPx = Math.max(14, BLAST_RADIUS * scaleX);
+        const blastPx = BLAST_RADIUS * scaleX;
         ctx.fillStyle = snapshot.result.hit
           ? 'rgba(217, 119, 6, 0.25)'
           : 'rgba(220, 38, 38, 0.18)';
@@ -222,9 +222,11 @@ function drawHelicopter(ctx: CanvasRenderingContext2D, x: number, y: number, t: 
   ctx.restore();
 }
 
-function drawJeep(ctx: CanvasRenderingContext2D, x: number, y: number) {
+function drawJeep(ctx: CanvasRenderingContext2D, x: number, y: number, widthPx: number) {
   ctx.save();
   ctx.translate(x, y);
+  const scale = widthPx / 32;
+  ctx.scale(scale, scale);
 
   // Body
   ctx.fillStyle = '#4b5544';

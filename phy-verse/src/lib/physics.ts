@@ -1,6 +1,7 @@
 import type { MissionParams, Point, SimResult, SimSnapshot } from '../types/simulation';
 
-export const BLAST_RADIUS = 7;
+export const CAR_WIDTH = 10;
+export const BLAST_RADIUS = 6;
 
 export const DEFAULT_MISSION: MissionParams = {
   dx0: 54,
@@ -128,10 +129,13 @@ export function evaluateSimulation(
   let result: SimResult | null = null;
   if (clampedT >= tImpact) {
     const errorMeters = xBomb - xCar;
-    const absErr = Math.abs(errorMeters);
-    if (absErr <= BLAST_RADIUS) {
-      const score =
-        absErr <= 0.15 ? 100 : Math.max(1, Math.round(100 * (1 - absErr / BLAST_RADIUS)));
+    const carHalf = CAR_WIDTH / 2;
+    const overlapStart = Math.max(xCar - carHalf, xBomb - BLAST_RADIUS);
+    const overlapEnd = Math.min(xCar + carHalf, xBomb + BLAST_RADIUS);
+    const overlapWidth = Math.max(0, overlapEnd - overlapStart);
+
+    if (overlapWidth > 0) {
+      const score = Math.max(1, Math.min(100, Math.round((overlapWidth / CAR_WIDTH) * 100)));
       result = { hit: true, errorMeters, score };
     } else {
       result = { hit: false, errorMeters, score: 0 };
