@@ -89,12 +89,6 @@ export function ControlPanel({
           onChange={(e) => onAccelChange(Number.parseInt(e.target.value, 10))}
           className="w-full accent-primary cursor-pointer disabled:opacity-50"
         />
-
-        <div className="flex justify-between text-[11px] font-mono text-ink-muted tabular-nums">
-          <span>0</span>
-          <span>5</span>
-          <span>10 m/s²</span>
-        </div>
       </div>
 
       {/* Actions */}
