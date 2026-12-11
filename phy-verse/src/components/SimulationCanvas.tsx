@@ -157,7 +157,7 @@ export function SimulationCanvas({ snapshot, mission }: SimulationCanvasProps) {
   const gap = snapshot.xCar - snapshot.xHeli;
 
   return (
-    <div className="relative w-full h-[38dvh] min-h-[240px] lg:h-auto lg:aspect-video bg-surface border border-border rounded-panel overflow-hidden shadow-xs">
+    <div className="relative w-full h-[38dvh] min-h-[240px] md:h-auto md:aspect-video bg-surface border border-border rounded-panel overflow-hidden shadow-xs">
       <div ref={containerRef} className="w-full h-full">
         <canvas ref={canvasRef} className="w-full h-full block" />
       </div>

@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { ChevronDown, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 import type { MissionParams, SimPhase } from '../types/simulation';
 
 interface ControlPanelProps {
@@ -17,7 +16,6 @@ export function ControlPanel({
   phase,
   onStart,
 }: ControlPanelProps) {
-  const [showHint, setShowHint] = useState(false);
   const isRunning = phase === 'chasing' || phase === 'dropping';
 
   return (
@@ -28,7 +26,7 @@ export function ControlPanel({
           Data Misi
         </h2>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2 text-xs">
+        <div className="grid grid-cols-2 gap-2 text-xs">
           <div className="bg-surface-muted rounded-control px-3 py-2 flex justify-between items-center">
             <span className="text-ink-muted">Jarak Δx₀</span>
             <span className="font-mono font-semibold tabular-nums">{mission.dx0} m</span>
@@ -45,7 +43,7 @@ export function ControlPanel({
             <span className="text-ink-muted">t lepas</span>
             <span className="font-mono font-semibold tabular-nums">{mission.tDrop} s</span>
           </div>
-          <div className="bg-surface-muted rounded-control px-3 py-2 flex justify-between items-center col-span-2 sm:col-span-1 lg:col-span-2">
+          <div className="bg-surface-muted rounded-control px-3 py-2 flex justify-between items-center col-span-2">
             <span className="text-ink-muted">Gravitasi g</span>
             <span className="font-mono font-semibold tabular-nums">{mission.gravity} m/s²</span>
           </div>
@@ -86,33 +84,6 @@ export function ControlPanel({
         <Play className="w-4 h-4" />
         <span>Start</span>
       </button>
-
-      {/* Collapsible Formula Helper */}
-      <div className="border-t border-border pt-3">
-        <button
-          type="button"
-          onClick={() => setShowHint((v) => !v)}
-          className="w-full flex items-center justify-between text-xs font-semibold text-ink-muted hover:text-ink cursor-pointer"
-        >
-          <span>Bantuan Rumus</span>
-          <ChevronDown
-            className={`w-4 h-4 transition-transform ${showHint ? 'rotate-180' : ''}`}
-          />
-        </button>
-
-        {showHint && (
-          <div className="mt-2.5 space-y-1.5 text-xs text-ink-muted bg-surface-muted rounded-control p-3 font-mono leading-relaxed">
-            <p>1. h = 1/2gt₂²</p>
-            <p>2. x_mobil = Δx₀ + v₀(t₁ + t₂)</p>
-            <p>3. x_heli = v₀t₁ + 1/2at₁², v_heli = v₀ + at₁</p>
-            <p>4. x_bom = x_heli + v_heli t₂</p>
-            <p>5. x_bom = x_mobil</p>
-            <p className="font-sans text-[11px] pt-1 opacity-80">
-              t₁: waktu kejar (t lepas), t₂: waktu jatuh bom
-            </p>
-          </div>
-        )}
-      </div>
     </aside>
   );
 }

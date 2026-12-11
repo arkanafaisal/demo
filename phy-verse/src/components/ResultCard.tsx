@@ -11,7 +11,7 @@ export function ResultCard({ result, onRetry }: ResultCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia('(max-width: 1023px)').matches) {
+    if (window.matchMedia('(max-width: 767px)').matches) {
       cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   }, [result]);

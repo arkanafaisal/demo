@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Shuffle } from 'lucide-react';
 import { ControlPanel } from './components/ControlPanel';
+import { FormulaHint } from './components/FormulaHint';
 import { ResultCard } from './components/ResultCard';
 import { SimulationCanvas } from './components/SimulationCanvas';
 import { createInitialSnapshot, evaluateIdle, evaluateSimulation, generateRandomMission } from './lib/physics';
@@ -84,21 +85,24 @@ export default function App() {
   };
 
   return (
-    <div className="h-dvh overflow-hidden lg:h-auto lg:min-h-dvh lg:overflow-visible bg-bg text-ink">
-      <div className="max-w-6xl mx-auto h-full lg:h-auto px-3 sm:px-6 py-3 sm:py-6 flex flex-col gap-3 sm:gap-4">
+    <div className="h-dvh overflow-hidden md:h-auto md:min-h-dvh md:overflow-visible bg-bg text-ink">
+      <div className="max-w-6xl mx-auto h-full md:h-auto px-3 sm:px-6 py-3 sm:py-6 flex flex-col gap-3 sm:gap-4">
         <header className="flex items-baseline justify-between shrink-0">
           <h1 className="text-lg sm:text-xl font-bold tracking-tight text-primary">PhyVerse</h1>
           <span className="text-xs font-mono text-ink-muted">GLBB · Heli Intercept</span>
         </header>
 
-        <main className="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-[1fr_340px] gap-3 sm:gap-4 lg:items-start">
-          <div className="shrink-0">
+        <main className="flex-1 min-h-0 flex flex-col md:grid md:grid-cols-[1fr_300px] lg:grid-cols-[1fr_340px] gap-3 sm:gap-4 md:items-start">
+          <div className="shrink-0 flex flex-col gap-4">
             <SimulationCanvas snapshot={snapshot} mission={mission} />
+            <div className="hidden md:block">
+              <FormulaHint />
+            </div>
           </div>
 
           <div
             ref={panelScrollRef}
-            className="flex-1 min-h-0 overflow-y-auto lg:overflow-visible flex flex-col gap-4 pb-2 lg:pb-0"
+            className="flex-1 min-h-0 overflow-y-auto md:overflow-visible flex flex-col gap-4 pb-2 md:pb-0"
           >
             <ControlPanel
               mission={mission}
@@ -107,6 +111,9 @@ export default function App() {
               phase={snapshot.phase}
               onStart={handleStart}
             />
+            <div className="md:hidden">
+              <FormulaHint />
+            </div>
             {snapshot.result && (
               <ResultCard result={snapshot.result} onRetry={handleReset} />
             )}
