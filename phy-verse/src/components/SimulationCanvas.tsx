@@ -6,7 +6,7 @@ interface SimulationCanvasProps {
   mission: MissionParams;
 }
 
-const VIEW_WIDTH_METERS = 115;
+const VIEW_WIDTH_METERS = 125;
 
 export function SimulationCanvas({ snapshot, mission }: SimulationCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);

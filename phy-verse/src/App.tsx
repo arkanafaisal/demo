@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { ControlPanel } from './components/ControlPanel';
 import { ResultCard } from './components/ResultCard';
 import { SimulationCanvas } from './components/SimulationCanvas';
-import { createInitialSnapshot, DEFAULT_MISSION, evaluateIdle, evaluateSimulation } from './lib/physics';
-import type { SimSnapshot } from './types/simulation';
+import { createInitialSnapshot, evaluateIdle, evaluateSimulation, generateRandomMission } from './lib/physics';
+import type { MissionParams, SimSnapshot } from './types/simulation';
 
 export default function App() {
-  const mission = DEFAULT_MISSION;
-  const [accelInput, setAccelInput] = useState('0');
+  const [mission, setMission] = useState<MissionParams>(() => generateRandomMission());
+  const [accel, setAccel] = useState(0);
   const [snapshot, setSnapshot] = useState<SimSnapshot>(() => createInitialSnapshot(mission));
 
   const rafRef = useRef<number | null>(null);
@@ -22,13 +22,13 @@ export default function App() {
     }
   };
 
-  const startIdleLoop = (baseX = 0) => {
+  const startIdleLoop = (activeMission: MissionParams, baseX = 0) => {
     stopLoop();
-    idleStartRef.current = performance.now() - (baseX / mission.v0) * 1000;
+    idleStartRef.current = performance.now() - (baseX / activeMission.v0) * 1000;
 
     const tickIdle = (now: number) => {
       const idleSec = (now - idleStartRef.current) / 1000;
-      const next = evaluateIdle(idleSec, mission);
+      const next = evaluateIdle(idleSec, activeMission);
       snapshotXRef.current = next.xHeli;
       setSnapshot(next);
       rafRef.current = requestAnimationFrame(tickIdle);
@@ -38,14 +38,11 @@ export default function App() {
   };
 
   useEffect(() => {
-    startIdleLoop(0);
+    startIdleLoop(mission, 0);
     return stopLoop;
-  }, []);
+  }, [mission]);
 
   const handleStart = () => {
-    const accel = Number.parseFloat(accelInput);
-    if (!Number.isFinite(accel) || accel < 0) return;
-
     stopLoop();
     trailRef.current = [];
     const originX = snapshotXRef.current;
@@ -71,7 +68,15 @@ export default function App() {
   const handleReset = () => {
     trailRef.current = [];
     snapshotXRef.current = 0;
-    startIdleLoop(0);
+    startIdleLoop(mission, 0);
+  };
+
+  const handleNewMission = () => {
+    stopLoop();
+    trailRef.current = [];
+    snapshotXRef.current = 0;
+    setAccel(0);
+    setMission(generateRandomMission());
   };
 
   return (
@@ -90,11 +95,12 @@ export default function App() {
           <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-visible flex flex-col gap-4 pb-2 lg:pb-0">
             <ControlPanel
               mission={mission}
-              accelInput={accelInput}
-              onAccelChange={setAccelInput}
+              accel={accel}
+              onAccelChange={setAccel}
               phase={snapshot.phase}
               onStart={handleStart}
               onReset={handleReset}
+              onNewMission={handleNewMission}
             />
             {snapshot.result && <ResultCard result={snapshot.result} />}
           </div>

@@ -8,6 +8,32 @@ export const DEFAULT_MISSION: MissionParams = {
   gravity: 10,
 };
 
+export function generateRandomMission(): MissionParams {
+  const gravity = 10;
+  const tFall = [2, 3][Math.floor(Math.random() * 2)];
+  const height = 0.5 * gravity * tFall * tFall;
+  const tDrop = [2, 3, 4][Math.floor(Math.random() * 3)];
+
+  // Pick integer answer first, ensuring dx0 is an integer and fits the viewport
+  const validAccels = [1, 2, 3, 4, 5, 6].filter((a) => {
+    const isIntegerDx0 = (a * tDrop) % 2 === 0 || tDrop % 2 === 0;
+    const dx0 = a * tDrop * (0.5 * tDrop + tFall);
+    return isIntegerDx0 && dx0 >= 16 && dx0 <= 85;
+  });
+
+  const targetAccel = validAccels[Math.floor(Math.random() * validAccels.length)] ?? 4;
+  const dx0 = Math.round(targetAccel * tDrop * (0.5 * tDrop + tFall));
+  const v0 = [10, 12, 15][Math.floor(Math.random() * 3)];
+
+  return {
+    dx0,
+    height,
+    v0,
+    tDrop,
+    gravity,
+  };
+}
+
 export function getFallTime(height: number, gravity: number): number {
   return Math.sqrt((2 * height) / gravity);
 }

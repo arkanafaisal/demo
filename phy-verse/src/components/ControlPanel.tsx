@@ -1,36 +1,48 @@
 import { useState } from 'react';
-import { ChevronDown, Play, RotateCcw } from 'lucide-react';
+import { ChevronDown, Play, RotateCcw, Shuffle } from 'lucide-react';
 import type { MissionParams, SimPhase } from '../types/simulation';
 
 interface ControlPanelProps {
   mission: MissionParams;
-  accelInput: string;
-  onAccelChange: (value: string) => void;
+  accel: number;
+  onAccelChange: (value: number) => void;
   phase: SimPhase;
   onStart: () => void;
   onReset: () => void;
+  onNewMission: () => void;
 }
 
 export function ControlPanel({
   mission,
-  accelInput,
+  accel,
   onAccelChange,
   phase,
   onStart,
   onReset,
+  onNewMission,
 }: ControlPanelProps) {
   const [showHint, setShowHint] = useState(false);
   const isRunning = phase === 'chasing' || phase === 'dropping';
-  const numericAccel = Number.parseFloat(accelInput);
-  const sliderValue = Number.isFinite(numericAccel) ? Math.min(12, Math.max(0, numericAccel)) : 0;
 
   return (
     <aside className="bg-surface border border-border rounded-panel p-4 sm:p-5 flex flex-col gap-5 shadow-xs">
       {/* Mission Data */}
       <div>
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted mb-2.5">
-          Data Misi
-        </h2>
+        <div className="flex items-center justify-between mb-2.5">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+            Data Misi
+          </h2>
+          <button
+            type="button"
+            onClick={onNewMission}
+            disabled={isRunning}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-hover cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <Shuffle className="w-3.5 h-3.5" />
+            <span>Acak Soal</span>
+          </button>
+        </div>
+
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2 text-xs">
           <div className="bg-surface-muted rounded-control px-3 py-2 flex justify-between items-center">
             <span className="text-ink-muted">Jarak Δx₀</span>
@@ -55,40 +67,34 @@ export function ControlPanel({
         </div>
       </div>
 
-      {/* Acceleration Input */}
+      {/* Acceleration Slider (Integer Only) */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <label htmlFor="accel-input" className="text-sm font-semibold text-ink">
+          <label htmlFor="accel-slider" className="text-sm font-semibold text-ink">
             Percepatan Helikopter (a)
           </label>
-          <span className="text-xs font-mono text-ink-muted">m/s²</span>
+          <span className="text-sm font-mono font-bold tabular-nums text-primary">
+            {accel} m/s²
+          </span>
         </div>
 
         <input
-          id="accel-input"
-          type="number"
-          inputMode="decimal"
-          step="0.1"
-          min="0"
-          max="20"
-          disabled={isRunning}
-          value={accelInput}
-          onChange={(e) => onAccelChange(e.target.value)}
-          className="w-full bg-surface-muted border border-border rounded-control px-3.5 py-2.5 text-base font-mono font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary disabled:opacity-50"
-          placeholder="0.0"
-        />
-
-        <input
+          id="accel-slider"
           type="range"
           min="0"
-          max="12"
-          step="0.1"
+          max="10"
+          step="1"
           disabled={isRunning}
-          value={sliderValue}
-          onChange={(e) => onAccelChange(e.target.value)}
+          value={accel}
+          onChange={(e) => onAccelChange(Number.parseInt(e.target.value, 10))}
           className="w-full accent-primary cursor-pointer disabled:opacity-50"
-          aria-label="Slider percepatan"
         />
+
+        <div className="flex justify-between text-[11px] font-mono text-ink-muted tabular-nums">
+          <span>0</span>
+          <span>5</span>
+          <span>10 m/s²</span>
+        </div>
       </div>
 
       {/* Actions */}
@@ -96,7 +102,7 @@ export function ControlPanel({
         <button
           type="button"
           onClick={onStart}
-          disabled={isRunning || !Number.isFinite(numericAccel) || numericAccel < 0}
+          disabled={isRunning}
           className="flex-1 min-h-[44px] bg-primary hover:bg-primary-hover text-primary-foreground font-semibold text-sm rounded-control px-4 flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Play className="w-4 h-4" />
@@ -137,4 +143,3 @@ export function ControlPanel({
     </aside>
   );
 }
-
