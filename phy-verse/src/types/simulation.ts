@@ -14,9 +14,9 @@ export interface Point {
 }
 
 export interface SimResult {
-  hitType: 'direct' | 'splash' | 'miss';
+  hit: boolean;
   errorMeters: number; // x_bomb - x_car at impact
-  damage: number;      // 0..100
+  score: number;       // 0 if miss, 1..100 if hit
 }
 
 export interface SimSnapshot {

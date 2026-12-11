@@ -17,19 +17,11 @@ export function ResultCard({ result, onRetry, onNewMission }: ResultCardProps) {
     }
   }, [result]);
 
-  const toneClass =
-    result.hitType === 'direct'
-      ? 'bg-success/10 border-success/30 text-success'
-      : result.hitType === 'splash'
-        ? 'bg-accent/10 border-accent/30 text-accent'
-        : 'bg-danger/10 border-danger/30 text-danger';
+  const toneClass = result.hit
+    ? 'bg-success/10 border-success/30 text-success'
+    : 'bg-danger/10 border-danger/30 text-danger';
 
-  const title =
-    result.hitType === 'direct'
-      ? 'Tepat Sasaran'
-      : result.hitType === 'splash'
-        ? 'Hampir Tepat'
-        : 'Meleset';
+  const title = result.hit ? 'Kena' : 'Tidak';
 
   const detail =
     Math.abs(result.errorMeters) < 0.1
@@ -43,7 +35,7 @@ export function ResultCard({ result, onRetry, onNewMission }: ResultCardProps) {
       <div>
         <div className="flex items-center justify-between font-semibold">
           <span>{title}</span>
-          <span className="font-mono tabular-nums">{result.damage}%</span>
+          <span className="font-mono tabular-nums">Skor: {result.score}</span>
         </div>
         <p className="text-xs mt-1 opacity-90">{detail}</p>
       </div>
@@ -55,7 +47,7 @@ export function ResultCard({ result, onRetry, onNewMission }: ResultCardProps) {
           className="flex-1 min-h-[40px] bg-surface text-ink border border-border hover:bg-surface-muted font-semibold text-xs rounded-control px-3 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" />
-          <span>Retry</span>
+          <span>Coba Lagi</span>
         </button>
         <button
           type="button"

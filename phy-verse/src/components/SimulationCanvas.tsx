@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { BLAST_RADIUS } from '../lib/physics';
 import type { MissionParams, SimSnapshot } from '../types/simulation';
 
 interface SimulationCanvasProps {
@@ -124,16 +125,15 @@ export function SimulationCanvas({ snapshot, mission }: SimulationCanvasProps) {
       if (snapshot.phase === 'finished' && snapshot.result) {
         const bx = toScreenX(snapshot.xBomb);
         const by = toScreenY(0);
-        const blastPx = Math.max(14, 7 * scaleX);
-        ctx.fillStyle =
-          snapshot.result.hitType === 'miss'
-            ? 'rgba(220, 38, 38, 0.18)'
-            : 'rgba(217, 119, 6, 0.25)';
+        const blastPx = Math.max(14, BLAST_RADIUS * scaleX);
+        ctx.fillStyle = snapshot.result.hit
+          ? 'rgba(217, 119, 6, 0.25)'
+          : 'rgba(220, 38, 38, 0.18)';
         ctx.beginPath();
         ctx.arc(bx, by, blastPx, Math.PI, 0);
         ctx.fill();
 
-        ctx.strokeStyle = snapshot.result.hitType === 'miss' ? '#dc2626' : '#d97706';
+        ctx.strokeStyle = snapshot.result.hit ? '#d97706' : '#dc2626';
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(bx, by, blastPx, Math.PI, 0);

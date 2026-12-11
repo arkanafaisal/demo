@@ -1,5 +1,7 @@
 import type { MissionParams, Point, SimResult, SimSnapshot } from '../types/simulation';
 
+export const BLAST_RADIUS = 7;
+
 export const DEFAULT_MISSION: MissionParams = {
   dx0: 54,
   height: 45,
@@ -124,12 +126,12 @@ export function evaluateSimulation(
   if (clampedT >= tImpact) {
     const errorMeters = xBomb - xCar;
     const absErr = Math.abs(errorMeters);
-    if (absErr <= 2.5) {
-      result = { hitType: 'direct', errorMeters, damage: 100 };
-    } else if (absErr <= 7) {
-      result = { hitType: 'splash', errorMeters, damage: 50 };
+    if (absErr <= BLAST_RADIUS) {
+      const score =
+        absErr <= 0.15 ? 100 : Math.max(1, Math.round(100 * (1 - absErr / BLAST_RADIUS)));
+      result = { hit: true, errorMeters, score };
     } else {
-      result = { hitType: 'miss', errorMeters, damage: 0 };
+      result = { hit: false, errorMeters, score: 0 };
     }
   }
 
