@@ -32,7 +32,7 @@ export function ControlPanel({
             type="button"
             onClick={onNewMission}
             disabled={isRunning}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-hover cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold bg-accent hover:bg-amber-700 text-accent-foreground px-2.5 py-1.5 rounded-control transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Shuffle className="w-3.5 h-3.5" />
             <span>Soal Baru</span>
