@@ -6,7 +6,7 @@ import type { SimSnapshot } from './types/simulation';
 
 export default function App() {
   const mission = DEFAULT_MISSION;
-  const [accelInput, setAccelInput] = useState('4');
+  const [accelInput, setAccelInput] = useState('0');
   const [snapshot, setSnapshot] = useState<SimSnapshot>(() => createInitialSnapshot(mission));
 
   const rafRef = useRef<number | null>(null);
