@@ -15,6 +15,7 @@ export default function App() {
   const trailRef = useRef(snapshot.trail);
   const idleStartRef = useRef<number>(performance.now());
   const snapshotXRef = useRef(0);
+  const panelScrollRef = useRef<HTMLDivElement>(null);
 
   const stopLoop = () => {
     if (rafRef.current !== null) {
@@ -70,6 +71,8 @@ export default function App() {
     trailRef.current = [];
     snapshotXRef.current = 0;
     startIdleLoop(mission, 0);
+    panelScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleNewMission = () => {
@@ -96,7 +99,10 @@ export default function App() {
             </div>
           </div>
 
-          <div className="flex-1 min-h-0 overflow-y-auto md:overflow-visible flex flex-col gap-4 pb-2 md:pb-0">
+          <div
+            ref={panelScrollRef}
+            className="flex-1 min-h-0 overflow-y-auto md:overflow-visible flex flex-col gap-4 pb-2 md:pb-0"
+          >
             <ControlPanel
               mission={mission}
               accel={accel}

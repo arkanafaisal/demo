@@ -17,10 +17,10 @@ export function ResultCard({ result, onRetry }: ResultCardProps) {
   }, [result]);
 
   const toneClass = result.hit
-    ? 'bg-success/10 border-success/30 text-success'
-    : 'bg-danger/10 border-danger/30 text-danger';
+    ? 'bg-success border-success text-white'
+    : 'bg-danger border-danger text-white';
 
-  const title = result.hit ? 'Kena' : 'Tidak';
+  const title = result.hit ? 'Kena' : 'Tidak kena';
 
   const detail =
     Math.abs(result.errorMeters) < 0.1
