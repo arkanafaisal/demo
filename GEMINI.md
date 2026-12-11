@@ -33,3 +33,4 @@ This file contains a growing ruleset that improves over time. At session start, 
 9. [PROCESS] Always verify UI/rendering changes using the Playwright MCP tool (browser_screenshot) before replying to the user because visual bugs (like misaligned layouts or non-scrolling elements) can easily slip through without visual testing.
 10. [PROCESS] Never run build or Playwright browser verification unless explicitly requested by the user because it wastes the user's time (supersedes rule 9).
 11. [PROCESS] Never improvise or modify code beyond what the user explicitly requested; follow the exact scope of each prompt.
+12. [PROCESS] Always auto-stage (`git add <relevant-files>`) only the files relevant to the current request/response once finished—never run `git add .`, and never commit or push.
