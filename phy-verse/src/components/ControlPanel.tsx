@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { ChevronDown, Play, RotateCcw } from 'lucide-react';
-import type { MissionParams, SimPhase, SimResult } from '../types/simulation';
+import type { MissionParams, SimPhase } from '../types/simulation';
 
 interface ControlPanelProps {
   mission: MissionParams;
   accelInput: string;
   onAccelChange: (value: string) => void;
   phase: SimPhase;
-  result: SimResult | null;
   onStart: () => void;
   onReset: () => void;
 }
@@ -17,7 +16,6 @@ export function ControlPanel({
   accelInput,
   onAccelChange,
   phase,
-  result,
   onStart,
   onReset,
 }: ControlPanelProps) {
@@ -115,37 +113,6 @@ export function ControlPanel({
           <span>Reset</span>
         </button>
       </div>
-
-      {/* Impact Result */}
-      {result && (
-        <div
-          className={`rounded-control border px-3.5 py-3 text-sm ${
-            result.hitType === 'direct'
-              ? 'bg-success/10 border-success/30 text-success'
-              : result.hitType === 'splash'
-                ? 'bg-accent/10 border-accent/30 text-accent'
-                : 'bg-danger/10 border-danger/30 text-danger'
-          }`}
-        >
-          <div className="flex items-center justify-between font-semibold">
-            <span>
-              {result.hitType === 'direct'
-                ? 'Tepat Sasaran'
-                : result.hitType === 'splash'
-                  ? 'Hampir Tepat'
-                  : 'Meleset'}
-            </span>
-            <span className="font-mono tabular-nums">{result.damage}%</span>
-          </div>
-          <p className="text-xs mt-1 opacity-90">
-            {Math.abs(result.errorMeters) < 0.1
-              ? 'Bom mendarat tepat di atas mobil.'
-              : `Bom jatuh ${Math.abs(result.errorMeters).toFixed(1)} m di ${
-                  result.errorMeters > 0 ? 'depan' : 'belakang'
-                } mobil.`}
-          </p>
-        </div>
-      )}
 
       {/* Collapsible Formula Helper */}
       <div className="border-t border-border pt-3">

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ControlPanel } from './components/ControlPanel';
+import { ResultCard } from './components/ResultCard';
 import { SimulationCanvas } from './components/SimulationCanvas';
 import { createInitialSnapshot, DEFAULT_MISSION, evaluateIdle, evaluateSimulation } from './lib/physics';
 import type { SimSnapshot } from './types/simulation';
@@ -74,27 +75,29 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh bg-bg text-ink">
-      <div className="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
-        <header className="flex items-baseline justify-between">
+    <div className="h-dvh overflow-hidden lg:h-auto lg:min-h-dvh lg:overflow-visible bg-bg text-ink">
+      <div className="max-w-6xl mx-auto h-full lg:h-auto px-3 sm:px-6 py-3 sm:py-6 flex flex-col gap-3 sm:gap-4">
+        <header className="flex items-baseline justify-between shrink-0">
           <h1 className="text-lg sm:text-xl font-bold tracking-tight text-primary">PhyVerse</h1>
           <span className="text-xs font-mono text-ink-muted">GLBB · Heli Intercept</span>
         </header>
 
-        <main className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-4 items-start">
-          <div className="sticky top-2 z-10 lg:static">
+        <main className="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-[1fr_340px] gap-3 sm:gap-4 lg:items-start">
+          <div className="shrink-0">
             <SimulationCanvas snapshot={snapshot} mission={mission} />
           </div>
 
-          <ControlPanel
-            mission={mission}
-            accelInput={accelInput}
-            onAccelChange={setAccelInput}
-            phase={snapshot.phase}
-            result={snapshot.result}
-            onStart={handleStart}
-            onReset={handleReset}
-          />
+          <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-visible flex flex-col gap-4 pb-2 lg:pb-0">
+            <ControlPanel
+              mission={mission}
+              accelInput={accelInput}
+              onAccelChange={setAccelInput}
+              phase={snapshot.phase}
+              onStart={handleStart}
+              onReset={handleReset}
+            />
+            {snapshot.result && <ResultCard result={snapshot.result} />}
+          </div>
         </main>
       </div>
     </div>
