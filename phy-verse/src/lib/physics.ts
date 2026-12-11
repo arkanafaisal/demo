@@ -1,0 +1,106 @@
+import type { MissionParams, Point, SimResult, SimSnapshot } from '../types/simulation';
+
+export const DEFAULT_MISSION: MissionParams = {
+  dx0: 54,
+  height: 45,
+  v0: 15,
+  tDrop: 3,
+  gravity: 10,
+};
+
+export function getFallTime(height: number, gravity: number): number {
+  return Math.sqrt((2 * height) / gravity);
+}
+
+export function getIdealAcceleration(mission: MissionParams): number {
+  const tFall = getFallTime(mission.height, mission.gravity);
+  return mission.dx0 / (mission.tDrop * (0.5 * mission.tDrop + tFall));
+}
+
+export function createInitialSnapshot(mission: MissionParams): SimSnapshot {
+  return {
+    phase: 'idle',
+    t: 0,
+    xHeli: 0,
+    vHeli: mission.v0,
+    xCar: mission.dx0,
+    xBomb: 0,
+    yBomb: mission.height,
+    cameraX: -12,
+    trail: [],
+    result: null,
+  };
+}
+
+export function evaluateSimulation(
+  t: number,
+  accel: number,
+  mission: MissionParams,
+  prevTrail: Point[]
+): SimSnapshot {
+  const { dx0, height, v0, tDrop, gravity } = mission;
+  const tFall = getFallTime(height, gravity);
+  const tImpact = tDrop + tFall;
+  const clampedT = Math.min(t, tImpact);
+
+  const xCar = dx0 + v0 * clampedT;
+  const xHeli = v0 * clampedT + 0.5 * accel * clampedT * clampedT;
+  const vHeli = v0 + accel * clampedT;
+
+  // Camera tracks heli during Phase 1, locks at drop moment during Phase 2
+  const xDrop = v0 * tDrop + 0.5 * accel * tDrop * tDrop;
+  const lockedCameraX = xDrop - 12;
+
+  if (clampedT <= tDrop) {
+    return {
+      phase: 'chasing',
+      t: clampedT,
+      xHeli,
+      vHeli,
+      xCar,
+      xBomb: xHeli,
+      yBomb: height,
+      cameraX: xHeli - 12,
+      trail: [],
+      result: null,
+    };
+  }
+
+  const tau = clampedT - tDrop;
+  const vDropX = v0 + accel * tDrop;
+  const xBomb = xDrop + vDropX * tau;
+  const yBomb = Math.max(0, height - 0.5 * gravity * tau * tau);
+
+  const trail = [...prevTrail];
+  const last = trail[trail.length - 1];
+  if (!last || Math.hypot(xBomb - last.x, yBomb - last.y) >= 1.5 || clampedT >= tImpact) {
+    trail.push({ x: xBomb, y: yBomb });
+  }
+
+  let result: SimResult | null = null;
+  if (clampedT >= tImpact) {
+    const errorMeters = xBomb - xCar;
+    const absErr = Math.abs(errorMeters);
+    if (absErr <= 2.5) {
+      result = { hitType: 'direct', errorMeters, damage: 100 };
+    } else if (absErr <= 7) {
+      result = { hitType: 'splash', errorMeters, damage: 50 };
+    } else {
+      result = { hitType: 'miss', errorMeters, damage: 0 };
+    }
+  }
+
+  return {
+    phase: clampedT >= tImpact ? 'finished' : 'dropping',
+    t: clampedT,
+    xHeli,
+    vHeli,
+    xCar,
+    xBomb,
+    yBomb,
+    cameraX: lockedCameraX,
+    trail,
+    result,
+  };
+}
+
