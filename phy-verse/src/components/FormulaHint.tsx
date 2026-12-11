@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
+const FORMULAS = [
+  'h = 1/2gt₂²',
+  'x_mobil = Δx₀ + v₀(t₁ + t₂)',
+  'x_heli = v₀t₁ + 1/2at₁², v_heli = v₀ + at₁',
+  'x_bom = x_heli + v_heli t₂',
+  'x_bom = x_mobil',
+];
+
 export function FormulaHint() {
   const [showHint, setShowHint] = useState(false);
 
@@ -18,13 +26,18 @@ export function FormulaHint() {
       </button>
 
       {showHint && (
-        <div className="mt-2.5 space-y-1.5 text-xs text-ink-muted bg-surface-muted rounded-control p-3 font-mono leading-relaxed">
-          <p>1. h = 1/2gt₂²</p>
-          <p>2. x_mobil = Δx₀ + v₀(t₁ + t₂)</p>
-          <p>3. x_heli = v₀t₁ + 1/2at₁², v_heli = v₀ + at₁</p>
-          <p>4. x_bom = x_heli + v_heli t₂</p>
-          <p>5. x_bom = x_mobil</p>
-          <p className="font-sans text-[11px] pt-1 opacity-80">
+        <div className="mt-3 space-y-2.5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+            {FORMULAS.map((formula) => (
+              <div
+                key={formula}
+                className="bg-surface-muted border border-border/60 rounded-control px-3 py-2 text-xs font-mono text-ink"
+              >
+                {formula}
+              </div>
+            ))}
+          </div>
+          <p className="text-[11px] text-ink-muted">
             t₁: waktu kejar (t lepas), t₂: waktu jatuh bom
           </p>
         </div>
