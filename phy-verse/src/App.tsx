@@ -3,11 +3,20 @@ import { ControlPanel } from './components/ControlPanel';
 import { FormulaHint } from './components/FormulaHint';
 import { ResultCard } from './components/ResultCard';
 import { SimulationCanvas } from './components/SimulationCanvas';
-import { createInitialSnapshot, evaluateIdle, evaluateSimulation, generateRandomMission } from './lib/physics';
+import {
+  createInitialSnapshot,
+  evaluateIdle,
+  evaluateSimulation,
+  generateRandomMission,
+  parseMissionFromQuery,
+  syncMissionToQuery,
+} from './lib/physics';
 import type { MissionParams, SimSnapshot } from './types/simulation';
 
 export default function App() {
-  const [mission, setMission] = useState<MissionParams>(() => generateRandomMission());
+  const [mission, setMission] = useState<MissionParams>(
+    () => parseMissionFromQuery(window.location.search) ?? generateRandomMission()
+  );
   const [accel, setAccel] = useState(0);
   const [snapshot, setSnapshot] = useState<SimSnapshot>(() => createInitialSnapshot(mission));
 
@@ -40,6 +49,7 @@ export default function App() {
   };
 
   useEffect(() => {
+    syncMissionToQuery(mission);
     startIdleLoop(mission, 0);
     return stopLoop;
   }, [mission]);

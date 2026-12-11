@@ -49,6 +49,42 @@ export function getIdealAcceleration(mission: MissionParams): number {
   return mission.dx0 / (mission.tDrop * (0.5 * mission.tDrop + tFall));
 }
 
+export function parseMissionFromQuery(search: string): MissionParams | null {
+  const params = new URLSearchParams(search);
+  const keys = ['dx0', 'h', 'v0', 't'] as const;
+  if (keys.some((k) => !params.has(k))) return null;
+
+  const dx0 = Number(params.get('dx0'));
+  const height = Number(params.get('h'));
+  const v0 = Number(params.get('v0'));
+  const tDrop = Number(params.get('t'));
+  const gravity = DEFAULT_MISSION.gravity;
+
+  const values = [dx0, height, v0, tDrop];
+  if (values.some((v) => !Number.isFinite(v) || v <= 0)) return null;
+  if (dx0 > 200 || height > 200 || v0 > 100 || tDrop > 20) return null;
+
+  const mission: MissionParams = { dx0, height, v0, tDrop, gravity };
+  const idealAccel = getIdealAcceleration(mission);
+  if (!Number.isFinite(idealAccel) || idealAccel < 0 || idealAccel > 10) return null;
+
+  // Ensure exact 1-decimal precision (0.1 step)
+  const tenths = idealAccel * 10;
+  if (Math.abs(tenths - Math.round(tenths)) > 1e-6) return null;
+
+  return mission;
+}
+
+export function syncMissionToQuery(mission: MissionParams): void {
+  const url = new URL(window.location.href);
+  url.searchParams.set('dx0', String(mission.dx0));
+  url.searchParams.set('h', String(mission.height));
+  url.searchParams.set('v0', String(mission.v0));
+  url.searchParams.set('t', String(mission.tDrop));
+  url.searchParams.delete('g');
+  window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+}
+
 export function createInitialSnapshot(mission: MissionParams): SimSnapshot {
   return {
     phase: 'idle',
