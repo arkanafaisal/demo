@@ -1,1 +1,1 @@
-window.DEMO_PROJECTS = ['opetcasuals', 'juragantitip', 'phy-verse'];
+window.DEMO_PROJECTS = ['opetcasuals', 'juragantitip', 'phyverse'];
