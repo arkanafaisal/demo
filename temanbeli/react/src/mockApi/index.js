@@ -5,8 +5,9 @@ import { handleUsers } from './handlers/users';
 import { handlePatungan } from './handlers/patungan';
 import { handleCommunity } from './handlers/community';
 import { handleHistory } from './handlers/history';
+import { handleAdmin } from './handlers/admin';
 
-const handlers = [handleAuth, handleUsers, handlePatungan, handleCommunity, handleHistory];
+const handlers = [handleAuth, handleAdmin, handleUsers, handlePatungan, handleCommunity, handleHistory];
 
 export async function baseFetch(rawPath, method = 'GET', body = null) {
   await new Promise((resolve) => setTimeout(resolve, 140));
@@ -23,3 +24,4 @@ export async function baseFetch(rawPath, method = 'GET', body = null) {
 
   return makeRes(null, 200);
 }
+
