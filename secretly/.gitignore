@@ -1,0 +1,14 @@
+**/node_modules
+**/dist/
+
+**/logs/
+
+**/.env
+
+backend/
+compare/
+/package.json
+pm2.config.cjs
+project-context.md
+README.md
+update.md
