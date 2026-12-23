@@ -22,7 +22,7 @@ export default function LandingPage() {
 
   useEffect(() => {
     const checkUserSession = async () => {
-      const currentPath = window.location.pathname;
+      const currentPath = window.location.hash.replace(/^#/, '') || '/';
       const currentSearch = window.location.search;
 
       if (currentSearch || currentPath !== '/') {
