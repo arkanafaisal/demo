@@ -4,6 +4,9 @@ import { getUser, saveUser, clearDemoSession } from '../storage';
 
 export function handleUsers(path, method, body) {
   if (path === 'users/me' && method === 'GET') {
+    if (!localStorage.getItem('accessToken')) {
+      return makeResponse({ error: 'Unauthorized' }, 401);
+    }
     return makeResponse(getUser(), 200);
   }
 

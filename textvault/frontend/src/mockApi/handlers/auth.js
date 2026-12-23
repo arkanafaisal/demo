@@ -28,6 +28,7 @@ export function handleAuth(path, method, body) {
   }
 
   if (path === 'auth/logout' && method === 'POST') {
+    localStorage.removeItem('accessToken');
     return makeResponse({ message: 'Logged out' }, 200);
   }
 
