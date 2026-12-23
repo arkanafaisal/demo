@@ -2,7 +2,7 @@
 import React from 'react';
 
 // Variabel referensi icon utama agar tersentralisasi dan konsisten dengan tab icon (favicon)
-export const SECRETLY_ICON_URL = '/logo.svg';
+export const SECRETLY_ICON_URL = `${import.meta.env.BASE_URL}logo.svg`;
 export const SECRETLY_BRAND_NAME = 'Secretly';
 
 /**
