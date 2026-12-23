@@ -28,7 +28,7 @@ function buildQuestion(index) {
     questionLookup.delete(firstKey);
   }
 
-  return { id, word, options };
+  return { id, vocab: word, choices: options };
 }
 
 export function getPublicQuizQuestions(count = 10) {
