@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
-import { io } from "socket.io-client";
+import { createMockSocket as io } from "../mockApi/mockSocket";
 
 export function useSocket(socketRef, params) {
     const paramsRef = useRef(params);
