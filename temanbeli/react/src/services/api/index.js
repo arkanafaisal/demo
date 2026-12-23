@@ -1,4 +1,4 @@
-import { baseFetch } from "./baseFetch";
+import { baseFetch } from "../../mockApi";
 import { getApiMessage } from "./messageMapper";
 
 /**
