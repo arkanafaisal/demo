@@ -1,8 +1,11 @@
 // src/mockApi/handlers/auth.js
+import { navigate } from '../../utils/api';
 import { generateId, generatePublicId } from '../helpers';
 import { makeResult } from '../response';
 import {
   clearSession,
+  consumeOneTimeToken,
+  createOneTimeToken,
   getCurrentUser,
   getUsers,
   sanitizeUser,
@@ -77,6 +80,51 @@ export function handleAuth(path, method, body) {
     if (!user) return makeResult({ message: 'Unauthorized' }, 401);
     const accessToken = `demo-token-${user.id}`;
     return makeResult({ data: accessToken, accessToken }, 200);
+  }
+
+  if (path.startsWith('/auth/verify-email/') && method === 'POST') {
+    const token = path.split('/auth/verify-email/')[1];
+    const tokenData = consumeOneTimeToken(token, 'verify_email');
+    if (!tokenData) {
+      return makeResult({ message: 'Verification link is invalid or has expired.' }, 400);
+    }
+    saveUsers(
+      getUsers().map((u) =>
+        u.id === tokenData.userId
+          ? { ...u, email: tokenData.email || u.email, emailVerified: true }
+          : u
+      )
+    );
+    return makeResult({ message: 'Email verified successfully.' }, 200);
+  }
+
+  if (path.startsWith('/auth/reset-password/') && method === 'POST') {
+    const token = path.split('/auth/reset-password/')[1];
+    const tokenData = consumeOneTimeToken(token, 'reset_password');
+    if (!tokenData) {
+      return makeResult({ message: 'The reset link is invalid or has expired.' }, 401);
+    }
+    saveUsers(
+      getUsers().map((u) =>
+        u.id === tokenData.userId ? { ...u, password: body.password || u.password } : u
+      )
+    );
+    return makeResult({ message: 'Password has been reset successfully.' }, 200);
+  }
+
+  if (path === '/users/forgot-password' && method === 'POST') {
+    const email = (body.email || '').trim().toLowerCase();
+    const targetUser = getUsers().find((u) => u.email && u.email.toLowerCase() === email);
+    if (!targetUser) {
+      return makeResult({ message: 'Email address not found.' }, 404);
+    }
+    const token = createOneTimeToken({
+      type: 'reset_password',
+      userId: targetUser.id,
+      email: targetUser.email,
+    });
+    setTimeout(() => navigate(`/reset-password/${token}`), 400);
+    return makeResult({ message: 'Password reset link sent.', token }, 200);
   }
 
   return null;

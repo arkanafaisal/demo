@@ -1,7 +1,14 @@
 // src/mockApi/handlers/users.js
+import { navigate } from '../../utils/api';
 import { generatePublicId } from '../helpers';
 import { makeResult } from '../response';
-import { getCurrentUser, getUsers, sanitizeUser, saveUsers } from '../storage';
+import {
+  createOneTimeToken,
+  getCurrentUser,
+  getUsers,
+  sanitizeUser,
+  saveUsers,
+} from '../storage';
 
 export function handleUsers(path, method, body) {
   if (!path.startsWith('/users/me')) return null;
@@ -41,6 +48,21 @@ export function handleUsers(path, method, body) {
     const updated = { ...user, bio: body.bio ?? '' };
     saveUsers(getUsers().map((u) => (u.id === user.id ? updated : u)));
     return makeResult({ data: sanitizeUser(updated), message: 'Bio updated.' }, 200);
+  }
+
+  if (path === '/users/me/email' && method === 'PUT') {
+    const nextEmail = (body.email || '').trim();
+    const users = getUsers();
+    if (users.some((u) => u.id !== user.id && u.email && u.email.toLowerCase() === nextEmail.toLowerCase())) {
+      return makeResult({ message: 'Email is already registered.' }, 409);
+    }
+    const token = createOneTimeToken({
+      type: 'verify_email',
+      userId: user.id,
+      email: nextEmail,
+    });
+    setTimeout(() => navigate(`/verify-email/${token}`), 400);
+    return makeResult({ message: 'Verification link sent.', token }, 200);
   }
 
   if (path === '/users/me/password' && method === 'PUT') {
