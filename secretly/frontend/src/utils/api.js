@@ -2,6 +2,7 @@
 // src/utils/api.js
 // ==========================================
 import { toast } from 'sonner';
+import { mockFetch } from '../mockApi';
 
 const BASE_URL = import.meta.env.DEV 
   ? 'https://nodejs.arkana.studio/api' 
@@ -39,94 +40,19 @@ const parseApiResponse = async (response) => {
 // 1. FETCH TANPA AUTH (Untuk Login/Register & Lupa Sandi)
 // ==========================================
 const fetchWithoutAuth = async (endpoint, options = {}) => {
-  try {
-    const response = await fetch(`${BASE_URL}${endpoint}`, { 
-      ...options, 
-      headers: {
-        'Content-Type': 'application/json',
-        ...options.headers,
-      },
-      // Penting: Walau tanpa auth, kita butuh ini agar browser menyimpan 
-      // cookie refreshToken yang dikirim server setelah login sukses
-      credentials: 'include' 
-    });
-    
-    const result = await parseApiResponse(response);
-
-    if (response.status >= 500) {
-      toast.error("Terjadi masalah pada server. Mohon coba lagi nanti.");
-    } else if (response.status === 429) {
-      toast.error("Terlalu banyak permintaan. Mohon tunggu sebentar.");
-    }
-
-    return { response, result };
-  } catch (error) {
-    console.error("Network Error:", error);
-    toast.error("Koneksi gagal. Pastikan Anda terhubung ke internet dan backend aktif.");
-    return { response: { ok: false, status: 0 }, result: { success: false, message: 'Gagal terhubung ke server.' } };
-  }
+  return mockFetch(endpoint, options);
 };
 
 // ==========================================
 // 2. FETCH DENGAN AUTH (Ada logika 401 & 403)
 // ==========================================
 const fetchWithAuth = async (endpoint, options = {}) => {
-  let token = localStorage.getItem('accessToken');
-  const url = `${BASE_URL}${endpoint}`;
-  
-  const headers = {
-    'Content-Type': 'application/json',
-    ...options.headers,
-  };
-  
-  if (token) headers['accesstoken'] = token;
-
-  try {
-    let response = await fetch(url, { ...options, headers, credentials: 'include' });
-    let result = await parseApiResponse(response);
-
-    // 401: Token expired, coba silent refresh
-    if (response.status === 401) {
-      console.warn("Access Token tidak valid (401). Mencoba silent refresh...");
-      const refreshRes = await fetch(`${BASE_URL}/auth/refresh`, {
-        method: 'POST', 
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include'
-      });
-
-      if (refreshRes.ok) {
-        const refreshResult = await parseApiResponse(refreshRes);
-        if (refreshResult.success && refreshResult.data) {
-          token = refreshResult.data;
-          localStorage.setItem('accessToken', token);
-          
-          headers['accesstoken'] = token;
-          response = await fetch(url, { ...options, headers, credentials: 'include' });
-          result = await parseApiResponse(response);
-          return { response, result };
-        }
-      }
-      response = { ...response, status: 403 }; 
-    }
-
-    // 403: Refresh token expired / Session habis total
-    if (response.status === 403) {
-      console.error("Refresh Token tidak valid (403). Force Logout.");
-      localStorage.removeItem('accessToken');
-      navigate('/');
-      return { response, result };
-    }
-
-    if (response.status >= 500) toast.error("Terjadi masalah pada server. Mohon coba lagi nanti.");
-    if (response.status === 429) toast.error("Terlalu banyak permintaan. Mohon tunggu sebentar.");
-
-    return { response, result };
-
-  } catch (error) {
-    console.error("Network Error:", error);
-    toast.error("Koneksi gagal. Pastikan Anda terhubung ke internet dan backend aktif.");
-    return { response: { ok: false, status: 0 }, result: { success: false, message: 'Gagal terhubung ke server.' } };
+  const { response, result } = await mockFetch(endpoint, options);
+  if (response.status === 403) {
+    localStorage.removeItem('accessToken');
+    navigate('/');
   }
+  return { response, result };
 };
 
 // ==========================================
