@@ -1,0 +1,251 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* --- BACKGROUND TOKENS --- */
+  --color-bg-base: var(--bg-base);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-inverted: var(--bg-inverted);
+  --color-bg-glass: var(--bg-glass);
+
+  /* --- TEXT TOKENS --- */
+  --color-text-heading: var(--text-heading);
+  --color-text-base: var(--text-base);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverted: var(--text-inverted);
+
+  /* --- BORDER TOKENS --- */
+  --color-border-base: var(--border-base);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-hover: var(--border-hover);
+  --color-border-success-subtle: var(--border-success-subtle);
+  --color-border-warning-subtle: var(--border-warning-subtle);
+
+  /* --- PRIMARY (BRAND) TOKENS --- */
+  --color-primary-base: var(--primary-base);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-text: var(--primary-text);
+  --color-primary-ring: var(--primary-ring);
+
+  /* --- SEMANTIC TOKENS --- */
+  /* Success / Verified */
+  --color-success-base: var(--success-base);
+  --color-success-soft: var(--success-soft);
+  --color-success-text: var(--success-text);
+
+  /* Warning / Pending */
+  --color-warning-base: var(--warning-base);
+  --color-warning-hover: var(--warning-hover);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-text: var(--warning-text);
+
+  /* Danger / Error */
+  --color-danger-base: var(--danger-base);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-text: var(--danger-text);
+
+  /* --- CUSTOM SIZES --- */
+  --text-tiny: 10px;
+  --text-mini: 11px;
+
+  /* --- ANIMATIONS --- */
+  --animate-slide-up: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-down: slide-down 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in: fade-in 0.3s ease-out forwards;
+  --animate-fade-out: fade-out 0.2s ease-in forwards;
+}
+
+@keyframes slide-up {
+  0% { transform: translateY(100%); }
+  100% { transform: translateY(0); }
+}
+@keyframes slide-down {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes fade-out {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@layer base {
+  :root {
+    /* Backgrounds */
+    --bg-base: var(--color-slate-50);
+    --bg-surface: #ffffff;
+    --bg-subtle: var(--color-slate-100);
+    --bg-inverted: var(--color-slate-900);
+    --bg-glass: rgba(255, 255, 255, 0.85);
+
+    /* Text */
+    --text-heading: var(--color-slate-900);
+    --text-base: var(--color-slate-800);
+    --text-muted: var(--color-slate-500);
+    --text-inverted: #ffffff;
+
+    /* Borders */
+    --border-base: var(--color-slate-200);
+    --border-subtle: var(--color-slate-100);
+    --border-hover: var(--color-slate-300);
+    --border-success-subtle: var(--color-emerald-200);
+    --border-warning-subtle: var(--color-amber-200);
+
+    /* Primary (Blue) */
+    --primary-base: var(--color-blue-600);
+    --primary-hover: var(--color-blue-700);
+    --primary-soft: var(--color-blue-100);
+    --primary-text: var(--color-blue-600);
+    --primary-ring: var(--color-blue-500);
+
+    /* Success (Emerald) */
+    --success-base: var(--color-emerald-600);
+    --success-soft: var(--color-emerald-100);
+    --success-text: var(--color-emerald-600);
+
+    /* Warning (Amber) */
+    --warning-base: var(--color-amber-500);
+    --warning-hover: var(--color-amber-600);
+    --warning-soft: var(--color-amber-100);
+    --warning-text: var(--color-amber-600);
+
+    /* Danger (Rose) */
+    --danger-base: var(--color-rose-500);
+    --danger-hover: var(--color-rose-600);
+    --danger-soft: var(--color-rose-50);
+    --danger-text: var(--color-rose-600);
+  }
+
+  .dark {
+    /* Backgrounds */
+    --bg-base: var(--color-slate-900);
+    --bg-surface: var(--color-slate-800);
+    --bg-subtle: rgba(30, 41, 59, 0.5);
+    --bg-inverted: var(--color-slate-50);
+    --bg-glass: rgba(15, 23, 42, 0.85);
+
+    /* Text */
+    --text-heading: #ffffff;
+    --text-base: var(--color-slate-100);
+    --text-muted: var(--color-slate-400);
+    --text-inverted: #ffffff;
+
+    /* Borders */
+    --border-base: var(--color-slate-700);
+    --border-subtle: var(--color-slate-800);
+    --border-hover: var(--color-slate-600);
+    --border-success-subtle: rgba(6, 78, 59, 0.5);
+    /* emerald-900/50 */
+    --border-warning-subtle: rgba(120, 53, 15, 0.5);
+    /* amber-900/50 */
+
+    /* Primary (Blue) */
+    --primary-base: var(--color-blue-600);
+    --primary-hover: var(--color-blue-500);
+    --primary-soft: rgba(23, 37, 84, 0.8);
+    /* blue-950/80 */
+    --primary-text: var(--color-blue-400);
+    --primary-ring: var(--color-blue-500);
+
+    /* Success (Emerald) */
+    --success-base: var(--color-emerald-600);
+    --success-soft: rgba(2, 44, 34, 0.6);
+    /* emerald-950/60 */
+    --success-text: var(--color-emerald-400);
+
+    /* Warning (Amber) */
+    --warning-base: var(--color-amber-500);
+    --warning-hover: var(--color-amber-600);
+    --warning-soft: rgba(69, 26, 3, 0.6);
+    /* amber-950/60 */
+    --warning-text: var(--color-amber-400);
+
+    /* Danger (Rose) */
+    --danger-base: var(--color-rose-500);
+    --danger-hover: var(--color-rose-600);
+    --danger-soft: rgba(76, 5, 25, 0.4);
+    /* rose-950/40 */
+    --danger-text: var(--color-rose-400);
+  }
+}
+
+@layer utilities {
+  .bg-primary-gradient {
+    background-image: linear-gradient(to bottom right, var(--primary-base), var(--color-indigo-700));
+  }
+
+  .shadow-primary-glow {
+    box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.25);
+  }
+}
+
+/* Base Styles & Custom Utility Classes from Vanilla */
+html {
+  scroll-padding-top: 5rem;
+}
+
+@utility min-h-screen-dvh {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@utility h-screen-dvh {
+  height: 100vh;
+  height: 100dvh;
+}
+
+#main-header {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hide scrollbar globally for clean mobile emulation on desktop */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Fix date/time picker icon contrast in Dark Mode */
+.dark input[type="date"]::-webkit-calendar-picker-indicator,
+.dark input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+.dark input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+/* --- SONNER TOAST OVERRIDES --- */
+[data-sonner-toaster] {
+  right: 0px !important;
+}
+
+[data-sonner-toast] {
+  right: 0px !important;
+}
+
+@media (max-width: 600px) {
+  [data-sonner-toaster] {
+    left: auto !important;
+    right: 0px !important;
+    width: 100% !important;
+    pointer-events: none !important;
+  }
+  [data-sonner-toast] {
+    left: auto !important;
+    right: 0px !important;
+    width: max-content !important;
+    max-width: 90vw !important;
+    margin-right: 0px !important;
+    pointer-events: auto !important;
+  }
+}
+
+[data-sonner-toast] [data-icon] {
+  display: none !important;
+}

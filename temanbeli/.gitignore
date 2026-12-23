@@ -1,0 +1,22 @@
+node_modules
+dist
+
+
+.env
+
+
+note.md
+
+# AI Assistant folders
+.agents
+.claude
+.cursor
+.devin
+
+
+backend/
+vanilla/
+flow.md
+GEMINI.md
+/package.json
+temanbeli.conf
