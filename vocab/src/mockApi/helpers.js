@@ -33,3 +33,4 @@ export function checkQuizAnswer(questionId, selectedAnswer) {
     correctAnswer: item.answer,
   };
 }
+

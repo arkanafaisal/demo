@@ -19,3 +19,4 @@ export async function fetchData(endpoint, method = 'GET', body = null) {
 
   return { success: true, message: 'OK' };
 }
+

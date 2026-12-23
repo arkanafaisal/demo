@@ -70,3 +70,4 @@ export function handleAuth(path, method, body) {
 
   return null;
 }
+
