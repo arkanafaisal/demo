@@ -33,3 +33,4 @@ export function handleHistory(path, method) {
 
   return null;
 }
+

@@ -55,3 +55,4 @@ export const sanitizeUser = (user) => {
 };
 
 export const clearSession = () => localStorage.removeItem(KEYS.SESSION);
+

@@ -13,3 +13,4 @@ export function makeRes(payload = null, code = 200, message = null, r = null) {
     r,
   };
 }
+
