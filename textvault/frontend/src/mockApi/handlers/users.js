@@ -1,6 +1,8 @@
 // src/mockApi/handlers/users.js
+import { navigate } from '../../utils/navigation';
 import { makeResponse } from '../response';
 import {
+  createOneTimeToken,
   deleteUserCascade,
   getCurrentUser,
   getUsers,
@@ -41,9 +43,13 @@ export function handleUsers(path, method, body) {
     );
     if (taken) return makeResponse({ error: 'Email is already registered.' }, 409);
 
-    const updated = { ...user, email: nextEmail };
-    saveUsers(users.map((u) => (u.id === user.id ? updated : u)));
-    return makeResponse(sanitizeUser(updated), 200);
+    const token = createOneTimeToken({
+      type: 'verify_email',
+      userId: user.id,
+      email: nextEmail,
+    });
+    setTimeout(() => navigate(`/auth/verify-email/${token}`), 400);
+    return makeResponse({ message: 'Verification link sent.', token }, 200);
   }
 
   if (path === 'users/me/password' && method === 'PATCH') {
