@@ -29,17 +29,22 @@ export default function App() {
     }
   }, [isDarkMode]);
 
+  const getHashPath = () => {
+    const hash = window.location.hash.replace(/^#/, '');
+    return hash || '/';
+  };
+
   const toggleTheme = () => setIsDarkMode(prev => !prev);
-  const [currentPath, setCurrentPath] = useState(window.location.pathname);
+  const [currentPath, setCurrentPath] = useState(getHashPath);
 
   useEffect(() => {
     const handleLocationChange = () => {
-      setCurrentPath(window.location.pathname);
+      setCurrentPath(getHashPath());
     };
 
-    window.addEventListener('popstate', handleLocationChange);
+    window.addEventListener('hashchange', handleLocationChange);
     return () => {
-      window.removeEventListener('popstate', handleLocationChange);
+      window.removeEventListener('hashchange', handleLocationChange);
     };
   }, []);
 

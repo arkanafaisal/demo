@@ -9,7 +9,8 @@ export function usePublicPage() {
   const { t } = useTranslation();
 
   const [formData, setFormData] = useState(() => {
-    const parts = typeof window !== 'undefined' ? window.location.pathname.split('/') : [];
+    const hashPath = typeof window !== 'undefined' ? window.location.hash.replace(/^#/, '') : '';
+    const parts = hashPath.split('/');
     return {
       username: parts[2] ? decodeURIComponent(parts[2]) : '',
       publicKey: parts[3] ? decodeURIComponent(parts[3]) : ''
@@ -103,7 +104,7 @@ export function usePublicPage() {
         setHasNextPage(hasNext);
         
         const newPath = `/public/${encodeURIComponent(cleanUsername)}/${encodeURIComponent(cleanPublicKey)}`;
-        window.history.replaceState({}, '', newPath);
+        window.history.replaceState({}, '', `#${newPath}`);
       } else {
         toast.error(result.message); 
         setData([]);
