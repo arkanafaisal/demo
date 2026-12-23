@@ -6,10 +6,10 @@ export const appData = {
   },
   header: {
     navLinks: [
-      { label: "Beranda", path: "/" },
-      { label: "Patungan", path: "/patungan" },
-      { label: "Rekomendasi", path: "/rekomendasi" },
-      { label: "Profil", path: "/profil" }
+      { label: "Beranda", path: "#/" },
+      { label: "Patungan", path: "#/patungan" },
+      { label: "Rekomendasi", path: "#/rekomendasi" },
+      { label: "Profil", path: "#/profil" }
     ],
     auth: {
       loginButton: "Masuk",
