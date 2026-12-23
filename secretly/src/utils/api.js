@@ -10,9 +10,8 @@ const BASE_URL = import.meta.env.DEV
 
 // Fungsi helper navigasi (tanpa reload)
 export const navigate = (path) => {
-  window.history.pushState({}, '', path);
-  const navEvent = new PopStateEvent('popstate');
-  window.dispatchEvent(navEvent);
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  window.location.hash = `#${normalized}`;
 };
 
 // Helper parser untuk mendukung res.sendStatus (teks HTTP status) dan JSON objek message

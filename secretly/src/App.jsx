@@ -6,16 +6,21 @@ import VerifyEmail from './components/auth/VerifyEmail';
 import ResetPassword from './components/auth/ResetPassword';
 
 export default function App() {
-  const [currentPath, setCurrentPath] = useState(window.location.pathname);
+  const getHashPath = () => {
+    const hash = window.location.hash.replace(/^#/, '');
+    return hash || '/';
+  };
+
+  const [currentPath, setCurrentPath] = useState(getHashPath);
 
   useEffect(() => {
     const handleLocationChange = () => {
-      setCurrentPath(window.location.pathname);
+      setCurrentPath(getHashPath());
     };
 
-    window.addEventListener('popstate', handleLocationChange);
+    window.addEventListener('hashchange', handleLocationChange);
     return () => {
-      window.removeEventListener('popstate', handleLocationChange);
+      window.removeEventListener('hashchange', handleLocationChange);
     };
   }, []);
 
