@@ -19,6 +19,7 @@ function buildQuestion(index) {
   }
 
   const options = [answer, ...distractors].sort(() => Math.random() - 0.5);
+  const answerIndex = options.indexOf(answer);
   const id = `q-${index}-${Date.now()}`;
   questionLookup.set(id, answer);
 
@@ -28,7 +29,7 @@ function buildQuestion(index) {
     questionLookup.delete(firstKey);
   }
 
-  return { id, vocab: word, choices: options };
+  return { id, vocab: word, choices: options, answerIndex };
 }
 
 export function getPublicQuizQuestions(count = 10) {

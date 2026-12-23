@@ -88,7 +88,9 @@ export async function ensureGuestQuizCached(fetchBatchFn) {
   const hasValidCache =
     Array.isArray(state.questions) &&
     state.questions.length > 0 &&
-    state.questions.every((q) => q && Array.isArray(q.choices) && q.vocab);
+    state.questions.every(
+      (q) => q && Array.isArray(q.choices) && q.vocab && typeof q.answerIndex === 'number'
+    );
 
   if (!hasValidCache || state.currentIndex >= state.questions.length) {
     const res = await fetchBatchFn();
