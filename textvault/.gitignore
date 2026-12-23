@@ -22,7 +22,6 @@ docker-compose.yml
 Dockerfile
 git-command.md
 note.md
-package.json
 pm2.config.js
 project-context.json
 README.md
