@@ -1,4 +1,4 @@
-import { fetcher } from "./fetcher";
+import { fetcher } from "../mockApi";
 import apiMessages from "../helpers/apiMessages";
 
 const api = {

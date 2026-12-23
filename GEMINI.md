@@ -34,3 +34,4 @@ This file contains a growing ruleset that improves over time. At session start, 
 10. [PROCESS] Never run build or Playwright browser verification unless explicitly requested by the user because it wastes the user's time (supersedes rule 9).
 11. [PROCESS] Never improvise or modify code beyond what the user explicitly requested; follow the exact scope of each prompt.
 12. [PROCESS] Always auto-stage (`git add <relevant-files>`) only the files relevant to the current request/response once finished—never run `git add .`, and never commit or push.
+13. [PROCESS] Always keep diffs in existing codebase files minimal (e.g., redirect a single import line to a new mock/module file rather than rewriting the original file) so the original code stays clean and easy to review.
