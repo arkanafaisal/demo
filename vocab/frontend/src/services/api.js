@@ -1,5 +1,5 @@
 
-import { fetchData } from './fetchData.js';
+import { fetchData } from '../mockApi/index.js';
 
 export const api = {
   login: (credential, password) => fetchData('/auth/login', 'POST', { [credential.includes('@') ? 'email' : 'username']: credential, password }),
