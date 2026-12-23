@@ -75,7 +75,7 @@ export function evaluateGuestAnswer(choice) {
 
 export function getGuestQuestionFormatted(state) {
   const q = state.questions[state.currentIndex];
-  if (!q) return null;
+  if (!q || !Array.isArray(q.choices)) return null;
   return {
     index: state.currentIndex,
     vocab: q.vocab,
@@ -85,13 +85,18 @@ export function getGuestQuestionFormatted(state) {
 
 export async function ensureGuestQuizCached(fetchBatchFn) {
   const state = getGuestState();
-  if (!state.questions || state.questions.length === 0 || state.currentIndex >= state.questions.length) {
+  const hasValidCache =
+    Array.isArray(state.questions) &&
+    state.questions.length > 0 &&
+    state.questions.every((q) => q && Array.isArray(q.choices) && q.vocab);
+
+  if (!hasValidCache || state.currentIndex >= state.questions.length) {
     const res = await fetchBatchFn();
     if (res.success && Array.isArray(res.data) && res.data.length > 0) {
       state.questions = res.data;
       state.currentIndex = 0;
       saveGuestState(state);
-    } else if (state.questions && state.questions.length > 0 && state.currentIndex >= state.questions.length) {
+    } else if (hasValidCache && state.currentIndex >= state.questions.length) {
       state.currentIndex = 0;
       saveGuestState(state);
     }
