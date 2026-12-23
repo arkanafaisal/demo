@@ -173,7 +173,8 @@ export function useProfile({ isOpen, onClose, user, onUpdateUser }) {
       if (result.success) {
         toast.success(result.message);
         // Paksa refresh ke halaman utama untuk membersihkan semua state/cookies
-        window.location.href = '/'; 
+        window.location.hash = '#/';
+        window.location.reload(); 
       } else {
         toast.error(result.message);
       }

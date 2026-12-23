@@ -10,7 +10,7 @@ export default function Navbar({ isDarkMode, toggleTheme }) {
   return (
     <header className="w-full sticky top-0 z-40 bg-[var(--background)]/80 backdrop-blur-md border-b border-[var(--border)] shadow-sm">
       <div className="max-w-6xl mx-auto px-4 md:px-8 py-3.5 md:py-4 flex justify-between items-center">
-        <a href="/" className="flex items-center gap-1.5 md:gap-2 font-bold text-lg md:text-xl tracking-tight cursor-pointer hover:opacity-80 transition-opacity">
+        <a href="#/" className="flex items-center gap-1.5 md:gap-2 font-bold text-lg md:text-xl tracking-tight cursor-pointer hover:opacity-80 transition-opacity">
           <Zap className="w-5 h-5 md:w-6 md:h-6 text-[var(--primary)]" />
           <span>TextVault</span>
         </a>
