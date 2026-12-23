@@ -4,10 +4,11 @@ import { getUser, saveUser, clearDemoSession } from '../storage';
 
 export function handleUsers(path, method, body) {
   if (path === 'users/me' && method === 'GET') {
-    if (!localStorage.getItem('accessToken')) {
+    const user = getUser();
+    if (!localStorage.getItem('accessToken') || !user) {
       return makeResponse({ error: 'Unauthorized' }, 401);
     }
-    return makeResponse(getUser(), 200);
+    return makeResponse(user, 200);
   }
 
   if (path === 'users/me/username' && method === 'PATCH') {

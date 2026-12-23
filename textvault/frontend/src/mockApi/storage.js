@@ -1,5 +1,4 @@
 // src/mockApi/storage.js
-import { DEFAULT_USER, DEFAULT_RECORDS } from './data';
 
 export const STORAGE_KEY_USER = 'tv_demo_user';
 export const STORAGE_KEY_RECORDS = 'tv_demo_records';
@@ -22,10 +21,7 @@ function writeJSON(key, value) {
 }
 
 export function getUser() {
-  const existing = readJSON(STORAGE_KEY_USER, null);
-  if (existing) return existing;
-  writeJSON(STORAGE_KEY_USER, DEFAULT_USER);
-  return { ...DEFAULT_USER };
+  return readJSON(STORAGE_KEY_USER, null);
 }
 
 export function saveUser(user) {
@@ -34,10 +30,8 @@ export function saveUser(user) {
 }
 
 export function getRecords() {
-  const existing = readJSON(STORAGE_KEY_RECORDS, null);
-  if (Array.isArray(existing)) return existing;
-  writeJSON(STORAGE_KEY_RECORDS, DEFAULT_RECORDS);
-  return [...DEFAULT_RECORDS];
+  const existing = readJSON(STORAGE_KEY_RECORDS, []);
+  return Array.isArray(existing) ? existing : [];
 }
 
 export function saveRecords(records) {
@@ -50,4 +44,3 @@ export function clearDemoSession() {
   localStorage.removeItem(STORAGE_KEY_RECORDS);
   localStorage.removeItem('accessToken');
 }
-

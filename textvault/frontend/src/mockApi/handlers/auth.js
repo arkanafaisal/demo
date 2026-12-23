@@ -1,27 +1,33 @@
 // src/mockApi/handlers/auth.js
-import { DEFAULT_USER } from '../data';
 import { nowLocalISO } from '../helpers';
 import { makeResponse } from '../response';
 import { getUser, saveUser } from '../storage';
 
 export function handleAuth(path, method, body) {
   if (path === 'auth/login' && method === 'POST') {
-    const user = getUser();
-    if (body.identifier) {
-      const name = body.identifier.split('@')[0];
-      saveUser({ ...user, username: name, displayName: name });
-    }
-    return makeResponse({ accessToken: 'demo-access-token-' + Date.now() }, 200);
+    const existing = getUser();
+    const name = (body.identifier || existing?.username || 'user').split('@')[0].trim();
+    const user = saveUser({
+      id: existing?.id || 'usr-' + Date.now(),
+      username: name,
+      displayName: name,
+      email: existing?.email || (body.identifier?.includes('@') ? body.identifier.trim() : null),
+      publicKey: existing?.publicKey || '',
+      emailVerified: existing?.emailVerified ?? true,
+      createdAt: existing?.createdAt || nowLocalISO(),
+    });
+    return makeResponse({ accessToken: 'demo-access-token-' + Date.now(), user }, 200);
   }
 
   if (path === 'auth/register' && method === 'POST') {
-    const username = (body.username || 'demo-user').trim();
+    const username = (body.username || 'user').trim();
     const user = saveUser({
-      ...DEFAULT_USER,
       id: 'usr-' + Date.now(),
       username,
       displayName: username,
       email: null,
+      publicKey: '',
+      emailVerified: true,
       createdAt: nowLocalISO(),
     });
     return makeResponse({ accessToken: 'demo-access-token-' + Date.now(), user }, 201);
@@ -38,7 +44,7 @@ export function handleAuth(path, method, body) {
 
   if (path.startsWith('auth/verify-email/') && method === 'POST') {
     const user = getUser();
-    saveUser({ ...user, emailVerified: true });
+    if (user) saveUser({ ...user, emailVerified: true });
     return makeResponse({ message: 'Email verified' }, 200);
   }
 
@@ -52,4 +58,3 @@ export function handleAuth(path, method, body) {
 
   return null;
 }
-

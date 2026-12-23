@@ -1,5 +1,4 @@
 // src/mockApi/handlers/records.js
-import { DEFAULT_RECORDS } from '../data';
 import { filterAndSortRecords, nowLocalISO, paginate } from '../helpers';
 import { makeResponse } from '../response';
 import { getRecords, saveRecords } from '../storage';
@@ -42,7 +41,7 @@ export function handleRecords(path, method, body, params) {
       saveRecords(records);
       return makeResponse(records[idx], 200);
     }
-    return makeResponse({ id, visibility: body.visibility || 'private', updatedAt: nowLocalISO() }, 200);
+    return makeResponse({ error: 'Record not found' }, 404);
   }
 
   const dataIdMatch = path.match(/^data\/([^/]+)$/);
@@ -52,7 +51,9 @@ export function handleRecords(path, method, body, params) {
     const idx = records.findIndex((r) => r.id === id);
 
     if (method === 'GET') {
-      return makeResponse(idx !== -1 ? records[idx] : records[0] || DEFAULT_RECORDS[0], 200);
+      return idx !== -1
+        ? makeResponse(records[idx], 200)
+        : makeResponse({ error: 'Record not found' }, 404);
     }
 
     if (method === 'PUT') {
@@ -65,7 +66,7 @@ export function handleRecords(path, method, body, params) {
         saveRecords(records);
         return makeResponse(next, 200);
       }
-      return makeResponse({ id, ...body, updatedAt: nowLocalISO() }, 200);
+      return makeResponse({ error: 'Record not found' }, 404);
     }
 
     if (method === 'DELETE') {
@@ -76,4 +77,3 @@ export function handleRecords(path, method, body, params) {
 
   return null;
 }
-
