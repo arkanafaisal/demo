@@ -1,13 +1,24 @@
 // src/mockApi/handlers/records.js
 import { filterAndSortRecords, nowLocalISO, paginate } from '../helpers';
 import { makeResponse } from '../response';
-import { getRecords, saveRecords } from '../storage';
+import { getCurrentUser, getRecords, saveRecords } from '../storage';
 
 const DASHBOARD_PAGE_SIZE = 30;
 
 export function handleRecords(path, method, body, params) {
+  const isDataRoute =
+    path === 'data/me' ||
+    path === 'data' ||
+    /^data\/[^/]+(\/status)?$/.test(path);
+
+  if (!isDataRoute) return null;
+
+  const user = getCurrentUser();
+  if (!user) return makeResponse({ error: 'Unauthorized' }, 401);
+
   if (path === 'data/me' && method === 'GET') {
-    const filtered = filterAndSortRecords(getRecords(), params);
+    const ownRecords = getRecords().filter((r) => r.userId === user.id);
+    const filtered = filterAndSortRecords(ownRecords, params);
     return makeResponse(paginate(filtered, params.get('page'), DASHBOARD_PAGE_SIZE), 200);
   }
 
@@ -15,7 +26,8 @@ export function handleRecords(path, method, body, params) {
     const records = getRecords();
     const timestamp = nowLocalISO();
     const newRecord = {
-      id: 'rec-' + Date.now(),
+      id: 'rec-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      userId: user.id,
       title: (body.title || 'Untitled Note').trim(),
       content: body.content || '',
       tags: Array.isArray(body.tags) ? body.tags : [],
@@ -32,16 +44,16 @@ export function handleRecords(path, method, body, params) {
     const id = decodeURIComponent(statusMatch[1]);
     const records = getRecords();
     const idx = records.findIndex((r) => r.id === id);
-    if (idx !== -1) {
-      records[idx] = {
-        ...records[idx],
-        visibility: body.visibility || records[idx].visibility,
-        updatedAt: nowLocalISO(),
-      };
-      saveRecords(records);
-      return makeResponse(records[idx], 200);
-    }
-    return makeResponse({ error: 'Record not found' }, 404);
+    if (idx === -1) return makeResponse({ error: 'Record not found' }, 404);
+    if (records[idx].userId !== user.id) return makeResponse({ error: 'Forbidden' }, 403);
+
+    records[idx] = {
+      ...records[idx],
+      visibility: body.visibility || records[idx].visibility,
+      updatedAt: nowLocalISO(),
+    };
+    saveRecords(records);
+    return makeResponse(records[idx], 200);
   }
 
   const dataIdMatch = path.match(/^data\/([^/]+)$/);
@@ -50,23 +62,21 @@ export function handleRecords(path, method, body, params) {
     const records = getRecords();
     const idx = records.findIndex((r) => r.id === id);
 
+    if (idx === -1) return makeResponse({ error: 'Record not found' }, 404);
+    if (records[idx].userId !== user.id) return makeResponse({ error: 'Forbidden' }, 403);
+
     if (method === 'GET') {
-      return idx !== -1
-        ? makeResponse(records[idx], 200)
-        : makeResponse({ error: 'Record not found' }, 404);
+      return makeResponse(records[idx], 200);
     }
 
     if (method === 'PUT') {
-      if (idx !== -1) {
-        const next = { ...records[idx], updatedAt: nowLocalISO() };
-        if (body.title !== undefined) next.title = body.title;
-        if (body.content !== undefined) next.content = body.content;
-        if (body.tags !== undefined) next.tags = Array.isArray(body.tags) ? body.tags : [];
-        records[idx] = next;
-        saveRecords(records);
-        return makeResponse(next, 200);
-      }
-      return makeResponse({ error: 'Record not found' }, 404);
+      const next = { ...records[idx], updatedAt: nowLocalISO() };
+      if (body.title !== undefined) next.title = body.title;
+      if (body.content !== undefined) next.content = body.content;
+      if (body.tags !== undefined) next.tags = Array.isArray(body.tags) ? body.tags : [];
+      records[idx] = next;
+      saveRecords(records);
+      return makeResponse(next, 200);
     }
 
     if (method === 'DELETE') {

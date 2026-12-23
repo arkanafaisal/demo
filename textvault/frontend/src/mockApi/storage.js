@@ -1,7 +1,8 @@
 // src/mockApi/storage.js
 
-export const STORAGE_KEY_USER = 'tv_demo_user';
+export const STORAGE_KEY_USERS = 'tv_demo_users';
 export const STORAGE_KEY_RECORDS = 'tv_demo_records';
+export const STORAGE_KEY_SESSION = 'tv_demo_session_user_id';
 
 function readJSON(key, fallback) {
   try {
@@ -20,13 +21,39 @@ function writeJSON(key, value) {
   }
 }
 
-export function getUser() {
-  return readJSON(STORAGE_KEY_USER, null);
+export function getUsers() {
+  const existing = readJSON(STORAGE_KEY_USERS, []);
+  return Array.isArray(existing) ? existing : [];
 }
 
-export function saveUser(user) {
-  writeJSON(STORAGE_KEY_USER, user);
-  return user;
+export function saveUsers(users) {
+  writeJSON(STORAGE_KEY_USERS, users);
+  return users;
+}
+
+export function getSessionUserId() {
+  return localStorage.getItem(STORAGE_KEY_SESSION);
+}
+
+export function setSessionUserId(userId) {
+  if (userId) {
+    localStorage.setItem(STORAGE_KEY_SESSION, userId);
+  } else {
+    localStorage.removeItem(STORAGE_KEY_SESSION);
+  }
+}
+
+export function getCurrentUser() {
+  const token = localStorage.getItem('accessToken');
+  const sessionId = getSessionUserId();
+  if (!token || !sessionId) return null;
+  return getUsers().find((u) => u.id === sessionId) || null;
+}
+
+export function sanitizeUser(user) {
+  if (!user) return null;
+  const { password: _password, ...safe } = user;
+  return safe;
 }
 
 export function getRecords() {
@@ -39,8 +66,13 @@ export function saveRecords(records) {
   return records;
 }
 
-export function clearDemoSession() {
-  localStorage.removeItem(STORAGE_KEY_USER);
-  localStorage.removeItem(STORAGE_KEY_RECORDS);
+export function clearSession() {
+  localStorage.removeItem(STORAGE_KEY_SESSION);
   localStorage.removeItem('accessToken');
+}
+
+export function deleteUserCascade(userId) {
+  saveUsers(getUsers().filter((u) => u.id !== userId));
+  saveRecords(getRecords().filter((r) => r.userId !== userId));
+  clearSession();
 }
