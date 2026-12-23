@@ -1,205 +1,805 @@
 // src/mockApi/vocabPool.js
-// 200 curated English vocabulary entries for logged-in mock socket & guest quiz mode.
+// 200 entries sampled from vocab-scraper/data/07-final.json ([vocab, meaning]).
 
 export const VOCAB_POOL = [
-  ['Aberration', 'A departure from what is normal'],
-  ['Abstain', 'To restrain oneself from doing something'],
-  ['Acumen', 'Ability to make good judgments quickly'],
-  ['Adept', 'Very skilled or proficient at something'],
-  ['Admonish', 'To warn or reprimand firmly'],
-  ['Adversity', 'Difficulties or misfortune'],
-  ['Aesthetic', 'Concerned with beauty or art'],
-  ['Affable', 'Friendly and easy to talk to'],
-  ['Alacrity', 'Brisk and cheerful readiness'],
-  ['Alleviate', 'To make suffering or a problem less severe'],
-  ['Altruistic', 'Selflessly concerned for others'],
-  ['Ambiguous', 'Open to more than one interpretation'],
-  ['Ambivalent', 'Having mixed feelings about something'],
-  ['Ameliorate', 'To make something bad better'],
-  ['Amiable', 'Having a friendly and pleasant manner'],
-  ['Anachronism', 'Something belonging to a different era'],
-  ['Analogous', 'Comparable in certain respects'],
-  ['Animosity', 'Strong hostility or resentment'],
-  ['Anomaly', 'Something that deviates from the standard'],
-  ['Apathy', 'Lack of interest or enthusiasm'],
-  ['Appease', 'To pacify by giving in to demands'],
-  ['Arduous', 'Requiring strenuous effort'],
-  ['Articulate', 'Able to express ideas clearly'],
-  ['Ascertain', 'To find out for certain'],
-  ['Assiduous', 'Showing great care and perseverance'],
-  ['Astute', 'Having sharp judgment and insight'],
-  ['Audacious', 'Willing to take bold risks'],
-  ['Augment', 'To increase by adding to something'],
-  ['Austere', 'Severe or strict in manner'],
-  ['Autonomous', 'Acting independently and freely'],
-  ['Avarice', 'Extreme greed for wealth'],
-  ['Banal', 'So lacking in originality as to be boring'],
-  ['Benevolent', 'Well-meaning and kindly'],
-  ['Benign', 'Gentle and not harmful'],
-  ['Brevity', 'Concise and exact use of words'],
-  ['Candid', 'Truthful and straightforward'],
-  ['Capricious', 'Given to sudden changes of mood'],
-  ['Catalyst', 'Something that triggers a change'],
-  ['Censure', 'To express severe disapproval'],
-  ['Clandestine', 'Kept secret or done secretly'],
-  ['Coherent', 'Logical and consistent'],
-  ['Cohesive', 'Forming a united whole'],
-  ['Complacent', 'Smug and uncritically satisfied'],
-  ['Concise', 'Giving much info in few words'],
-  ['Concur', 'To be of the same opinion'],
-  ['Conducive', 'Making a certain outcome likely'],
-  ['Confound', 'To cause surprise or confusion'],
-  ['Conscientious', 'Wishing to do work thoroughly'],
-  ['Consensus', 'A general agreement among a group'],
-  ['Conspicuous', 'Standing out so as to be clearly visible'],
-  ['Contemplate', 'To think deeply about something'],
-  ['Contingent', 'Dependent on certain conditions'],
-  ['Converge', 'To come together from different directions'],
-  ['Copious', 'Abundant in supply or quantity'],
-  ['Credible', 'Able to be believed or trusted'],
-  ['Cryptic', 'Having a mysterious or obscure meaning'],
-  ['Culminate', 'To reach a climax or highest point'],
-  ['Cursory', 'Hasty and not thorough'],
-  ['Cynical', 'Believing people act only out of self-interest'],
-  ['Daunting', 'Seeming difficult to deal with'],
-  ['Debilitate', 'To make someone weak and infirm'],
-  ['Decorum', 'Behavior in keeping with good taste'],
-  ['Deferential', 'Showing polite respect'],
-  ['Deft', 'Neatly skillful and quick'],
-  ['Deliberate', 'Done consciously and intentionally'],
-  ['Delineate', 'To describe or portray precisely'],
-  ['Demure', 'Reserved, modest, and shy'],
-  ['Depict', 'To show or represent by art or words'],
-  ['Deride', 'To express contempt or ridicule'],
-  ['Derivative', 'Imitative of another work'],
-  ['Despondent', 'In low spirits from loss of hope'],
-  ['Deter', 'To discourage from acting'],
-  ['Detrimental', 'Tending to cause harm'],
-  ['Devoid', 'Entirely lacking or free from'],
-  ['Didactic', 'Intended to teach a moral lesson'],
-  ['Diffident', 'Modest or shy due to lack of confidence'],
-  ['Diligent', 'Careful and persistent in work'],
-  ['Discerning', 'Having good judgment'],
-  ['Disdain', 'Feeling that something is unworthy'],
-  ['Disparage', 'To regard as being of little worth'],
-  ['Disseminate', 'To spread widely'],
-  ['Divergent', 'Tending to move in different directions'],
-  ['Docile', 'Ready to accept control or instruction'],
-  ['Dogmatic', 'Inclined to lay down principles as truth'],
-  ['Dubious', 'Hesitating or doubting'],
-  ['Eclectic', 'Deriving ideas from diverse sources'],
-  ['Efficacy', 'Ability to produce a desired result'],
-  ['Elaborate', 'Involving many careful details'],
-  ['Elated', 'Ecstatically happy'],
-  ['Eloquent', 'Fluent and persuasive in speaking'],
-  ['Elusive', 'Difficult to find, catch, or achieve'],
-  ['Emulate', 'To match or surpass by imitation'],
-  ['Enduring', 'Continuing over a long period'],
-  ['Enervate', 'To cause someone to feel drained'],
-  ['Engender', 'To cause or give rise to'],
-  ['Enigma', 'Something mysterious or hard to understand'],
-  ['Ephemeral', 'Lasting for a very short time'],
-  ['Equitable', 'Fair and impartial'],
-  ['Erudite', 'Having great knowledge or learning'],
-  ['Esoteric', 'Understood by only a small group'],
-  ['Exacerbate', 'To make a problem worse'],
-  ['Exemplary', 'Serving as a desirable model'],
-  ['Exhaustive', 'Including all elements thoroughly'],
-  ['Expedite', 'To make an action happen sooner'],
-  ['Explicit', 'Stated clearly and in detail'],
-  ['Extemporaneous', 'Spoken or done without preparation'],
-  ['Facetious', 'Treating serious issues with humor'],
-  ['Facilitate', 'To make an action or process easier'],
-  ['Fallacious', 'Based on a mistaken belief'],
-  ['Fastidious', 'Very attentive to accuracy and detail'],
-  ['Feasible', 'Possible to do easily or conveniently'],
-  ['Fervor', 'Intense and passionate feeling'],
-  ['Fickle', 'Changing frequently in loyalties'],
-  ['Fleeting', 'Lasting for a very short time'],
-  ['Fluctuate', 'To rise and fall irregularly'],
-  ['Formidable', 'Inspiring fear or respect by size or skill'],
-  ['Fortuitous', 'Happening by chance and lucky'],
-  ['Frivolous', 'Not having any serious purpose'],
-  ['Frugal', 'Sparing or economical with money'],
-  ['Furtive', 'Attempting to avoid notice or attention'],
-  ['Garrulous', 'Excessively talkative'],
-  ['Gregarious', 'Fond of company and sociable'],
-  ['Guile', 'Sly or cunning intelligence'],
-  ['Hackneyed', 'Overused and lacking significance'],
-  ['Haphazard', 'Lacking any obvious organization'],
-  ['Harmony', 'Agreement or pleasing combination'],
-  ['Haughty', 'Arrogantly superior and disdainful'],
-  ['Hedonist', 'A person devoted to seeking pleasure'],
-  ['Heretic', 'Someone holding an unorthodox opinion'],
-  ['Homogeneous', 'Of the same kind or nature'],
-  ['Hypothetical', 'Based on a supposed situation'],
-  ['Iconoclast', 'One who attacks cherished beliefs'],
-  ['Imminent', 'About to happen very soon'],
-  ['Impartial', 'Treating all rivals equally'],
-  ['Impeccable', 'In accordance with the highest standards'],
-  ['Impetuous', 'Acting quickly without thought'],
-  ['Implicit', 'Implied though not plainly expressed'],
-  ['Inadvertent', 'Not resulting from deliberate planning'],
-  ['Incessant', 'Continuing without pause'],
-  ['Incisive', 'Intelligently analytical and clear'],
-  ['Incoherent', 'Expressed in an unclear way'],
-  ['Indifferent', 'Having no particular interest'],
-  ['Indolent', 'Wanting to avoid activity or exertion'],
-  ['Inevitable', 'Certain to happen and unavoidable'],
-  ['Infer', 'To deduce from evidence and reasoning'],
-  ['Ingenious', 'Clever, original, and inventive'],
-  ['Inherent', 'Existing as a permanent attribute'],
-  ['Innate', 'Inborn and natural'],
-  ['Innocuous', 'Not harmful or offensive'],
-  ['Inquisitive', 'Curious or inquiring'],
-  ['Insipid', 'Lacking flavor or vigor'],
-  ['Integrity', 'Quality of being honest and moral'],
-  ['Intrepid', 'Fearless and adventurous'],
-  ['Intricate', 'Very complicated or detailed'],
-  ['Intuitive', 'Based on what feels true without reasoning'],
-  ['Irascible', 'Having a tendency to be easily angered'],
-  ['Juxtapose', 'To place side by side for contrast'],
-  ['Keen', 'Eager, enthusiastic, or sharp'],
-  ['Labyrinth', 'A complicated irregular network'],
-  ['Laconic', 'Using very few words'],
-  ['Lament', 'A passionate expression of grief'],
-  ['Languid', 'Slow, relaxed, and lacking energy'],
-  ['Laudable', 'Deserving praise and commendation'],
-  ['Lethargic', 'Affected by sluggishness or lack of energy'],
-  ['Lucid', 'Expressed clearly and easy to understand'],
-  ['Magnanimous', 'Generous or forgiving toward a rival'],
-  ['Malleable', 'Easily influenced or shaped'],
-  ['Meticulous', 'Very careful with details'],
-  ['Mitigate', 'To make less severe or painful'],
-  ['Mollify', 'To appease the anger of someone'],
-  ['Morose', 'Sullen and ill-tempered'],
-  ['Mundane', 'Lacking interest or excitement'],
-  ['Nebulous', 'Unclear, vague, or ill-defined'],
-  ['Novice', 'A person new to a field or activity'],
-  ['Nuance', 'A subtle difference in meaning'],
-  ['Obdurate', 'Stubbornly refusing to change opinion'],
-  ['Objective', 'Not influenced by personal feelings'],
-  ['Oblivious', 'Unaware of what is happening around'],
-  ['Obscure', 'Not discovered or known about'],
-  ['Obstinate', 'Stubbornly refusing to change course'],
-  ['Ominous', 'Giving the impression something bad is coming'],
-  ['Opaque', 'Not able to be seen through; unclear'],
-  ['Optimistic', 'Hopeful and confident about the future'],
-  ['Ostentatious', 'Designed to impress or attract notice'],
-  ['Paradox', 'A seemingly absurd statement that is true'],
-  ['Parsimonious', 'Very unwilling to spend money'],
-  ['Pedantic', 'Excessively concerned with minor rules'],
-  ['Pensive', 'Engaged in deep or serious thought'],
-  ['Pervasive', 'Spreading widely throughout an area'],
-  ['Placid', 'Not easily upset or excited'],
-  ['Plausible', 'Seeming reasonable or probable'],
-  ['Pragmatic', 'Practical and realistic'],
-  ['Precarious', 'Not securely held or in position'],
-  ['Profound', 'Very great or intense in meaning'],
-  ['Prolific', 'Producing many works or results'],
-  ['Prudent', 'Acting with care and thought for the future'],
-  ['Quixotic', 'Exceedingly idealistic and unrealistic'],
-  ['Resilient', 'Quick to recover from difficulties'],
-  ['Reticent', 'Not revealing thoughts readily'],
-  ['Ubiquitous', 'Present, appearing, or found everywhere'],
+  [
+    "aback",
+    "terkejut"
+  ],
+  [
+    "above",
+    "di atas"
+  ],
+  [
+    "abuzz",
+    "ramai"
+  ],
+  [
+    "accompany",
+    "menemani"
+  ],
+  [
+    "aches",
+    "nyeri"
+  ],
+  [
+    "advise",
+    "menasihati"
+  ],
+  [
+    "against",
+    "terhadap"
+  ],
+  [
+    "albeit",
+    "meskipun demikian"
+  ],
+  [
+    "although",
+    "meskipun"
+  ],
+  [
+    "amidst",
+    "di tengah-tengah"
+  ],
+  [
+    "angry",
+    "marah"
+  ],
+  [
+    "anymore",
+    "lagi"
+  ],
+  [
+    "anyway",
+    "bagaimanapun juga"
+  ],
+  [
+    "arrange",
+    "mengatur"
+  ],
+  [
+    "astounded",
+    "terperangah"
+  ],
+  [
+    "attention",
+    "perhatian"
+  ],
+  [
+    "await",
+    "menunggu"
+  ],
+  [
+    "awed",
+    "takjub"
+  ],
+  [
+    "bare",
+    "telanjang"
+  ],
+  [
+    "beat",
+    "mengalahkan"
+  ],
+  [
+    "behave",
+    "bersikap"
+  ],
+  [
+    "believe",
+    "percaya"
+  ],
+  [
+    "beneath",
+    "di bawah"
+  ],
+  [
+    "birth",
+    "kelahiran"
+  ],
+  [
+    "blonde",
+    "pirang"
+  ],
+  [
+    "bolt",
+    "baut"
+  ],
+  [
+    "breath",
+    "napas"
+  ],
+  [
+    "bring",
+    "membawa"
+  ],
+  [
+    "burning",
+    "terbakar"
+  ],
+  [
+    "calmly",
+    "dengan tenang"
+  ],
+  [
+    "caress",
+    "membelai"
+  ],
+  [
+    "cause",
+    "penyebab"
+  ],
+  [
+    "change",
+    "ubah"
+  ],
+  [
+    "cheek",
+    "pipi"
+  ],
+  [
+    "child",
+    "anak"
+  ],
+  [
+    "choose",
+    "memilih"
+  ],
+  [
+    "clearly",
+    "jelas"
+  ],
+  [
+    "close",
+    "dekat"
+  ],
+  [
+    "clothe",
+    "memakaikan pakaian"
+  ],
+  [
+    "colors",
+    "warna"
+  ],
+  [
+    "commence",
+    "memulai"
+  ],
+  [
+    "complete",
+    "menyelesaikan"
+  ],
+  [
+    "confuse",
+    "membingungkan"
+  ],
+  [
+    "continue",
+    "melanjutkan"
+  ],
+  [
+    "cough",
+    "batuk"
+  ],
+  [
+    "croak",
+    "mengonggong"
+  ],
+  [
+    "cultivating",
+    "membudidayakan"
+  ],
+  [
+    "cured",
+    "disembuhkan"
+  ],
+  [
+    "curiously",
+    "dengan penasaran"
+  ],
+  [
+    "darkness",
+    "kegelapan"
+  ],
+  [
+    "dear",
+    "yang terhormat"
+  ],
+  [
+    "declare",
+    "menyatakan"
+  ],
+  [
+    "definitely",
+    "pasti"
+  ],
+  [
+    "died",
+    "meninggal"
+  ],
+  [
+    "dinner",
+    "makan malam"
+  ],
+  [
+    "does",
+    "melakukan"
+  ],
+  [
+    "doubt",
+    "ragu"
+  ],
+  [
+    "dress",
+    "gaun"
+  ],
+  [
+    "drop",
+    "jatuh"
+  ],
+  [
+    "dumbstruck",
+    "terperangah"
+  ],
+  [
+    "eager",
+    "bersemangat"
+  ],
+  [
+    "eastern",
+    "timur"
+  ],
+  [
+    "elder",
+    "tua"
+  ],
+  [
+    "else",
+    "lainnya"
+  ],
+  [
+    "empire",
+    "kekaisaran"
+  ],
+  [
+    "entering",
+    "memasuki"
+  ],
+  [
+    "envy",
+    "iri hati"
+  ],
+  [
+    "event",
+    "acara"
+  ],
+  [
+    "everywhere",
+    "di mana-mana"
+  ],
+  [
+    "excited",
+    "gembira"
+  ],
+  [
+    "excuse",
+    "maaf"
+  ],
+  [
+    "exhausted",
+    "kelelahan"
+  ],
+  [
+    "explaining",
+    "menjelaskan"
+  ],
+  [
+    "failed",
+    "gagal"
+  ],
+  [
+    "fairness",
+    "keadilan"
+  ],
+  [
+    "famous",
+    "terkenal"
+  ],
+  [
+    "father",
+    "ayah"
+  ],
+  [
+    "feeling",
+    "perasaan"
+  ],
+  [
+    "fifteen",
+    "lima belas"
+  ],
+  [
+    "final",
+    "akhir"
+  ],
+  [
+    "finding",
+    "temuan"
+  ],
+  [
+    "fists",
+    "tinjuan"
+  ],
+  [
+    "flush",
+    "merona"
+  ],
+  [
+    "food",
+    "makanan"
+  ],
+  [
+    "forget",
+    "lupa"
+  ],
+  [
+    "free",
+    "gratis"
+  ],
+  [
+    "freshen",
+    "menyegarkan"
+  ],
+  [
+    "fully",
+    "sepenuhnya"
+  ],
+  [
+    "getting",
+    "mendapatkan"
+  ],
+  [
+    "gone",
+    "pergi"
+  ],
+  [
+    "grateful",
+    "bersyukur"
+  ],
+  [
+    "gritted",
+    "berpasir"
+  ],
+  [
+    "happen",
+    "terjadi"
+  ],
+  [
+    "happiness",
+    "kebahagiaan"
+  ],
+  [
+    "harm",
+    "membahayakan"
+  ],
+  [
+    "health",
+    "kesehatan"
+  ],
+  [
+    "hearing",
+    "mendengar"
+  ],
+  [
+    "heaven",
+    "surga"
+  ],
+  [
+    "height",
+    "tinggi"
+  ],
+  [
+    "highest",
+    "tertinggi"
+  ],
+  [
+    "hissed",
+    "bersuit"
+  ],
+  [
+    "hone",
+    "mengasah"
+  ],
+  [
+    "hopeful",
+    "penuh harapan"
+  ],
+  [
+    "hour",
+    "jam"
+  ],
+  [
+    "human",
+    "manusia"
+  ],
+  [
+    "imagined",
+    "membayangkan"
+  ],
+  [
+    "important",
+    "penting"
+  ],
+  [
+    "increased",
+    "meningkat"
+  ],
+  [
+    "instead",
+    "sebaliknya"
+  ],
+  [
+    "intent",
+    "niat"
+  ],
+  [
+    "invite",
+    "mengundang"
+  ],
+  [
+    "join",
+    "bergabung"
+  ],
+  [
+    "keep",
+    "menjaga"
+  ],
+  [
+    "kill",
+    "membunuh"
+  ],
+  [
+    "knee",
+    "lutut"
+  ],
+  [
+    "knowing",
+    "mengetahui"
+  ],
+  [
+    "lazy",
+    "malas"
+  ],
+  [
+    "length",
+    "panjang"
+  ],
+  [
+    "lifespan",
+    "masa hidup"
+  ],
+  [
+    "loosen",
+    "melonggarkan"
+  ],
+  [
+    "lowest",
+    "terendah"
+  ],
+  [
+    "major",
+    "utama"
+  ],
+  [
+    "managing",
+    "mengelola"
+  ],
+  [
+    "matter",
+    "masalah"
+  ],
+  [
+    "mean",
+    "berarti"
+  ],
+  [
+    "medieval",
+    "abad pertengahan"
+  ],
+  [
+    "midway",
+    "di tengah jalan"
+  ],
+  [
+    "minutes",
+    "menit"
+  ],
+  [
+    "monstrous",
+    "mengerikan"
+  ],
+  [
+    "motionless",
+    "diam"
+  ],
+  [
+    "multiple",
+    "ganda"
+  ],
+  [
+    "myriad",
+    "tak terhitung jumlahnya"
+  ],
+  [
+    "need",
+    "perlu"
+  ],
+  [
+    "never",
+    "tidak pernah"
+  ],
+  [
+    "noise",
+    "kebisingan"
+  ],
+  [
+    "notice",
+    "pemberitahuan"
+  ],
+  [
+    "observe",
+    "mengamati"
+  ],
+  [
+    "once",
+    "sekali"
+  ],
+  [
+    "opinion",
+    "pendapat"
+  ],
+  [
+    "ordinary",
+    "biasa"
+  ],
+  [
+    "outcast",
+    "terbuang"
+  ],
+  [
+    "overcome",
+    "mengatasi"
+  ],
+  [
+    "palm",
+    "telapak tangan"
+  ],
+  [
+    "part",
+    "bagian"
+  ],
+  [
+    "pass",
+    "lulus"
+  ],
+  [
+    "patch",
+    "tambalan"
+  ],
+  [
+    "pearl",
+    "mutiara"
+  ],
+  [
+    "pick",
+    "pilih"
+  ],
+  [
+    "placing",
+    "penempatan"
+  ],
+  [
+    "possibility",
+    "kemungkinan"
+  ],
+  [
+    "powerhouse",
+    "pembangkit tenaga"
+  ],
+  [
+    "previous",
+    "sebelumnya"
+  ],
+  [
+    "problem",
+    "masalah"
+  ],
+  [
+    "progress",
+    "kemajuan"
+  ],
+  [
+    "proud",
+    "bangga"
+  ],
+  [
+    "quickly",
+    "cepat"
+  ],
+  [
+    "raised",
+    "diangkat"
+  ],
+  [
+    "reach",
+    "mencapai"
+  ],
+  [
+    "read",
+    "membaca"
+  ],
+  [
+    "reality",
+    "kenyataan"
+  ],
+  [
+    "realm",
+    "ranah"
+  ],
+  [
+    "recounted",
+    "diceritakan kembali"
+  ],
+  [
+    "refused",
+    "menolak"
+  ],
+  [
+    "register",
+    "mendaftar"
+  ],
+  [
+    "reignite",
+    "menyulut kembali"
+  ],
+  [
+    "relationship",
+    "hubungan"
+  ],
+  [
+    "remembered",
+    "teringat"
+  ],
+  [
+    "required",
+    "diperlukan"
+  ],
+  [
+    "respective",
+    "masing-masing"
+  ],
+  [
+    "restore",
+    "memulihkan"
+  ],
+  [
+    "revert",
+    "kembali"
+  ],
+  [
+    "rigorous",
+    "ketat"
+  ],
+  [
+    "rocky",
+    "berbatu"
+  ],
+  [
+    "rough",
+    "kasar"
+  ],
+  [
+    "rushed",
+    "terburu-buru"
+  ],
+  [
+    "sadness",
+    "kesedihan"
+  ],
+  [
+    "save",
+    "menyimpan"
+  ],
+  [
+    "scary",
+    "menakutkan"
+  ],
+  [
+    "scream",
+    "teriak"
+  ],
+  [
+    "searching",
+    "mencari"
+  ],
+  [
+    "seeing",
+    "melihat"
+  ],
+  [
+    "sensible",
+    "masuk akal"
+  ],
+  [
+    "shaky",
+    "goyah"
+  ],
+  [
+    "shock",
+    "kejut"
+  ],
+  [
+    "shoulder",
+    "bahu"
+  ],
+  [
+    "showed",
+    "menunjukkan"
+  ],
+  [
+    "sight",
+    "penglihatan"
+  ],
+  [
+    "single",
+    "lajang"
+  ],
+  [
+    "slender",
+    "ramping"
+  ],
+  [
+    "slowly",
+    "perlahan"
+  ],
+  [
+    "smooth",
+    "halus"
+  ],
+  [
+    "somewhere",
+    "di suatu tempat"
+  ],
+  [
+    "sort",
+    "mengurutkan"
+  ],
+  [
+    "special",
+    "istimewa"
+  ],
+  [
+    "spot",
+    "titik"
+  ],
+  [
+    "stage",
+    "panggung"
+  ],
+  [
+    "staring",
+    "menatap"
+  ],
+  [
+    "starting",
+    "memulai"
+  ],
+  [
+    "statement",
+    "pernyataan"
+  ],
+  [
+    "step",
+    "langkah"
+  ]
 ];
