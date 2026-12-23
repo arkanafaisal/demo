@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/temanbeli/',
   server: {
     host: '0.0.0.0',
     port: 5173,
