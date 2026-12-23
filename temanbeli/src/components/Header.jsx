@@ -19,7 +19,7 @@ export default function Header() {
   const toggleBtnRef = useRef(null);
 
   const { user, login, logout } = useAuth();
-  const currentPath = window.location.pathname;
+  const currentPath = window.location.hash.replace(/^#/, '') || '/';
 
   useEffect(() => {
     const handleOpenAuth = () => {
@@ -133,7 +133,7 @@ export default function Header() {
           id="main-header"
           className="max-w-6xl h-16 mx-auto px-5 sm:px-8 flex items-center justify-between"
         >
-          <a href="/" className="flex items-center gap-2.5 font-extrabold text-xl lg:text-2xl tracking-tight text-primary-text">
+          <a href="#/" className="flex items-center gap-2.5 font-extrabold text-xl lg:text-2xl tracking-tight text-primary-text">
             <LogoIcon className="w-7 h-7 sm:w-8 sm:h-8 text-primary-base -translate-y-0.5" />
             <span>
               <span className="text-primary-text">{appData.brand.nameHighlight}</span>
@@ -177,7 +177,7 @@ export default function Header() {
                   </div>
                   <div className="flex flex-col gap-1 items-end">
                     {user.role === 'ADMIN' && (
-                      <a href="/admin" className="text-xs lg:text-sm text-primary-base font-bold hover:underline">
+                      <a href="#/admin" className="text-xs lg:text-sm text-primary-base font-bold hover:underline">
                         Buka Panel Admin
                       </a>
                     )}
